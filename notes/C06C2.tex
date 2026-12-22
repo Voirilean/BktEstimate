@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{C06C2 --- Two-bush extraction}
+
+We formalise the combinatorial step of Bourgain--Katz--Tao, Section~6:
+from a regularized incidence configuration one extracts two distinct points
+whose bushes of lines have a large common intersection.
+
+\subsection*{Declarations}
+\begin{itemize}
+\item \texttt{Impl.Incidence.TwoBushExtraction.TwoBushStatement}: the statement.
+  There are positive constants $c_1,K_1$ such that for every
+  $0<\varepsilon\le 1/24$ there is $N_0>1$ with the following property.
+  If $N\ge N_0$, $|P|,|L|\le N$,
+  $I(P,L)\ge 16N^{3/2-\varepsilon}$, every $p\in P$ satisfies
+  $\deg(p)\ge N^{1/2-\varepsilon}$, every $l\in L$ satisfies
+  $\lfloor N^{1/2-\varepsilon}\rfloor\le \deg(l)\le M_L$ and
+  $M_L\le N^{1/2+\varepsilon}$, then there are distinct
+  $p_0,p_1\in P$ such that at least
+  $c_1N^{1-K_1\varepsilon}$ points of $P$ are incident to a line of $L$
+  through $p_0$ and to a line of $L$ through $p_1$.
+  We take $c_1=10^{-3}$, $K_1=6$.
+\item \texttt{Impl.Incidence.TwoBushExtraction.two\_bush\_extraction}: the proof,
+  used by \texttt{Targets.C06C2.verify\_two\_bush\_extraction}.
+\end{itemize}
+
+\subsection*{Key lemmas}
+\begin{enumerate}
+\item \texttt{two\_points\_unique\_line}: two distinct projective points lie on
+  at most one common projective line.  This is proved with the cross product
+  of representatives in $F^3$: a line through $p\ne q$ must have normal
+  proportional to $p\times q$, hence is unique.
+\item \texttt{bush\_card\_lower}: if every line of $L$ carries at least $m$
+  points of $P$ and $p_0\in P$, then the number of points $p\ne p_0$
+  joined to $p_0$ by a line of $L$ is at least
+  $\deg(p_0)(m-1)$.  Indeed the pairs $(l,p)$ with $p_0,p\in l\in L$
+  inject into such points $p$ by uniqueness of the joining line, while each
+  of the $\deg(p_0)$ lines contributes $m-1$ points.
+\item \texttt{exists\_common\_neighbor\_pair} (Cauchy--Schwarz / double counting):
+  for a symmetric relation on a finite $P$ with all degrees $\ge K\ge2$,
+  two distinct points share at least $K^2/(2|P|)$ common neighbours.
+  One sums $\sum_{p_1\in P\setminus\{p_0\}}
+  |N(p_0)\cap N(p_1)|=\sum_{q\in N(p_0)}(|N(q)|-1)\ge K(K-1)$, then applies
+  the pigeonhole principle.
+\end{enumerate}
+
+\subsection*{Proof outline}
+Put $a=1/2-\varepsilon$ and $m=\lfloor N^a\rfloor$.  Since
+$N\ge 2^{24}$ and $\varepsilon\le1/24$ we have $a\ge11/24$ and hence
+$N^a\ge (2^{24})^{11/24}=2^{11}$, so $m\ge8$.  Every line of $L$ contains
+at least $m$ points of $P$, so the bush lemma gives neighbourhood size at
+least $K=m(m-1)$.  The abstract double-counting lemma yields distinct
+$p_0,p_1$ with at least $K^2/(2|P|)\ge K^2/(2N)$ common neighbours.
+Finally $K\ge \frac14(N^a)^2$, and
+$(N^a)^4/N=N^{2-4\varepsilon}/N=N^{1-4\varepsilon}\ge N^{1-6\varepsilon}$,
+so $K^2/(2N)\ge \frac1{32}N^{1-4\varepsilon}\ge 10^{-3}N^{1-6\varepsilon}$.
+Taking $P'=P$, $L'=L$ gives the conclusion; the points of the common
+neighbourhood are contained in the set counted by the statement.
+
+No axioms, no \texttt{sorry}, no weakened hypotheses are used.
+\end{document}

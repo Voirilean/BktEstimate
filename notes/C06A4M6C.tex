@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+
+\title{Counting products with abundant typed grid paths (C06A4M6C)}
+\date{}
+
+\begin{document}
+\maketitle
+
+The locked target \texttt{Targets.C06A4M6C} is implemented in
+\texttt{Impl.Incidence.TypedGridProductPaths}. Write
+$u=|U|$, $v=|V|$, $s=|S|$. All groups are multiplicative and commutative;
+the additive notation of the paper corresponds to
+\begin{align*}
+  \text{path }(z,a)&\in S\times U,\\
+  \text{labels }&(z/w,\; z/a,\; a w')\in U\times V\times S,
+\end{align*}
+so that the third label times the second, divided by the first, equals
+$w w'$.
+
+\paragraph{Declarations.}
+\begin{itemize}
+\item \texttt{gridProductPaths}: the paths $(z,a)\in S\times U$ for a
+  representation $(w,w')$ with $z/w\in U$, $z/a\in V$, $aw'\in S$.
+\item \texttt{goodGridProducts}: products $ww'$ with $w,w'\in W$ admitting
+  such a representation whose path count is at least $(uv)^2/(Ls^2)$.
+  This definition is definitionally equal to the one in the target
+  (\texttt{good\_grid\_products\_eq} is \texttt{rfl}).
+\item \texttt{card\_good\_grid\_products\_mul\_le}: the main estimate
+  $|G|\,uv\le Ls^3$ for nonempty $U,V$ and $L\ge0$.
+\end{itemize}
+
+\paragraph{Injection into a fiber.}
+For a fixed representation $(w,w')$ the label map
+\[
+  (z,a)\longmapsto (z/w,\;z/a,\;aw')
+\]
+is injective: the first label recovers $z$ and the third recovers $a$.
+Its image lies in the fiber of $U\times V\times S$ above the product
+$w w'$, namely the triples $(x,y,r)$ with $yr/x=ww'$. Hence
+\[
+  |\text{gridProductPaths}(w,w')|\le
+  |\{(x,y,r)\in U\times V\times S: yr/x=ww'\}|.
+\]
+This is formalised by \texttt{card\_paths\_le\_fiber} using
+\texttt{card\_le\_card\_of\_injOn}; the group identity and the
+cancellation are handled by \texttt{simp}.
+
+\paragraph{Disjointness and summation.}
+Choose one good representation per product in $G$. Different products
+correspond to different fibers, and fibers over distinct elements of $G$
+are disjoint because $yr/x$ determines the index. The fiberwise counting
+identity \texttt{sum\_card\_fiberwise\_eq\_card\_filter} gives
+\[
+  \sum_{g\in G}|\text{fiber}(g)|\le |U\times V\times S|=uvs.
+\]
+Combining the defining inequality $(uv)^2\le Ls^2|\text{fiber}(g)|$ over
+all $g\in G$ yields
+\[
+  |G|\,(uv)^2\le Ls^2\cdot uvs=Ls^3(uv).
+\]
+Since $U,V$ are nonempty, $uv>0$; cancelling one factor of $uv$ gives the
+claim.
+
+\paragraph{Reference.}
+Bourgain, Katz and Tao, \emph{A Sum-Product Estimate in Finite Fields,
+and Applications}, GAFA 14 (2004), the counting argument in the proof of
+Proposition~2.2 underlying the product-growth alternative.
+
+\end{document}

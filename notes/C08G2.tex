@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08G2. Retaining stems disjoint from the pivot}
+
+This is the deletion step just before (25) on p.~25 of the BKT paper.
+The declaration \texttt{retain\_disjoint\_stems} in
+\texttt{Impl.Applications.Wolff.BrushPopularity.DisjointStems}
+is checked under the same name in \texttt{Targets.C08G2}.
+
+\paragraph{Counting the discarded pairs.}
+Fix the pivot \(s\) and write \(H\) for its refined brush.
+For a family \(U\) of stems set
+\[
+ E(U)=\{(t,h)\in U\times H\mid h\cap t\ne\varnothing\}.
+\]
+Summing indicators in either order gives
+\(\lvert E(U)\rvert=\sum_{h\in H}\lvert\operatorname{hits}(U,h)\rvert\)
+as proved in \texttt{sum\_hits}.
+Take \(S=\{t\in T\mid t\cap s=\varnothing\}\).
+Every element \((t,h)\) of \(E(T)\) belongs to \(E(S)\), to
+\(\{s\}\times H\), or to the set \(B\) of off-diagonal bad pairs
+defined by \texttt{badPairs}. The last case occurs if \(t\ne s\)
+and \(t\cap s\ne\varnothing\).
+The union bound \texttt{discard\_bound} therefore gives
+\[
+ |E(T)|\le |E(S)|+|H|+|B|.
+\]
+The diagonal contributes at most one pair per bristle even if the pivot
+does not belong to \(T\).
+
+\paragraph{Absorbing the losses.}
+Put \(R=n^4/D^{30}\). From \(D\ge64\) and \(D^{80}\le n\)
+we have \(D^{23}\le n\) and \(D^{33}\le n\), so that
+\[
+ (nD^{13})^2\le n^3D^3\le R,\qquad 4R\le n^4/D^{29}.
+\]
+These inequalities prove the lemma \texttt{absorb}.
+The assumed bounds on \(H\) and \(B\) give \(|H|+|B|\le3R\).
+Since \(|E(T)|\ge n^4/D^{29}\ge4R\), the retained count
+satisfies \(|E(S)|\ge R\), as required.
+\end{document}

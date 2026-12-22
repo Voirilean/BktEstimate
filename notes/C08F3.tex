@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08F3. Two fixed planes for the degenerate pairs}
+This is the geometric step between (24) and (25) on p.~25 of
+Bourgain, Katz and Tao, \emph{A sum-product estimate in finite fields,
+and applications}. The module
+\texttt{Impl.Applications.Wolff.Hairbrush.SharedEndpointPlanes}
+proves \texttt{bad\_pairs\_plane\_cover}, checked as
+\texttt{Targets.C08F3.bad\_pairs\_plane\_cover}.
+The only geometric results needed from \texttt{Targets.C08A} are
+\texttt{spanning\_plane}, \texttt{line\_in\_plane}, and
+\texttt{line\_eq}.
+
+\paragraph{Choosing the planes.}
+Fix skew base lines $a,b$ and a stem $s$ meeting them at $x,y$,
+respectively. Since $a$ and $b$ are disjoint, $s$ differs from both.
+Choose planes $\pi_0$ through $s,a$ and $\pi_1$ through $s,b$.
+These choices are independent of the pair $(t,h)$ to be covered.
+
+\paragraph{A shared endpoint.}
+For $(t,h)\in\operatorname{badPairs}(M,T,a,b,s)$, the stem $t$ differs
+from $s$ and intersects it. They therefore span a plane $\pi$.
+If $t$ contained neither $x$ nor $y$, the points where $t$ meets the
+bases would give a second distinct point of each base in $\pi$.
+Each base would then lie in $\pi$, contradicting skewness.
+
+\paragraph{The common bristle.}
+Suppose $x\in t$. The point where $t$ meets $b$ differs from $x$,
+so these two points put $t$ in $\pi_1$. Choose $z\in h\cap s$
+and $w\in h\cap t$. Since $h$ avoids $a$, one has $z\ne x$.
+If $z=w$, then $s$ and $t$ contain the two distinct points $x,z$
+and coincide, a contradiction. Thus $z,w$ put $h$ in $\pi_1$ as well.
+The case $y\in t$ exchanges the bases and gives $\pi_0$.
+The helper \texttt{in\_opposite\_plane} handles both cases.
+Consequently each pair belongs to the Cartesian square of the lines
+in one of the two fixed planes. No numerical bound on plane occupancy
+is needed for this covering.
+\end{document}

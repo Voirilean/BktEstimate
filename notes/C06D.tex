@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Card C06D --- Collinear Triple Extraction from High Incidence Configurations}
+
+\paragraph{Corresponding declarations.}
+The locked target is \texttt{Targets.C06D.collinear\_triples\_from\_high\_incidences},
+which re-exports \texttt{Impl.Incidence.CollinearTriples.collinear\_triples\_from\_high\_incidences}
+in \texttt{src/Impl/Incidence/CollinearTriples.lean}.
+The proof assembles the two-bushes theorem of card C06C
+(\texttt{Targets.C06C.two\_bushes\_from\_high\_incidences}),
+the projective grid normalization and affine collinearity lemmas of card C06B
+(\texttt{Targets.C06B}),
+the popular non-horizontal lines extraction of card C06D2
+(\texttt{Impl.CollinearTriples.PopularLines.popular\_lines}),
+and the vertically rescaled triple-counting lemma of card C06D3
+(\texttt{Impl.CollinearTriples.TripleCount.triple\_count}).
+
+\paragraph{Mathematical outline (Bourgain--Katz--Tao, Section 6, eqs.\ (11)--(15)).}
+Let $P \subseteq \mathrm{PF}^3$ and $L$ be finite sets of projective points and lines
+with $|P|, |L| \le N$ and $I(P, L) \ge C_0 N^{3/2 - \varepsilon}$.
+
+\begin{enumerate}
+  \item \textbf{Two-bushes extraction and projective grid normalization.}
+  Applying \texttt{Targets.C06C.two\_bushes\_from\_high\_incidences} yields regularized
+  subsets $P' \subseteq P$, $L' \subseteq L$, distinct points $p_0, p_1 \in P'$, and
+  degree parameters $m_L, M_L$ with $2 \le m_L$, $m_L \ge c_L N^{1/2-\varepsilon}$,
+  $M_L \le N^{1/2+\varepsilon}$, point degree $\ge c_P N^{1/2-\varepsilon}$ in $L$ for
+  all $p \in P'$, and $|G| \ge c_1 N^{1-K_1\varepsilon}$ for the common-neighbour bush $G$.
+  Applying \texttt{Targets.C06B.proj\_grid\_from\_two\_bushes} produces incidence-preserving
+  equivalences $\varphi, \psi$ sending $p_0, p_1$ to $[1:0:0], [0:1:0]$ and sets
+  $A, B \subseteq F$ satisfying $(m_L - 1)|A|, (m_L - 1)|B| \le |P'| \le N$ and
+  $|G| \le M_L + |P_0|$, where $P_0 = \{p \in P' : \varphi(p) \in A \times B\}$.
+  Since $m_L \ge 2$, $m_L - 1 \ge m_L / 2 \ge (c_L / 2) N^{1/2-\varepsilon}$, so
+  $|A|, |B| \le (2/c_L) N^{1/2+\varepsilon}$.
+  For $N$ large enough (forcing $M_L \le |G|/2$ and $c_P N^{1/2-\varepsilon} \ge 2$),
+  $|P_{\mathrm{img}}| = |P_0| \ge (c_1/2) N^{1 - K_g\varepsilon}$ with $K_g = K_1 + 4$,
+  and removing horizontal lines (those incident to $[1:0:0]$, at most one per affine
+  grid point by \texttt{Targets.C06B.affinePt\_at\_most\_one\_horiz\_line}) yields
+  $L_0 \subseteq \psi(L)$ with $|L_0| \le N$ and
+  $I(P_{\mathrm{img}}, L_0) \ge c_i N^{3/2 - K_g\varepsilon}$ where $c_i = c_1 c_P / 4$.
+
+  \item \textbf{Popular non-horizontal lines through two grid heights.}
+  Setting $\varepsilon_{\mathrm{pop}} = \alpha \varepsilon$ with $\alpha = K_g + 2$
+  and choosing $N_0(\varepsilon)$ large enough so that $N^\varepsilon$ absorbs
+  $\max\{C_{AB}/C_{\mathrm{pop}}, C_{\mathrm{pop}}/c_i\}$, the hypotheses
+  $|B| \le C_{\mathrm{pop}} N^{1/2+\varepsilon_{\mathrm{pop}}}$ and
+  $I(P_{\mathrm{img}}, L_0) \ge C_{\mathrm{pop}} N^{3/2-\varepsilon_{\mathrm{pop}}}$
+  are satisfied. Card C06D2 (\texttt{PopularLines.popular\_lines}) then extracts
+  popular non-horizontal lines $L_1 \subseteq L_0$ and two distinct heights
+  $b_0 \ne b_1 \in B$ met by $\ge c_{\mathrm{pop}} N^{1 - K_{\mathrm{pop}}\varepsilon_{\mathrm{pop}}}$
+  lines of $L_1$, each having degree $\ge c_{\mathrm{pop}} N^{1/2 - K_{\mathrm{pop}}\varepsilon_{\mathrm{pop}}}$
+  in $P_{\mathrm{img}}$.
+
+  \item \textbf{Vertical rescaling and collinear triple counting.}
+  Setting $\varepsilon_{\mathrm{tc}} = \beta \varepsilon$ with
+  $\beta = \max\{2, (K_{\mathrm{pop}}\alpha + 1)/K_{1,\mathrm{tc}}\}$ and choosing
+  $N_0(\varepsilon)$ large enough to absorb $C_{AB}/C_{\mathrm{tc}}$ and
+  $c_{\mathrm{tc}}/c_{\mathrm{pop}}$ into $N^\varepsilon$, card C06D3
+  (\texttt{TripleCount.triple\_count}) produces $B' \subseteq F$ with $|B'| = |B|$
+  and a subset $T \subseteq B' \times A \times A$ of size at least
+  $(c_{\mathrm{tc}}/32) N^{3/2 - K_{2,\mathrm{tc}}\varepsilon_{\mathrm{tc}}}$
+  whose elements $(t, x_0, x_1)$ satisfy $t \ne 0$, $t \ne 1$, and
+  $(1 - t)x_0 + t x_1 \in A$. Setting $K_{\exp} = \max\{1, K_{2,\mathrm{tc}}\beta\}$,
+  $c_1 = c_{\mathrm{tc}}/32$, and $C_1 = 2/c_L$ gives the desired bounds for $(A, B')$.
+\end{enumerate}
+
+\paragraph{Verification.}
+All real-power estimates use standard Mathlib lemmas
+(\texttt{Real.rpow\_add}, \texttt{Real.rpow\_mul},
+\texttt{Real.rpow\_le\_rpow}, \texttt{Real.rpow\_le\_rpow\_of\_exponent\_le}).
+No custom axioms, hypothesis weakenings, or forbidden tokens
+(\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide},
+\texttt{implemented\_by}, \texttt{unsafe}, \texttt{sorryAx}) are used.
+
+\end{document}

@@ -1,0 +1,34 @@
+\section*{Row sampling and vertical product growth}
+
+The two results are \texttt{sample\_rows\_by\_exception\_count} and
+\texttt{product\_bound\_of\_few\_exceptions} in
+\texttt{Targets.C06A4M6B}. Their proofs are in
+\texttt{Impl.Incidence.SamplingRowsForProductGrowth}.
+
+For finite subsets \(U,V,S\) of a commutative group, let
+\(u=|U|\), \(v=|V|\), \(s=|S|\), and
+\(w(a)=|\{b\in V:ab\notin S\}|\). The number of exceptional pairs is
+\(e=\sum_{a\in U}w(a)\).
+
+\paragraph{Sampling.}
+Fix \(1\le t\le u\). While more than \(t\) rows remain, remove a row
+\(a\) of maximum weight. If \(R\) is the set of rows left after a
+deletion, then \(\sum_{r\in R}w(r)\le |R|w(a)\), so deleting \(a\)
+cannot increase the average. Hence the final set \(A\subseteq U\) has
+\(|A|=t\) and \(u\sum_{a\in A}w(a)\le te\).
+Every element of \(AV\) outside \(S\) is the product of an exceptional
+pair in \(A\times V\). Counting this image gives
+\(u|AV|\le us+te\).
+
+\paragraph{Growth bound.}
+Assume \(U,V\) are nonempty, \(K\ge1\), \(v\le 2Ks\),
+\(s\le uv\), and \(ev\le s^2\). Set \(x=uv/(2Ks)\) and
+\(t=\lceil x\rceil\). Since \(s>0\) and \(0<x\le u\), we have
+\(1\le t\le u\). Also \(ev\le s^2\le suv\) gives \(e\le us\),
+and \(xe\le us/(2K)\le us\). Thus
+\(te\le(x+1)e\le 2us\), and sampling gives \(|AV|\le 3s\).
+Apply \texttt{Targets.C01.plunnecke\_ruzsa\_mul} to \(A,V\)
+with growth factor \(3s/t\) and exponents \(2,0\).
+The identity \texttt{iterProd\_two\_prodset} identifies the left side
+with \(|VV|\), yielding \(t|VV|\le 9s^2\).
+Since \(uv\le 2Kst\), it follows that \(uv|VV|\le 18Ks^3\).

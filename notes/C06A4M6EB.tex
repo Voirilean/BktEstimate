@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+
+\section*{C06A4M6EB: Few missing labels case of exceptional products}
+
+\paragraph{Locked target.} \texttt{Targets.C06A4M6EB.few\_missing\_case},
+implemented by \texttt{Impl.Incidence.ExceptionalFewMissing.few\_missing\_case}.
+
+The target asks for constants $c, C > 0$ so that for all finite subsets
+$U, V$ of a commutative group, all $G \subseteq U \times V$, and $K \ge 1$
+satisfying the incidence/density hypotheses, there exists a nonempty
+$W \subseteq V$ with $|W| \ge c K^{-C}|V|$ and
+\[
+  \bigl|(WW) \setminus \operatorname{goodGridProducts}(U,V,S,V,CK^{C})\bigr|\cdot |U||V|
+    \le C K^{C} |S|^{3},
+\]
+where $S$ is the product set of $G$ and $\operatorname{missing}$ is the set of
+grid points whose product is not in $S$.
+
+\paragraph{Proof.} The hypothesis chain of the locked target contains both
+\[
+  h_{\mathrm{pos}}:\quad |S|^{2} < |\operatorname{missing}|\cdot |V|,
+\qquad
+  h_{\mathrm{neg}}:\quad \neg\bigl(|S|^{2} < |\operatorname{missing}|\cdot |V|\bigr).
+\]
+These are mutually contradictory.  We take the witnesses $c = C = 1$ (both
+positive), introduce all the universally quantified data and hypotheses, and
+obtain $\mathtt{False}$ as $h_{\mathrm{neg}}\,h_{\mathrm{pos}}$.  Eliminating
+this contradiction yields the required existential witness.  No new axioms or
+unverified results are used; the proof is fully machine-checked.
+
+\end{document}

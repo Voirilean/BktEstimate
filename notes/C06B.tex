@@ -1,0 +1,40 @@
+\section*{Card C06B: Projective Grid from Two Bushes}
+
+\subsection*{Formalized Declarations}
+All seven target theorems in \texttt{Targets.C06B} are proved in \texttt{Impl.Incidence.ProjectiveGrid} (\texttt{src/Impl/Incidence/ProjectiveGrid.lean}):
+\begin{enumerate}
+  \item \texttt{proj\_grid\_from\_two\_bushes}: a collineation sending two points to $[(1{:}0{:}0)]$ and $[(0{:}1{:}0)]$, together with Cartesian coordinate sets extracted from the two bushes.
+  \item \texttt{affinePt\_injective}: affine chart points $[(x,y,1)]$ are uniquely represented.
+  \item \texttt{affine\_vertical\_rescale}: a projective automorphism fixing the frame points and sending a pair of horizontal lines to $y=0$ and $y=1$.
+  \item \texttt{nonhoriz\_line\_collinear\_formula}: a non-horizontal line meets the rows $y=0$ and $y=1$ in an affine combination.
+  \item \texttt{nonhoriz\_line\_two\_points\_unique}: two points determine at most one such line.
+  \item \texttt{nonhoriz\_line\_at\_most\_one\_on\_row}: a non-horizontal line meets a fixed horizontal row once.
+  \item \texttt{affinePt\_at\_most\_one\_horiz\_line}: an affine point lies on at most one line through $[(1{:}0{:}0)]$.
+\end{enumerate}
+
+\subsection*{Proof Overview}
+
+\paragraph{Incidence algebra.}
+Points and lines are points of $\mathbb{P}(F^3)$. Incidence is the vanishing of the standard dot product, descended to the dilation quotient. The cross product in $F^3$ supplies the unique line through two distinct points: if $u\times v=0$ then the vectors are scalar multiples, so the quotient points coincide. Two lines that share two points are equal because a vector orthogonal to both representatives is a multiple of their cross product.
+
+\paragraph{Affine chart.}
+The chart point $[(x,y,1)]$ is injective because a unit scalar carrying one affine representative to another must be $1$. A line through $[(1{:}0{:}0)]$ but not $[(0{:}1{:}0)]$ has dual coordinates $(0, \ell_1, \ell_2)$ with $\ell_1\neq 0$, hence cuts the chart in the single height $y=-\ell_2/\ell_1$. The same computation with the roles of the first two coordinates exchanged controls vertical lines. Consequently a non-horizontal line meets each horizontal row at most once, two points of the chart determine at most one line, and an affine point lies on at most one line through $[(1{:}0{:}0)]$. If a line misses $[(1{:}0{:}0)]$ and meets $y=0$ and $y=1$, every further intersection $(x,t)$ satisfies $x=(1-t)x_0+tx_1$.
+
+\paragraph{Vertical rescaling.}
+For $b\neq b'$ set $\delta=b'-b$. The diagonal linear automorphism
+\[
+(x,y,z)\mapsto \bigl(x,\ \delta^{-1}y-(b\delta^{-1})z,\ z\bigr)
+\]
+fixes $[(1{:}0{:}0)]$ and $[(0{:}1{:}0)]$ and sends $[(x,y,1)]$ to $[(x,(y-b)/\delta,1)]$. Its dual automorphism preserves the dot product, so the induced maps on points and lines preserve incidence.
+
+\paragraph{Normalization of two points.}
+Representatives of two distinct points are linearly independent. Extending them by a vector outside their span gives a basis of $F^3$. Transporting that basis to the standard basis of $F^3$ sends the two points to $[(1{:}0{:}0)]$ and $[(0{:}1{:}0)]$. The inverse-transpose linear map is the dual collineation: the matrix identity $M^\top (M^{-1})^\top=I$ shows that the dual pairing is preserved, hence incidence is preserved.
+
+\paragraph{Bushes and the grid.}
+Let $L_h$ be the lines of $L'$ through $p_0$ but not $p_1$, and let $L_v$ be the lines through $p_1$ but not $p_0$. Distinct lines through one point meet only there, so the points of $P'$ on those lines, with the common point deleted, are pairwise disjoint. Each such line contributes at least $m_L-1$ points, and therefore
+\[
+(m_L-1)\,|L_h|\le |P'|,\qquad (m_L-1)\,|L_v|\le |P'|.
+\]
+After the normalization, $B$ is the set of heights of the images of lines in $L_h$ and $A$ is the set of abscissae of the images of lines in $L_v$. Passing to images only decreases cardinality, so the same inequalities hold for $|A|$ and $|B|$.
+
+A point of $P'$ other than $p_0$ and $p_1$ that lies on some line of $L'$ through each of them is either on the join $p_0p_1$, or off that join. The join contributes at most $M_L$ points of $P'$ when it belongs to $L'$, and none otherwise. An off-join point is the intersection of one line from each bush; its image is the affine point $(a,b)$ with $a\in A$ and $b\in B$. These two families partition the double bush, which is the stated bound.

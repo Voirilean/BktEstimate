@@ -1,0 +1,27 @@
+\section*{Card L02: Popular-column extraction and product-witness counting}
+
+\subsection*{Formalized Declarations}
+The contracted statement \texttt{Impl.Incidence.ResidualCubic.ColumnExtraction.Statement} and its proof \texttt{column\_extraction} live in \texttt{src/Impl/Incidence/ResidualCubic/ColumnExtraction.lean}. It is checked by \texttt{Targets.L02.verify\_l02}.
+
+The statement asks: for a commutative group $\alpha$, finite sets $U,V \subseteq \alpha$, an incidence grid $G \subseteq U \times V$, and $K \ge 1$ with $U,V$ nonempty and every row $u \in U$ carrying at least $|V|/(2K)$ incidences, there exists a nonempty $W \subseteq V$ with $|V| \le (4K)|W|$ and
+\[
+  |W W|\,|U|^2 \le 16 K^2\,|S|^2\,|UU|,\qquad S = G.\mathrm{image}(\cdot_1\cdot\cdot_2).
+\]
+
+The engine is the already formalized theorem \texttt{Impl.Incidence.HorizontalProductWitnesses.popular\_columns\_product\_bound}, whose conclusion is exactly the displayed inequality once applied with $A := U$ and label set $S$.
+
+\subsection*{Proof Overview}
+
+\paragraph{1. Row degrees imply column-witness degrees.}
+Fix $a \in U$. The hypothesis gives $|V| \le |G_a| \cdot (2K)$ where $G_a = \{p \in G : p.1 = a\}$. Since $G \subseteq U \times V$, the projection $(u,w) \mapsto w$ maps $G_a$ into $\{w \in V : a w \in S\}$: indeed $p \in G$ gives $p.1 \in U$, $p.2 \in V$, and $p.1 p.2 = a p.2 \in S$ because $S$ is the image of $G$ under $(u,v) \mapsto uv$. This map is injective on $G_a$ (the first coordinate is constantly $a$, so equality of second coordinates forces equality of pairs). Hence
+\[
+  |G_a| \le |\{w \in V : aw \in S\}|,
+\]
+and multiplying by the nonnegative factor $2K$ yields the row-degree hypothesis
+\[
+  |V| \le |\{w \in V : aw \in S\}| \cdot (2K)
+\]
+required by \texttt{popular\_columns\_product\_bound}. In Lean the injection is built with \texttt{Finset.card\_le\_card\_of\_injOn}, converting the Set-valued hypotheses back to finset membership via \texttt{Finset.mem\_coe}.
+
+\paragraph{2. Applying the product-witness bound.}
+With $U$ nonempty, $V$ nonempty, $K \ge 1$ and the derived row hypothesis in hand, \texttt{popular\_columns\_product\_bound U V S K} returns $W \subseteq V$ that is nonempty, satisfies $|V| \le (4K)|W|$, and obeys $|WW|\,|U|^2 \le 16K^2|S|^2|UU|$. Unfolding the local definition $S = G.\mathrm{image}(\cdot_1\cdot\cdot_2)$ gives precisely the contracted conclusion; no additional combinatorics is needed.

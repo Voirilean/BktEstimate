@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Card C06D2 --- Popular non-horizontal lines through two common grid heights}
+
+\paragraph{Corresponding declarations.}
+The locked target is \texttt{Targets.C06D2.verify\_popular\_lines}, whose
+proposition is \texttt{Impl.CollinearTriples.PopularLines.Statement}.  It is
+implemented by \texttt{Impl.CollinearTriples.PopularLines.popular\_lines}.
+The module uses the grid normalization of card C06D1
+(\texttt{Impl.CollinearTriples.GridIncidence}) and the non-horizontal row
+uniqueness of card C06B
+(\texttt{Targets.C06B.nonhoriz\_line\_at\_most\_one\_on\_row},
+\texttt{Targets.C06B.affinePt\_injective}).
+
+\paragraph{Setting.}
+We work in the normalized chart after the projective transformation sending the
+two bush points to $[1:0:0]$ and $[0:1:0]$.  A finite set $P_{\mathrm{img}}$ of
+affine grid points lies in rows indexed by $B\subseteq F$: for every
+$p\in P_{\mathrm{img}}$ there are $x\in F$, $b\in B$ with
+$p=[x:b:1]$.  The lines $L_0$ avoid $[1:0:0]$, hence are non-horizontal, and
+therefore meet each row in \emph{at most one} point.  We assume
+$|P_{\mathrm{img}}|,|L_0|\le N$, $|B|\le N^{1/2+\varepsilon}$ and
+$I(P_{\mathrm{img}},L_0)\ge N^{3/2-\varepsilon}$ with
+$0<\varepsilon\le 1/160$.  We take $C=1$, $K=40$, $c=1/16$ and
+$N_0=2^{160}$.
+
+\paragraph{Step 1: popularity among lines.}
+Let $t=I(P_{\mathrm{img}},L_0)/(2|L_0|)$ and
+$L_1=\{l\in L_0 : \deg_{P_{\mathrm{img}}}(l)\ge t\}$.  Lines outside $L_1$
+contribute at most $t|L_0|=I/2$ incidences, so
+$I(P_{\mathrm{img}},L_1)\ge I/2\ge \tfrac12 N^{3/2-\varepsilon}$.  Since
+$|L_0|\le N$ and $N^{3/2-\varepsilon}=N\cdot N^{1/2-\varepsilon}$, every
+$l\in L_1$ satisfies $\deg(l)\ge \tfrac12 N^{1/2-\varepsilon}$.
+
+\paragraph{Step 2: rows met by popular lines.}
+For $b\in B$ let $\mu(b)=\#\{l\in L_1: l \text{ meets row } b \text{ at a point of }
+P_{\mathrm{img}}\}$.  On a non-horizontal line, distinct points of
+$P_{\mathrm{img}}$ have distinct heights (otherwise
+\texttt{nonhoriz\_line\_at\_most\_one\_on\_row} forces equality, and
+\texttt{affinePt\_injective} upgrades this to equality of points).  Hence the
+height map injects the incidence fibre of $l$ into the set of rows met by $l$,
+and double counting gives
+$\sum_{b\in B}\mu(b)\ge\sum_{l\in L_1}\deg(l)\ge\tfrac12 N^{3/2-\varepsilon}$.
+Pigeonhole over $|B|\le N^{1/2+\varepsilon}$ yields $b_0\in B$ with
+$\mu(b_0)\ge \tfrac12 N^{1-2\varepsilon}$.
+
+\paragraph{Step 3: the second height.}
+Put $L_2=\{l\in L_1: l\text{ meets row }b_0\}$.  Each $l\in L_2$ has at least
+$\tfrac12 N^{1/2-\varepsilon}-1\ge \tfrac14 N^{1/2-\varepsilon}$ further rows
+(the bound $N^{1/2-\varepsilon}\ge4$ follows from $\varepsilon\le1/160$ and
+$N\ge2^{160}$).  Counting pairs $(l,b)$ with $l\in L_2$, $b\ne b_0$ met by $l$,
+and pigeonholing once more over $B\setminus\{b_0\}$, gives $b_1\ne b_0$ in $B$
+and at least $\tfrac18 N^{1-4\varepsilon}$ lines of $L_2$ meeting row $b_1$.
+Renaming constants ($K=40$) this is $\Omega(N^{1-K\varepsilon})$ lines meeting
+both heights; each line $l\in L_1$ still has $\Omega(N^{1/2-K\varepsilon})$
+points, and the witness at height $b_0$ is unique by C06B.
+
+All real-power estimates use \texttt{Real.rpow\_add},
+\texttt{Real.rpow\_mul}, \texttt{Real.rpow\_le\_rpow} and
+\texttt{Real.rpow\_le\_rpow\_of\_exponent\_le}.  No new axiom, no weakened
+hypothesis and no forbidden declaration (\texttt{sorry}, \texttt{admit},
+\texttt{axiom}, \texttt{native\_decide}, \texttt{implemented\_by},
+\texttt{unsafe}, \texttt{sorryAx}) occurs in the proof.
+
+\end{document}

@@ -1,0 +1,41 @@
+\section*{Card C01: Sumset, Dilation, Pl\"unnecke--Ruzsa, and Incidence Cauchy--Schwarz}
+
+\subsection*{Formalized Declarations}
+All eight target theorems in \texttt{Targets.C01} are proved in \texttt{Impl.Combinatorics.SumsetFoundations} (\texttt{src/Impl/Combinatorics/SumsetFoundations.lean}):
+\begin{enumerate}
+  \item \texttt{l2\_dilation\_sumset\_lower\_bound}: $L^2$ Cauchy--Schwarz dilation sumset lower bound in finite fields.
+  \item \texttt{dilation\_sumset\_lower\_bound}: Bourgain--Katz--Tao Lemma 2.1 dilation sumset lower bound.
+  \item \texttt{ruzsa\_triangle\_ineq}: Ruzsa triangle inequality $|B|\,|A - C| \le |A - B|\,|B - C|$ in finite abelian groups.
+  \item \texttt{ruzsa\_covering}: Ruzsa covering lemma (Lemma 3.2).
+  \item \texttt{plunnecke\_ruzsa\_add}: Additive Pl\"unnecke--Ruzsa inequality $|mB - nB| \le K^{m+n}|A|$ (Lemma 2.2).
+  \item \texttt{plunnecke\_ruzsa\_mul}: Multiplicative Pl\"unnecke--Ruzsa inequality $|B^m / B^n| \le K^{m+n}|A|$ (Lemma 2.2).
+  \item \texttt{projIncidences\_cauchy\_schwarz\_left}: Projective point--line incidence bound $I(P,L) \le |P|^{1/2}|L| + |P|$ (Corollary 5.2).
+  \item \texttt{projIncidences\_cauchy\_schwarz\_right}: Dual projective incidence bound $I(P,L) \le |L|^{1/2}|P| + |L|$ (Corollary 5.2).
+\end{enumerate}
+
+\subsection*{Proof Overview}
+
+\paragraph{1. Dilation Sumset Lower Bounds (Lemma 2.1).}
+For a finite field $F$ with $q = |F| \ge 2$, let $S = F \setminus \{0\}$ so $|S| = q - 1 > 0$. For each $\xi \in S$ and $c \in A + \xi B$, let $r_\xi(c) = |\{(a,b) \in A \times B : a + \xi b = c\}|$.
+\begin{itemize}
+  \item By double counting and Cauchy--Schwarz (\texttt{Finset.sum\_mul\_sq\_le\_sq\_mul\_sq}),
+  \[
+    (|A|\,|B|)^2 = \left(\sum_{c \in A + \xi B} r_\xi(c)\right)^2 \le |A + \xi B| \sum_{c \in A + \xi B} r_\xi(c)^2.
+  \]
+  \item Summing the energy $E_\xi = \sum_c r_\xi(c)^2$ over $\xi \in S$ and exchanging the summation with pairs $q = ((a_1,b_1),(a_2,b_2)) \in (A \times B)^2$ satisfying $a_1 + \xi b_1 = a_2 + \xi b_2$, each diagonal pair $(a_1,b_1) = (a_2,b_2)$ contributes $|S|$ and each off-diagonal pair contributes at most $1$ (since $b_1 = b_2, a_1 \ne a_2$ gives $0$ solutions, and $b_1 \ne b_2$ determines $\xi = (a_2-a_1)(b_1-b_2)^{-1}$ uniquely). Thus
+  \[
+    \sum_{\xi \in S} E_\xi \le (|A|\,|B|)^2 + |A|\,|B|\,|S|.
+  \]
+  \item Choosing $\xi \in S$ minimizing $E_\xi$ gives $E_\xi \le (|A|\,|B|)^2/(q-1) + |A|\,|B|$, yielding \texttt{l2\_dilation\_sumset\_lower\_bound}.
+  \item Setting $x = |A|\,|B| \ge 1$, comparing $x \le q - 1$ against $x > q - 1$ (using $q \ge 2 \implies (q-1)/2 \ge q/10$) deduces \texttt{dilation\_sumset\_lower\_bound}.
+\end{itemize}
+
+\paragraph{2. Ruzsa Inequalities and Pl\"unnecke--Ruzsa (Lemmas 2.2 and 3.2).}
+Helper bridges \texttt{sumset\_eq\_add}, \texttt{prodset\_eq\_mul}, \texttt{sumset\_neg\_eq\_sub}, \texttt{prodset\_inv\_eq\_div}, \texttt{iterSum\_eq\_nsmul}, and \texttt{iterProd\_eq\_pow} translate the project definitions in \texttt{Specs.MainStatement} and \texttt{Specs.CombinatoricsHelpers} into Mathlib's pointwise \texttt{Finset} operations. The four results then follow from Mathlib's \texttt{Finset.ruzsa\_triangle\_inequality\_sub\_sub\_sub}, \texttt{Finset.ruzsa\_covering\_add}, \texttt{Finset.pluennecke\_ruzsa\_inequality\_nsmul\_sub\_nsmul\_add}, and \texttt{Finset.pluennecke\_ruzsa\_inequality\_pow\_div\_pow\_mul}.
+
+\paragraph{3. Projective Incidence Cauchy--Schwarz (Corollary 5.2).}
+Using the 3D cross product \texttt{cross3} and \texttt{cross3\_zero\_proportional} / \texttt{dot3\_zero\_cross3}, we prove \texttt{projIncident\_unique\_point}: two distinct projective lines $l_1 \ne l_2 \in \mathbb{P}(F^3)$ intersect in at most one projective point $p \in \mathbb{P}(F^3)$. Counting point degrees $\deg(p) = |\{l \in L : p \in l\}|$ and applying Cauchy--Schwarz gives
+\[
+  I^2 \le |P| \sum_{p \in P} \deg(p)^2 = |P| \sum_{l_1, l_2 \in L} |\{p \in P : p \in l_1 \cap l_2\}| \le |P|\,(I + |L|^2).
+\]
+If $I \le |P|$ the bound holds trivially; if $I > |P|$, then $(I - |P|)^2 = I^2 - 2|P|I + |P|^2 \le |P|\,|L|^2 - |P|(I - |P|) \le |P|\,|L|^2$, yielding $I \le |P|^{1/2}|L| + |P|$. By projective duality (\texttt{projIncidences\_symm}), swapping $P$ and $L$ proves \texttt{projIncidences\_cauchy\_schwarz\_right}.

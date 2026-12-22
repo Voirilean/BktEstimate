@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Card C06D3 --- Collinear triple extraction after vertical rescaling}
+
+\paragraph{Corresponding declarations.}
+The locked target is \texttt{Targets.C06D3.verify\_triple\_count}, whose
+proposition is \texttt{Impl.CollinearTriples.TripleCount.Statement}.  It is
+implemented by \texttt{Impl.CollinearTriples.TripleCount.triple\_count}.  The
+proof uses the vertical rescaling of card C06B
+(\texttt{Targets.C06B.affine\_vertical\_rescale}), the collinearity formula
+\texttt{Targets.C06B.nonhoriz\_line\_collinear\_formula}, the uniqueness of a
+non-horizontal line through two fixed heights
+(\texttt{Targets.C06B.nonhoriz\_line\_two\_points\_unique}), the at-most-one
+point per row property \texttt{Targets.C06B.nonhoriz\_line\_at\_most\_one\_on\_row},
+and \texttt{Targets.C06B.affinePt\_injective}.
+
+\paragraph{Setting.}
+We work in the normalized grid chart: $P_{\mathrm{img}}\subseteq A\times B$
+with $|A|,|B|\le C N^{1/2+\varepsilon}$, a family $L_1$ of non-horizontal lines
+each meeting $\ge cN^{1/2-K_1\varepsilon}$ points of $P_{\mathrm{img}}$, and two
+heights $b_0\ne b_1$ in $B$ met by $\ge cN^{1-K_1\varepsilon}$ lines of $L_1$,
+each with a unique witness.  We take $C=1$, $K_1=20$, $K_2=40$, $c=1/16$ and
+$N_0=2^{40}$; the bound $\varepsilon\le 1/(4K_2)=1/160$ keeps all exponents
+positive and forces every popular line to have at least $64$ grid points.
+
+\paragraph{Step 1: vertical rescaling.}
+Apply the incidence-preserving transformation $\tau_P,\tau_L$ of C06B sending
+$b_0\mapsto 0$, $b_1\mapsto 1$.  It fixes $[1:0:0]$, so rescaled lines remain
+non-horizontal.  Put $B'=g(B)$ with $g(y)=(y-b_0)/(b_1-b_0)$.  Then $g$ is
+injective, $|B'|=|B|$, and $0,1\in B'$.  The image $P_0=\tau_P(P_{\mathrm{img}})$
+still lies in $A\times B'$; choose $(x(p),t(p))\in A\times B'$ with
+$p=[x(p):t(p):1]$.
+
+\paragraph{Step 2: witnesses at heights $0$ and $1$.}
+Each rescaled line $l$ meets row $0$ at $p_0(l)=[x_0(l):0:1]$ and row $1$ at
+$p_1(l)=[x_1(l):1:1]$, with $x_0(l),x_1(l)\in A$.  Let
+\[
+ D=\{(p,l)\in P_0\times L'_1:\ p\in l,\ t(p)\ne0,1\}.
+\]
+A non-horizontal line meets each row at most once, so each $l$ loses at most
+two of its $\ge cN^{1/2-K_1\varepsilon}\ge4$ points; hence it contributes at
+least half of them.  Since $|L'_1|\ge cN^{1-K_1\varepsilon}$, we get
+$|D|\ge \tfrac{c^2}{2}N^{3/2-K_2\varepsilon}$ (using $K_2=2K_1$).
+
+\paragraph{Step 3: an injective triple map.}
+Define $\Phi(p,l)=(t(p),x_0(l),x_1(l))$.  If $\Phi(p,l)=\Phi(p',l')$ then by
+\texttt{nonhoriz\_line\_two\_points\_unique} the lines $l,l'$ (both through
+$[x_0:0:1]$ and $[x_1:1:1]$) coincide, and by row uniqueness $p=p'$.  Thus
+$\Phi$ is injective on $D$, and its image $T=\Phi(D)$ satisfies
+$|T|=|D|$, $T\subseteq B'\times A\times A$ and
+$|T|\ge (c/32)N^{3/2-K_2\varepsilon}$.
+
+\paragraph{Step 4: the collinearity relation.}
+For $(p,l)\in D$ the formula of C06B gives
+$x(p)=(1-t)x_0(l)+t x_1(l)\in A$, with $t\ne0,1$.  This is exactly equation
+(15) of Bourgain--Katz--Tao:
+\[
+ \bigl|\{(t,x_0,x_1)\in B'\times A\times A:\ (1-t)x_0+t x_1\in A,\ t\ne0,1\}\bigr|
+ \gtrsim N^{3/2-C\varepsilon}.
+\]
+
+All real-power estimates use \texttt{Real.rpow\_add},
+\texttt{Real.rpow\_le\_rpow},
+\texttt{Real.rpow\_le\_rpow\_of\_exponent\_le} and
+\texttt{Real.rpow\_natCast\_mul}.  No new axiom, no weakened hypothesis and no
+forbidden declaration (\texttt{sorry}, \texttt{admit}, \texttt{axiom},
+\texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe},
+\texttt{sorryAx}) occurs in the proof.
+
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+
+\title{Notes for card C06A4M4}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Dense bipartite grid pruning}
+
+The locked declaration is \verb|Targets.C06A4M4.prune_dense_grid|.
+Its implementation is \verb|Impl.Incidence.DenseGridPruning.prune_dense_grid|.
+This pruning lemma is an auxiliary step for the Cartesian grid argument
+in the formalization of Section~6 of Bourgain, Katz and Tao.
+
+Let $U$ and $V$ be nonempty finite sets, let $G\subseteq U\times V$,
+and assume $K\ge 1$ and $|U||V|\le K|G|$. The goal is to find nonempty
+$U_0\subseteq U$ and $V_0\subseteq V$ and an edge set
+$G_0\subseteq G\cap (U_0\times V_0)$ with
+\[
+  |G_0|\ge \frac{|U||V|}{2K},
+  \qquad
+  \deg_{G_0}(u)\ge \frac{|V_0|}{4K}\quad(u\in U_0),
+  \qquad
+  \deg_{G_0}(v)\ge \frac{|U_0|}{4K}\quad(v\in V_0).
+\]
+
+\section{Proof}
+
+For the current left side $A$, right side $B$, and edge set
+$E\subseteq A\times B$, the helper \verb|prune_with_budget| maintains
+\[
+  2|U||V|+|A||V|+|B||U| \le 4K|E|.
+\]
+Initially $(A,B,E)=(U,V,G)$, so this follows by multiplying the density
+hypothesis by four.
+
+If $u\in A$ has $4K\deg_E(u)<|V|$, delete $u$ and all edges with first
+coordinate $u$. The left side of the invariant decreases by $|V|$,
+and the right side decreases by $4K\deg_E(u)$. The helper
+\verb|card_filter_partition| gives the exact edge count by partitioning
+$E$ into the deleted fiber and its complement. Deleting a right vertex
+with $4K\deg_E(v)<|U|$ preserves the invariant by the same argument.
+Every deletion decreases $|A|+|B|$, so the recursion reaches a state
+where both degree bounds hold with $|U|$ and $|V|$ as thresholds.
+
+In that state, dropping the nonnegative terms $|A||V|$ and $|B||U|$
+gives the required bound on $|E|$. Since $|U||V|>0$, an edge
+survives and supplies a witness of nonemptiness on each side.
+Finally $A\subseteq U$ and $B\subseteq V$ give the stated degree
+bounds with the remaining side sizes.
+
+\end{document}

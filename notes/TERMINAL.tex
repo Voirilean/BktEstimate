@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsfonts}
+
+\title{Main results of the Bourgain--Katz--Tao paper}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+The locked proposition \texttt{Specs.MainStatement.MainPaperProp} is a
+conjunction of six results from \emph{A Sum-Product Estimate in Finite
+Fields, and Applications}, GAFA 14 (2004), 27--57. In the order of
+the conjuncts, the proofs are:
+\begin{enumerate}
+  \item \texttt{Targets.C04} (\texttt{verify\_c04}).
+    Theorem 1.1 gives a power improvement over linear growth for the larger
+    of the sumset and the product set in the specified intermediate
+    size range over a prime field.
+  \item \texttt{Targets.C05} (\texttt{verify\_c05}).
+    Theorem 4.3 bounds the size of the subfield and the exceptional set
+    when a sufficiently large set in a finite field has both small
+    sumset and small product set. Outside the exceptional set, the
+    original set lies in a nonzero scalar dilate of the subfield.
+  \item \texttt{Targets.C06} (\texttt{verify\_c06}).
+    Theorem 6.2 improves the exponent $3/2$ in the point--line incidence
+    bound in the projective plane over a prime field, for
+    $|P|,|L|\le q^\alpha$ and $0<\alpha<2$.
+  \item \texttt{Targets.C07} (\texttt{verify\_c07}).
+    Theorem 7.1 gives a squared distance set of size at least
+    $c|P|^{1/2+\varepsilon}$ over $\mathbb{Z}/p\mathbb{Z}$
+    for $p\equiv 3\pmod 4$ and point sets in the specified size range.
+  \item \texttt{Targets.C08} (\texttt{verify\_c08}).
+    Theorem 8.1 bounds the size of a set containing a line family
+    of order $q^2$ in three dimensions when every affine plane contains
+    at most $K_W q$ lines from the family.
+  \item \texttt{Targets.C09} (\texttt{verify\_c09}).
+    For a Besicovitch set, choose one contained line in each direction
+    $(1,u,v)$. The resulting $q^2$ lines are distinct, and the plane
+    normal imposes one affine equation on $(u,v)$, leaving at most $q$
+    choices when the plane contains any such line. Applying Theorem 8.1
+    yields the lower bound $c q^{5/2+\varepsilon}$.
+\end{enumerate}
+
+Each declaration has the type of its corresponding conjunct, so
+repeated conjunction introduction gives
+\texttt{Impl.MainTheorem.main\_paper\_theorems}. The locked
+\texttt{Targets.TERMINAL} module checks this declaration directly in
+\texttt{verify\_terminal}.
+
+\end{document}

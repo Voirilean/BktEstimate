@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08C4. Two rulings of the determinant quadric}
+For the surface count in Lemma 8.2 of Bourgain, Katz and Tao, the statement
+\texttt{Targets.C08C4.line\_in\_ruling} is proved by
+\texttt{Impl.Applications.Wolff.Regulus.RulingClassification.Main.}\allowbreak
+\texttt{line\_in\_ruling}.  Write \(E\) for the fixed linear change of
+homogeneous coordinates. Suppose the whole affine line \(x(t)=p+td\) maps
+into the determinant quadric under \(x\mapsto E(x,1)\).
+
+\paragraph{Projective directions.}
+The lemma \texttt{common\_dir} says that two vectors in \(F^2\) with
+vanishing minor are both scalar multiples of one vector \(e\) of the form
+\((1,r)\) or \((0,1)\). Divide by a nonzero first coordinate if available.
+Otherwise take the second coordinate axis. This includes the case of a zero
+vector. Applying the result to both rows of a singular matrix gives the
+factorization in \texttt{factor}.
+
+\paragraph{The third point.}
+Set \(A=E(p,1)=uv^{\mathsf T}\) and \(B=E(p+d,1)=wz^{\mathsf T}\).
+By linearity, \(E(x(t),1)=(1-t)A+tB\). Expanding the determinant as in
+\texttt{det\_mix} gives
+\[
+  0=\det((1-t)A+tB)
+   = (1-t)t\det[u,w]\det[v,z].
+\]
+Since \(|F|\ge 3\), \texttt{third\_parameter} provides a value of \(t\)
+outside \(\{0,1\}\). Hence one of the two minors vanishes.
+
+\paragraph{One fixed ruling.}
+If \(u=ae\) and \(w=be\), then for every \(t\) the image matrix equals
+\(e((1-t)av+tbz)^{\mathsf T}\). This is the first family in
+\texttt{rulingParam} by \texttt{col\_mix}. If \(v=ae\) and \(z=be\), it
+equals \(((1-t)au+tbw)e^{\mathsf T}\), the transposed family by
+\texttt{row\_mix}. Thus a single index works for all points of the line.
+No division by \(2\) is used, so the argument includes characteristic two.
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{C06. The incidence bound of Bourgain, Katz and Tao}
+
+Fix \(0<\alpha<2\). For a prime \(q\), put \(N=q^\alpha\).
+Let \(P\) and \(L\) be sets of points and lines in the projective plane
+over \(\mathbb F_q\), each of size at most \(N\).
+Theorem~6.2 of Bourgain, Katz and Tao asserts that
+\[
+  I(P,L)=\#\{(p,\ell)\in P\times L \mid p\in\ell\}
+     \le C N^{3/2-\varepsilon}
+\]
+for positive \(C,\varepsilon\) depending only on \(\alpha\).
+The declaration \texttt{Impl.Incidence.Theorem6\_2.theorem6\_2}
+proves \texttt{Specs.MainStatement.Theorem6\_2\_Prop}.
+The module \texttt{Targets.C06} checks it as \texttt{verify\_c06}.
+
+\paragraph{Choosing constants.}
+First take \(C_0,K,c_1,C_1,\varepsilon_D>0\) from
+\texttt{Targets.C06D.collinear\_triples\_from\_high\_incidences}.
+Use precisely these \(K,c_1,C_1\), together with \(\alpha\), in
+\texttt{Targets.C06A.grid\_collinearity\_contradiction}
+to obtain \(\varepsilon_A,Q_0>0\). Set
+\[
+ \varepsilon=\min\{\varepsilon_D,\varepsilon_A,1/2\},
+ \qquad s=3/2-\varepsilon .
+\]
+Now C06D supplies the scale threshold \(N_0(\varepsilon)\).
+Take \(C=\max\{C_0,N_0(\varepsilon),Q_0^\alpha\}\).
+All choices precede the choice of \(q,P,L\).
+
+\paragraph{Small scales.}
+If \(N\le C\), then \(N\ge 1\) and \(s\ge 1\), so
+\[
+ I(P,L)\le |P||L|\le C N\le C N^s .
+\]
+The first inequality counts a subset of the Cartesian product.
+This also covers empty sets and requires no rounding of \(N\).
+
+\paragraph{Large scales.}
+If \(N>C\), then \(N\ge N_0(\varepsilon)\) and \(q\ge Q_0\)
+by strict monotonicity of the positive power \(\alpha\).
+Suppose \(I(P,L)>C N^s\). Since \(C\ge C_0\), the geometric
+extraction in C06D produces \(A,B\subseteq\mathbb F_q\) with
+\[
+ |A|,|B|\le C_1N^{1/2+K\varepsilon},\qquad
+ T(A,B)\ge c_1N^{3/2-K\varepsilon},
+\]
+where, as in equations (14)--(15) of the paper,
+\[
+ T(A,B)=\#\{(t,x_0,x_1)\in B\times A\times A \mid
+ t\notin\{0,1\},\ (1-t)x_0+tx_1\in A\}.
+\]
+The last coordinate condition says that the line through
+\((x_0,0)\) and \((x_1,1)\) meets the grid at height \(t\).
+For these very sets the sum-product estimate in C06A gives
+\(T(A,B)<c_1N^{3/2-K\varepsilon}\), a contradiction.
+Thus the same incidence bound holds at every scale.
+
+\end{document}

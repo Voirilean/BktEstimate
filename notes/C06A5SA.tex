@@ -1,0 +1,59 @@
+\section*{C06A5SA. Additive refinement with popular fibers}
+
+The declaration \texttt{Targets.C06A5SA.refine\_with\_popular\_fibers} is proved by
+\texttt{Impl.Incidence.GridAdditiveRefinement.refine\_with\_popular\_fibers}.
+It quantifies the refinement in the proof of Bourgain--Katz--Tao,
+Theorem 6.2, equations (15)--(18), pp.~17--18.
+
+\paragraph{Parameters.}
+Let $c,C>0$ be the constants of
+\texttt{Targets.C06A3.small\_sumset\_from\_slope}. Set
+\[
+ L_0=\max\{2,C,1/c\},\qquad D=5C+12.
+\]
+These choices precede the choice of the prime $q$, the sets and both scales.
+Suppose $H>0$, $L\ge L_0$, and $|A|,|B|\le LH$. Write $T$ for the number of
+triples $(t,x_0,x_1)\in B\times A\times A$ satisfying $t\ne 0,1$ and
+$(1-t)x_0+tx_1\in A$. Assume $H^3\le LT$.
+
+\paragraph{Retain popular endpoints.}
+For $x\in A$, let $F_x$ be the set of pairs $(t,x_0)$ forming such a triple
+with $x_1=x$. By \texttt{Targets.C06A1.popular\_fiber\_subset} there is an
+$A'\subseteq A$ such that the count $T'$ restricted to $x_1\in A'$ satisfies
+\[
+ T\le 2T',\qquad T\le 2|A'||A||B|,\qquad
+ T\le 2|F_x||A|\quad(x\in A').
+\]
+The estimate used three times below is \texttt{pair\_scale}. Whenever
+$u\ge 0$, $y\le LH$ and $T\le 2uy$, we have
+$H^3\le 2Luy\le L^3uH$, hence $H^2\le L^3u$.
+Taking $u=|F_x|$ and then $u=|A'||A|$ gives
+\[
+ H^2\le L^3|F_x|\quad(x\in A'),\qquad
+ H^2\le L^3|A'||A|\le L^4|A'|H.
+\]
+Thus $H\le L^4|A'|$ and $A'\ne\varnothing$.
+
+\paragraph{Choose the slope.}
+Since $T'\ge T/2>0$, \texttt{Targets.C06A2.exists\_popular\_slope}
+gives $t\in B\setminus\{0,1\}$ for which
+\[
+ G=\{(x_0,x_1)\in A\times A':(1-t)x_0+tx_1\in A\}
+ \quad\text{satisfies}\quad T'\le |G||B|.
+\]
+Using $T\le 2|G||B|$ gives $H^2\le L^3|G|$, so that
+$|A||A'|\le L^2H^2\le L^5|G|$. This is the density condition with $K=L^5$.
+
+\paragraph{One subset for all three bounds.}
+Apply the slope theorem to obtain $X\subseteq A'$ with
+\[
+ |X|\ge cK^{-C}|A'|,\qquad
+ |X+X|\le C K^C |A|^3/|A'|^2.
+\]
+The lemma \texttt{bsg\_scale} uses $1\le Lc$ and $C\le L$ to give
+\[
+ H\le L^4|A'|\le L^5K^C|X|\le L^D|X|,\qquad
+ |X+X|\le L K^C (LH)^3 (L^4/H)^2=L^D H.
+\]
+Finally, every $x\in X$ belongs to $A'$, so $H^2\le L^3|F_x|\le L^D|F_x|$.
+The fiber is always counted in the original grid $A,B$, even after passing to $X$.

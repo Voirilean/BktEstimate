@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C06A4B: Popular abscissa and large translated fiber graph}
+
+We work in the finite ring $ZMod\,q$.  For finite sets $A,B\subseteq ZMod\,q$
+recall from \texttt{Impl.Incidence.GridPopularSlice} the fiber
+\[
+  \mathrm{fiber}(A,B,x_1)=\{(t,x_0)\in B\times A : t\ne 0,\ t\ne 1,\ 
+    (1-t)x_0+t x_1\in A,\ x_1\in A\}.
+\]
+
+\textbf{Statement (\texttt{Targets.C06A4B.popular\_abscissa},
+\texttt{Impl.Incidence.PopularAbscissa.popular\_abscissa}).}
+Let $A,A_{\mathrm{add}},B$ be finite subsets of $ZMod\,q$ with $A\ne\varnothing$,
+let $\theta>0$ satisfy $\theta\le |\mathrm{fiber}(A,B,x_1)|$ for every
+$x_1\in A_{\mathrm{add}}$, and assume
+$4|B|\,|A|\le |A_{\mathrm{add}}|\,\theta$.  Then there is $x_0\in A$ with
+\[
+  \frac34\,|A_{\mathrm{add}}|\,\theta/|A|
+  \le \bigl|\{(t,x_1)\in B\times A_{\mathrm{add}} :
+       t\ne0,\ t\ne1,\ (1-t)x_0+t x_1\in A,\ x_1\ne x_0\}\bigr|.
+\]
+
+\textbf{Proof outline.}
+
+\begin{enumerate}
+\item Since $\theta>0$, each fiber $\mathrm{fiber}(A,B,x_1)$, $x_1\in
+  A_{\mathrm{add}}$, is nonempty; membership in a fiber forces $x_1\in A$.
+  Hence $A_{\mathrm{add}}\subseteq A$.
+\item Therefore $|A_{\mathrm{add}}|\theta\le |A|\theta$, and with $|A|>0$ the
+  hypothesis $4|B||A|\le|A_{\mathrm{add}}|\theta$ yields $4|B|\le\theta$,
+  equivalently $\theta-|B|\ge \tfrac34\theta$.
+\item Let $R=\{(t,x_0,x_1)\in B\times A\times A_{\mathrm{add}} :
+  t\ne0, t\ne1, (1-t)x_0+t x_1\in A,\ x_0\ne x_1\}$.  Partitioning $R$
+  according to $x_0$ gives $\sum_{x_0\in A}|S_{x_0}|=|R|$, where
+  $S_{x_0}=\{(t,x_1)\in B\times A_{\mathrm{add}} : t\ne0, t\ne1,
+  (1-t)x_0+t x_1\in A,\ x_1\ne x_0\}$ is the family in the statement.
+  Partitioning $R$ according to $x_1$ gives
+  $\sum_{x_1\in A_{\mathrm{add}}}|G_{x_1}|=|R|$, where
+  $G_{x_1}=\{(t,x_0)\in B\times A : t\ne0,t\ne1,
+  (1-t)x_0+t x_1\in A,\ x_0\ne x_1\}$.
+\item For every $x_1$ we have
+  $\mathrm{fiber}(A,B,x_1)\subseteq G_{x_1}\cup\{(t,x_1):t\in B\}$, hence
+  $|G_{x_1}|\ge |\mathrm{fiber}(A,B,x_1)|-|B|\ge\theta-|B|\ge\tfrac34\theta$.
+  Summing over $A_{\mathrm{add}}$ gives $|R|\ge\tfrac34|A_{\mathrm{add}}|\theta$.
+\item If all $x_0\in A$ violated the conclusion, strict summation over the
+  nonempty set $A$ would give $|R|<\tfrac34|A_{\mathrm{add}}|\theta$, a
+  contradiction.  Thus a popular abscissa exists.
+\end{enumerate}
+
+All cardinalities are natural numbers cast to $\mathbb R$; the diagonal
+estimate uses that the map $t\mapsto(t,x_1)$ is injective, so at most $|B|$
+fiber pairs lie on the diagonal $x_0=x_1$.  The proof uses only mathlib
+definitions and lemmas; the central axiom audit passes.
+\end{document}

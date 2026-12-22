@@ -1,0 +1,48 @@
+\section*{C06A5T: multiplicative refinement of the translated slice}
+
+The statement \texttt{Targets.C06A5T.extract\_translated} is implemented by
+\texttt{Impl.Incidence.GridMultiplicativeProduct.extract\_translated}.
+It formalizes the step after (18) in the proof of Theorem 6.2 of
+Bourgain, Katz and Tao (project PDF, p.~18). Write \(X=A_{\rm add}\),
+and fix the horizontal coordinate \(x_0\) supplied by the slice argument.
+
+\paragraph{Translation.}
+For each retained pair \((t,x)\), put \(y=x-x_0\). The map
+\((t,x)\mapsto(t,y)\) is injective, and the defining incidence gives
+\[
+  ty=((1-t)x_0+tx)-x_0\in A-x_0 .
+\]
+Both \(t\) and \(y\) are nonzero. Thus \texttt{translate\_slice} gives a graph
+which lifts without loss of edges to the unit group of the prime field.
+Use the nonzero parts of \(B\), \(X-x_0\), \(A-x_0\) for the two vertex
+sets \(U,V\) and the label set \(S\), respectively.
+
+\paragraph{The common scale.}
+The lemma \texttt{PaperBalancedProduct.extract} writes \(u=|U|\),
+\(v=|V|\), \(s=|S|\), and \(g\) for the number of edges. By hypothesis,
+\(u,v,s\le KH\) and \(H^2\le Kg\). Since \(g\le uv\), this implies
+\[
+ u,v\ge H/K^2,\qquad g\ge uv/K^3,\qquad s^3/(uv)\le K^4 H.
+\]
+Apply \texttt{Targets.C02.balog\_szemeredi\_gowers\_mul} with parameter
+\(K^3\). Denote its constants by \(c,D,b>0\). The refinements \(P\subseteq U\)
+and \(W_*\subseteq V\) satisfy
+\[
+  |P|,|W_*|\ge cK^{-(3D+2)}H,\qquad |P W_*|\le bK^{3D+4}H.
+\]
+Apply \texttt{Targets.C01.plunnecke\_ruzsa\_mul} with indices \((2,0)\)
+and simplify the iterated product by \texttt{Targets.C06A4A.iterProd\_two\_prodset}.
+This yields
+\[
+ |W_*W_*|\le \frac{|P W_*|^2}{|P|}
+       \le (b^2/c) K^{9D+10}H .
+\]
+Since \(K\ge1\), the choice \(C=9D+10+b^2/c\) suffices for both bounds.
+
+\paragraph{Return to the field.}
+The inclusion of the unit group in the field takes \(W_*\) injectively to
+a nonempty \(W\subseteq X-x_0\) with \(0\notin W\) and preserves products.
+By \texttt{sumset\_card\_le\_of\_subset\_shift}, the map
+\(z\mapsto z+2x_0\) embeds \(W+W\) in \(X+X\).
+Consequently the very same \(W\) satisfies the two growth estimates
+used in the application of Theorem 1.1.

@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08H1. Affine coordinates for two skew lines and a pivot}
+
+The first coordinate change in the proof of Bourgain, Katz and Tao,
+Lemma 8.4 (p. 27), is implemented by
+\texttt{Impl.Applications.Wolff.ProjectiveEncoding.Normalization.normalize\_frame}.
+The locked theorem \texttt{Targets.C08H1.normalize\_frame} asserts the existence
+of a frame in \texttt{Specs.WolffEncoding} with the prescribed three axes.
+
+Let the pivot $s$ meet the two bases $a,b$ at $O,P$ respectively.
+These points differ since $a$ and $b$ are disjoint. By shifting their
+parameters write the bases as $O+xA$ and $P+yB$. Put $C=P-O$ and define
+\[
+ E(x,y,z)=O+xA+yB+zC.
+\]
+No nonzero vector $n$ is orthogonal to all three directions.
+Indeed, if $n\cdot C=0$ then $n\cdot P=n\cdot O$.
+If also $n\cdot A=n\cdot B=0$, the plane
+$\{X:n\cdot X=n\cdot O\}$ contains both bases, contrary to skewness.
+
+The lemma \texttt{common\_normal} from the affine geometry module for C08A
+gives a nonzero normal to $B,C$ by counting over the finite field.
+Its pairing with $A$ is nonzero. Pairing an equality
+$E(x,y,z)=E(x',y',z')$ with this normal gives $x=x'$ by cancellation.
+The other two choices of direction pair give $y=y'$ and $z=z'$.
+This works in characteristic two as well.
+
+For any nonzero $(u,v,w)$ the direction $uA+vB+wC$ is nonzero by
+injectivity, and translating along it gives exactly
+$E(x+ur,y+vr,z+wr)$ as $r$ varies. This proves the straight-line
+property of the frame. Finally $E(x,0,0)$ and $E(0,y,1)$ parametrize the
+bases, and $E(0,0,z)=O+z(P-O)$ parametrizes $s$ by the two-point
+description \texttt{line\_through} proved in C08A.
+\end{document}

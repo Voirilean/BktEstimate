@@ -1,0 +1,37 @@
+\section*{C08G: A pivot and popular common bristles}
+
+This is the configuration in BKT, Section~8, just before Lemma~8.4.
+The locked theorem \texttt{Targets.C08G.popular\_chart} is implemented by
+\texttt{Impl.Applications.Wolff.BrushPopularity.Main.popular\_chart}.
+Write $q=|F|=n^2$ and let $D$ be the loss parameter.
+
+\paragraph{Stems and the pivot.}
+C08E gives skew bases $a,b\in M$ and a family $T\subseteq M$ of common
+stems with $n^2/D^{14}\le |T|\le q$. For each $t\in T$, C08F bounds the
+size of its refined brush $B(t)$ between $n^3/D^7$ and $n^3D^3$.
+If $m(h)$ counts stems whose brush contains $h$, the first moment is at
+least $|T|n^3/D^7$. All bristles lie in $M$, whose size is at most $Dn^4$.
+Cauchy--Schwarz gives a second moment of at least $|T|^2n^2/D^{15}$.
+Reindexing this moment by the first stem and averaging, C08G1 finds a
+pivot $s\in T$ with at least $n^4/D^{29}$ pairs
+$(t,h)$ with $h\in B(s)$ and $t\in\operatorname{hits}(T,h)$.
+
+\paragraph{Retaining disjoint stems.}
+The diagonal $t=s$ accounts for at most $n^3D^3$ pairs. The other
+intersecting stems account for at most $2(nD^{13})^2$ by the
+shared-endpoint bound of C08F. By C08G2, the remaining family $S\subseteq T$
+of stems disjoint from $s$ contributes at least $n^4/D^{30}$ pairs.
+
+\paragraph{Retaining popular bristles.}
+Discarding bristles with fewer than $n/D^{34}$ hits in $S$ costs at
+most $(n^3D^3)(n/D^{34})=n^4/D^{31}$ pairs. Each remaining bristle
+$h\in B(s)$ is disjoint from both bases. Its hits in $S$ meet the
+three pairwise disjoint lines $a,b,h$, so there are at most $nD^{13}$
+such hits. C08G3 packages these estimates as a family $H\subseteq B(s)$
+with $|H|\ge n^3/D^{44}$, each member having at least $n/D^{34}$ hits,
+and in particular at least two.
+
+The chart records these two hits, the incidence and disjointness
+conditions inherited from $S$ and $B(s)$, and the fact that all members
+are lines. The three-line bound passes from $M$ to $H$ by inclusion.
+The chart's cap $|S|\le q$ comes from the trimming in C08E.

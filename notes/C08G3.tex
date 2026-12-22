@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{C08G3. Popular bristles in the proof of (25)--(26)}
+
+This is the counting step of Bourgain, Katz and Tao, Section~8.
+The implementation
+\texttt{Impl.Applications.Wolff.BrushPopularity.PopularBristles} proves
+\texttt{popular\_bristles}, checked by
+\texttt{Targets.C08G3.popular\_bristles}.
+
+Write $B$ for the refined brush of the pivot $s$. For $h\in B$ let
+$m_h$ count the stems in $S$ meeting $h$. Each of these stems belongs
+to $M$ and meets both bases $a,b$. The three lines $a,b,h$ are pairwise
+disjoint by the brush condition and the assumption on the bases.
+Applying \texttt{TripleBound} to this subset of $M$ gives
+$m_h\le nD^{13}$.
+
+Retain $H=\{h\in B:m_h\ge n/D^{34}\}$. Since
+$m_h\le n/D^{34}+\mathbf 1_H(h)nD^{13}$ for every $h\in B$, we obtain
+\[
+  \frac{n^4}{D^{30}}
+  \le \sum_{h\in B}m_h
+  \le n^3D^3\frac{n}{D^{34}}+|H|nD^{13}
+  =\frac{n^4}{D^{31}}+|H|nD^{13}.
+\]
+Here the assumed upper bound on $|B|$ controls the first summand.
+Since $D\ge64$, the leftmost term is at least $2n^4/D^{31}$.
+Subtracting $n^4/D^{31}$ and dividing by $nD^{13}>0$ proves
+$|H|\ge n^3/D^{44}$. Finally,
+$2D^{34}\le D^{35}\le D^{80}\le n$, so each retained bristle
+meets at least two distinct stems, as required for the chart.
+
+\end{document}

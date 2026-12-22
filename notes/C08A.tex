@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08A. Affine lines and planes over a finite field}
+
+The module \texttt{Impl.Applications.Wolff.AffineGeometry.Main}
+proves the four declarations checked under \texttt{Targets.C08A}.
+These are the affine facts used in Bourgain, Katz and Tao, Section~8,
+in the incidence counts on pp.~21--22 and the hairbrush argument on
+pp.~24--25. Write $q=|F|$.
+
+\paragraph{Counting and identifying lines.}
+For $v\ne 0$, the map $t\mapsto p+tv$ is injective, so its image $l$
+has cardinality $q$ (\texttt{line\_card}). If $x=p+av$ and $y=p+bv$
+are distinct points of $l$, then
+\[
+ x+t(y-x)=p+\bigl(a+t(b-a)\bigr)v\in l.
+\]
+Because $y-x\ne 0$, these points form a subset of $l$ with $q$ elements.
+Thus they exhaust $l$ (\texttt{line\_through}). This description depends
+only on $x,y$, giving \texttt{line\_eq} and hence the uniqueness of an
+intersection point for distinct lines.
+
+\paragraph{Closure in a plane.}
+Write $B(n,x)=\sum_{i=1}^3 n_i x_i$. If $B(n,x)=B(n,y)=d$,
+then $B(n,y-x)=0$ and $B(n,x+t(y-x))=d$ for all $t$.
+The preceding parametrization proves \texttt{line\_in\_plane}.
+
+\paragraph{A plane through two intersecting lines.}
+Let $v,w$ be their directions and $x$ a common point.
+Since $q^3>q^2$, the map
+\[
+ F^3\longrightarrow F^2,\qquad a\longmapsto (B(a,v),B(a,w))
+\]
+has two distinct inputs with the same output. Their difference $n$
+is nonzero and annihilates both directions (\texttt{common\_normal}).
+Thus $B(n,\cdot)$ is constant on each line, with common value $B(n,x)$.
+The plane $B(n,z)=B(n,x)$ contains both lines
+(\texttt{spanning\_plane}). This argument needs no division by $2$
+and works in every characteristic.
+\end{document}

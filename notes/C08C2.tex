@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{C08C2. Adapted coordinates for three skew generators}
+
+In the skew case of Bourgain--Katz--Tao, Lemma~8.2, we put the
+three generating lines in a common coordinate system for the determinant
+quadric. Let \(F\) be a finite field. Set \(U=F^2\) and \(V=F^3\times F\).
+For pairwise skew affine lines \(a,b,c\) in \(F^3\), we construct a linear
+isomorphism \(E\colon V\longrightarrow U\times U\) such that the affine
+lifts \((x,1)\) of points on \(a,b,c\) lie respectively in the first
+summand, the second summand and the diagonal after applying \(E\).
+
+\paragraph{Complementary lifts.}
+By \texttt{Targets.C08C1.line\_lift} choose linear maps \(f,g,h\colon U\to V\)
+whose images contain the lifts of the three lines in order.
+By \texttt{Targets.C08C1.skew\_complements}, the map
+\(T(u,v)=f(u)+g(v)\) is an isomorphism. The same conclusion holds for
+the pairs \((f,h)\) and \((g,h)\). In particular, if \(g(u)=h(v)\),
+injectivity applied to \((u,0)\) and \((0,v)\) yields \(v=0\).
+The helper \texttt{zero\_parameter} also applies with \(f\) in place of \(g\).
+
+\paragraph{Normalizing the third line.}
+Write \(P=T^{-1}\) and \(P h(w)=(Xw,Yw)\), where \(X,Y\) are
+linear endomorphisms of \(U\). The identity
+\[
+  h(w)=f(Xw)+g(Yw)
+\]
+shows that \(Xw=0\) forces \(h(w)=g(Yw)\), hence \(w=0\).
+Likewise \(Yw=0\) implies \(w=0\). Both maps are injective and therefore
+bijective, since \(U\) is finite. Set
+\[
+  E=(X^{-1}\times Y^{-1})\circ P .
+\]
+We have \(E f(u)=(X^{-1}u,0)\), \(E g(v)=(0,Y^{-1}v)\) and
+\(E h(w)=(w,w)\). The covering property of the lifts gives the required
+three statements for the affine points. No step divides by two.
+
+\paragraph{Lean declarations.}
+The proof is \texttt{adapted\_frame} in
+\texttt{Impl.Applications.Wolff.Regulus.AdaptedFrame.Main}.
+The declaration \texttt{Targets.C08C2.adapted\_frame} checks the result
+against \texttt{Specs.WolffRegulus.Adapted}.
+
+\end{document}

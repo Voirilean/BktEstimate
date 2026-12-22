@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+
+\title{Cubic growth from concentrated edge labels (C06A4M6D)}
+\date{}
+
+\begin{document}
+\maketitle
+
+The locked target \texttt{Targets.C06A4M6D.cubic\_bound\_of\_concentrated\_product\_labels}
+is implemented in
+\texttt{Impl.Incidence.ConcentratedGridProductLabels.cubic\_bound\_of\_concentrated\_product\_labels}.
+Let $u=|U|$, $v=|V|$, $s=|S|$, and $t=|T|$. Nonemptiness of $U$ and $V$
+gives $u,v>0$.
+
+\paragraph{Filtered graph and multiplicative BSG.}
+Define the filtered bipartite product graph
+\[
+  G_T = \{(x,y)\in G : xy \in T\} \subseteq U\times V.
+\]
+By assumption $uv \le 2K |G_T|$ with $1\le K$, so $|G_T| \ge uv/(2K)$ and
+$2K \ge 1$. Moreover, the product image of $G_T$ is contained in $T$, so it
+has cardinality at most $t$. Applying the multiplicative
+Balog--Szemer\'edi--Gowers theorem
+(\texttt{Targets.C02.balog\_szemeredi\_gowers\_mul}) to $G_T$ with parameter
+$2K$ yields absolute constants $c_0, D, B > 0$ and nonempty subsets
+$U'\subseteq U$, $W\subseteq V$ satisfying
+\[
+  |U'| \ge c_0 (2K)^{-D} u, \qquad
+  |W| \ge c_0 (2K)^{-D} v, \qquad
+  |U'W| \le B (2K)^D \frac{t^3}{uv}.
+\]
+
+\paragraph{Pl\"unnecke--Ruzsa and threshold absorption.}
+Applying the multiplicative Pl\"unnecke--Ruzsa inequality
+(\texttt{Targets.C01.plunnecke\_ruzsa\_mul}) to the pair $(U', W)$ at
+exponents $(2,0)$, and identifying the $(2,0)$-iterated product with $WW$
+via \texttt{Impl.Incidence.ProdSetAlgebra.iterProd\_two\_prodset}, gives
+\[
+  |WW| \le \frac{\bigl(B (2K)^D t^3 / (uv)\bigr)^2}{|U'|}
+       \le \frac{B^2}{c_0} (2K)^{3D} \frac{t^6}{u^3 v^2}
+       = \frac{B^2}{c_0} 2^{3D} K^{3D} \frac{t^6}{u^3 v^2}.
+\]
+Using the concentration threshold $t^6 \le s^3 u^2 v$ divides out $u^3 v^2$
+to give
+\[
+  \frac{t^6}{u^3 v^2} \le \frac{s^3}{uv}.
+\]
+
+\paragraph{Constants.}
+Setting $c = c_0 2^{-D} > 0$ and $C = 3D + (B^2 / c_0) 2^{3D} + 1 > 0$, and
+using $K \ge 1$, the factor $2$ is absorbed into $c$ and $C$:
+\[
+  |W| \ge c K^{-C} v, \qquad
+  |WW| \le C K^C \frac{s^3}{uv}.
+\]
+
+\paragraph{Reference.}
+Bourgain, Katz and Tao, \emph{A Sum-Product Estimate in Finite Fields,
+and Applications}, GAFA 14 (2004), Lemma~2.2 and Theorem~2.3.
+
+\end{document}

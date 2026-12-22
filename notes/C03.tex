@@ -1,0 +1,27 @@
+\section*{Card C03: Katz--Tao Lemma 2.4 and Iterated Polynomial Estimate (Lemma 3.1)}
+
+\subsection*{Formalized Declarations}
+Both target theorems in \texttt{Targets.C03} are proved in \texttt{Impl.SumProduct.PolynomialEstimate} (\texttt{src/Impl/SumProduct/PolynomialEstimate.lean}):
+\begin{enumerate}
+  \item \texttt{katz\_tao\_lemma\_2\_4}: Bourgain--Katz--Tao / Katz--Tao Lemma~2.4. Given a finite field $F$, a nonempty subset $A \subseteq F$, and $K \ge 1$ with $|A + A|, |A \cdot A| \le K|A|$, there exists a nonempty refinement $A' \subseteq A$ such that $|A'| \ge c K^{-C} |A|$ and $|A' \cdot A' - A' \cdot A'| \le C' K^C |A'|$.
+  \item \texttt{iterated\_poly\_estimate}: Iterated polynomial sum-product estimate (Lemma~3.1). For every $n \in \mathbb{N}$ and multivariate integer polynomial tree $p : \texttt{PolyExpr } n$, there exists $C_p > 0$ such that for any finite field $F$, $K \ge 1$, and $A \subseteq F$ with $1 \in A$ and $|A \cdot A - A \cdot A| \le K |A|$, one has $|\{p(x) : x \in A^n\}| \le C_p K^{C_p} |A|$.
+\end{enumerate}
+
+\subsection*{Proof Overview}
+
+\paragraph{1. Iterated Polynomial Estimate (Lemma 3.1).}
+Define the essential-containment relation $B \Subset_M (A - A)$ (\texttt{EssContained B (A - A) M}) to mean that there exists $X \subseteq F$ with $|X| \le M$ and $B \subseteq X + (A - A)$, and call $x \in F$ $M$-good (\texttt{Good A x M}) if $x \cdot A \Subset_M (A - A)$.
+\begin{itemize}
+  \item \textbf{Base containments.} Since $1 \in A$, we have $A - A \subseteq A \cdot A - A \cdot A$, so $|A - A| \le K|A|$. By \texttt{Targets.C01.plunnecke\_ruzsa\_add} applied to $A$ and $-A$ with $(m, n) = (2, 3)$, we get $|A + (A - A + A - A)| \le K^5 |A|$, and \texttt{Targets.C01.ruzsa\_covering} gives $(A - A) + (A - A) \Subset_{K^5} (A - A)$. Similarly, applying \texttt{ruzsa\_covering} to $-A$ and $A \cdot A$ yields $A \cdot A \Subset_K (A - A)$, so every $a \in A$ is $K$-good, while $0$ and $1$ are $1$-good.
+  \item \textbf{Closure of \texttt{EssContained} and \texttt{Good}.} Essential containment in $A - A$ is closed under subsets, finite unions, addition, negation, and subtraction (multiplying bounds by $K^5$). Likewise, \texttt{Good} is closed under addition, subtraction, and multiplication (via $(x y) \cdot A = y \cdot (x \cdot A)$).
+  \item \textbf{Structural induction on $p : \texttt{PolyExpr } n$.} We prove by induction on $p$ that there exists $d \ge 1$ such that $\texttt{evalPolySet } F\ A\ p \Subset_{K^d} (A - A)$ and every $v \in \texttt{evalPolySet } F\ A\ p$ is $K^d$-good. For $\texttt{mul } p\ q$, we filter the covering sets $X_1, X_2$ to elements of the form $s - (a - b)$, show those elements are good, and expand $(x_1 + (a_1 - b_1))(x_2 + (a_2 - b_2))$ into nine terms, each essentially contained in $A - A$. Finally, $|\texttt{evalPolySet } F\ A\ p| \le |X|\,|A - A| \le K^d \cdot K|A| \le (d+1) K^{d+1} |A|$.
+\end{itemize}
+
+\paragraph{2. Katz--Tao Lemma 2.4.}
+For $|A| = 1$, $A' = A$ trivially satisfies the claim; for $|A| \ge 2$, passing to $A_0 = A \setminus \{0\}$ multiplies $K$ by at most $2$, reducing to the case $0 \notin A$.
+\begin{itemize}
+  \item \textbf{Additive $6$-tuple representations.} Using \texttt{Targets.C01.plunnecke\_ruzsa\_add}, $|A - A| \le K^2 |A|$. Restricting $A \times A$ to pairs $(a, b)$ whose difference $a - b$ has multiplicity $\ge |A|/(2K^2)$ retains at least $|A|^2/2$ pairs. Applying \texttt{Targets.C02.bipartite\_path3\_lemma} with $K=2$ produces $C, D \subseteq A$ with $|C|, |D| \gtrsim |A|$ such that every $c - d$ ($c \in C, d \in D$) has $\gtrsim K^{-6} |A|^5$ representations as $(a_1 - b_1) - (a_2 - b_2) + (a_3 - b_3)$ in $A^6$.
+  \item \textbf{Bounding $W = (C - D) \cdot A^3 / A^2$.} Embedding $A$ into $F^\times$ and applying \texttt{Targets.C01.plunnecke\_ruzsa\_mul} with $(m, n) = (4, 2)$ yields $|A^4 / A^2| \le K^6 |A|$. Multiplying the additive $6$-tuple representations of $c - d$ by any $r \in A^3 / A^2$ injects into $6$-tuple representations of $w = (c-d)r$ over $A^4/A^2$, giving $|W| \lesssim K^{42} |A|$.
+  \item \textbf{Multiplicative refinement and difference bound.} Restricting $C \times D$ to popular products and applying \texttt{Targets.C02.bipartite\_path3\_lemma} gives subsets $C' \subseteq C, D' \subseteq D$ of size $\gtrsim |A|$ such that every $c d$ ($c \in C', d \in D'$) has $\gtrsim K^{-3} |A|^5$ representations $(c_1 d_1 c_3 d_3)/(c_2 d_2)$. For each $z = c d - c' d' \in C'D' - C'D'$, pigeonholing over $(c_2, d_2) \in C \times D$ gives $\gtrsim K^{-3}|A|^3$ solutions $(c_1, c_3, d_1, d_3)$, which map injectively into $W^4$ via $(x_1, x_2, x_3, x_4)$ satisfying $x_1 - x_2 + x_3 - x_4 = c d - c' d'$. Thus $|C'D' - C'D'| \lesssim K^{171} |A|$.
+  \item \textbf{Quotient fiber refinement.} Combining \texttt{Targets.C01.plunnecke\_ruzsa\_mul} ($m=2, n=0$) with \texttt{Targets.C01.ruzsa\_triangle\_ineq} in $\texttt{Additive } F^\times$ bounds $|C'/D'| \lesssim K^{513} |A|$. By pigeonhole on the quotient map $(x, y) \mapsto x y^{-1}$ on $C' \times D'$, some $z_0 \neq 0$ gives $A' = \{x \in C' : \exists y \in D', x = y z_0\} \subseteq A$ with $|A'| \gtrsim K^{-513} |A|$ and $A' \cdot A' - A' \cdot A' \subseteq (C' D' - C' D') \cdot z_0$, yielding $|A' \cdot A' - A' \cdot A'| \lesssim K^{684} |A'|$.
+\end{itemize}

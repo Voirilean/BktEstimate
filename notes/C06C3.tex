@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{C06C3 --- Assembling the two-bushes theorem}
+
+\subsection*{Declarations}
+\begin{itemize}
+\item \texttt{Impl.Incidence.TwoBushesAssembly.MainStatement}: the statement
+  assembled for \texttt{Targets.C06C3.verify\_two\_bushes\_main}.  It is the
+  same proposition as \texttt{Targets.C06C.two\_bushes\_from\_high\_incidences}:
+  positive constants $C_0,K_1,c_1,c_L,c_P$ such that for every
+  $0<\varepsilon\le 1/24$ there is $N_0>1$ with the following property.
+  If $N\ge N_0$, $|P|,|L|\le N$ and $I(P,L)\ge C_0 N^{3/2-\varepsilon}$, then
+  there are $P'\subseteq P$, $L'\subseteq L$, distinct $p_0,p_1\in P'$ and
+  integers $2\le m_L\le M_L$ such that every line of $L'$ meets $P'$ in
+  between $m_L$ and $M_L$ points, $c_L N^{1/2-\varepsilon}\le m_L$,
+  $M_L\le N^{1/2+\varepsilon}$, every point of $P'$ lies on at least
+  $c_P N^{1/2-\varepsilon}$ lines of the original set $L$, and at least
+  $c_1 N^{1-K_1\varepsilon}$ points of $P'$ are joined to both $p_0$ and $p_1$
+  by lines of $L'$, excluding $p_0$ and $p_1$ themselves.
+\item \texttt{Impl.Incidence.TwoBushesAssembly.main}: the proof of that statement.
+\end{itemize}
+
+\subsection*{Proof}
+Take the constants $(C_0,c_I,c_L^{(0)},c_P^{(0)})$ from
+\texttt{IncidenceRegularization.regularization}, and set
+\[
+  K_1=6,\qquad
+  c_L=\frac{c_L^{(0)}}{2},\qquad
+  c_P=c_P^{(0)},\qquad
+  c_1=\frac12\Bigl(\frac{c_P^{(0)}c_L^{(0)}}{4}\Bigr)^2.
+\]
+For a fixed $\varepsilon$, let $a=1/2-\varepsilon$ and choose $N_0$ at least as
+large as the regularization threshold and large enough that
+$c_L^{(0)}N^a\ge 4$ and $c_P^{(0)}N^a\ge 4$.
+
+Regularization supplies $P_1\subseteq P$, $L_1\subseteq L$ and $M_L$ on which
+every degree is at least the corresponding multiple of $N^a$, every line degree
+is at most $M_L\le N^{1/2+\varepsilon}$, and $I(P_1,L_1)$ is still a positive
+multiple of $N^{3/2-\varepsilon}$.  In particular $P_1$ is nonempty.
+
+The locked extractor \texttt{two\_bush\_extraction} asks for
+$16N^{3/2-\varepsilon}$ incidences on an already regular configuration.  The
+retained lower bound is only $c_I N^{3/2-\varepsilon}$, and $c_I$ need not
+dominate $16$, so that hypothesis is not available.  The factor $16$ is used in
+the extractor only to rule out the empty configuration.  The same counting
+therefore runs on $(P_1,L_1)$ through the public lemmas
+\texttt{bush\_card\_lower} and \texttt{exists\_common\_neighbor\_pair}.
+
+Let $m=\lfloor c_L^{(0)} N^a\rfloor$.  Then $m\ge 2$ and
+$c_L N^a\le m\le \deg_{P_1}(\ell)$ for every $\ell\in L_1$, while
+$\deg_{P_1}(\ell)\le M_L$.  Every point of $P_1$ has at least
+$c_P^{(0)}N^a$ neighbours in its bush, and $m-1\ge c_L^{(0)}N^a/4$, so every
+bush has size at least
+$K=(c_P^{(0)}c_L^{(0)}/4)\,N^{1-2\varepsilon}$.
+The double-counting lemma yields distinct $p_0,p_1$ with at least
+$K^2/(2|P_1|)$ common neighbours.  Since $|P_1|\le N$,
+\[
+  \frac{K^2}{2N}
+  = c_1\,N^{1-4\varepsilon}
+  \ge c_1\,N^{1-6\varepsilon}.
+\]
+Those common neighbours already exclude $p_0$ and $p_1$, and each of them lies
+on a line of $L_1$ through $p_0$ and on a line of $L_1$ through $p_1$.
+Degrees into the original line set $L$ are at least the degrees into $L_1$.
+Taking $P'=P_1$ and $L'=L_1$ is the required configuration.
+
+No \texttt{sorry}, no new axiom, and no weakening of the locked statement are used.
+\end{document}

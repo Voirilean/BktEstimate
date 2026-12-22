@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08H5. The constant-height fiber in Lemma 8.4}
+The theorem \texttt{horizontal\_fiber} in
+\texttt{Impl.Applications.Wolff.ProjectiveEncoding.HorizontalFiber}
+establishes \texttt{Targets.C08H5.horizontal\_fiber}.
+It completes the horizontal case of the line encoding in BKT, pp.~26--27,
+where height alone cannot parametrize a bristle.
+
+Fix a frame \(e\) and a bristle \(d=(u,v,z,0)\), so that \(u,v,z,z-1\)
+are nonzero. Work in frame coordinates and write
+\(A=uz\), \(B=v(z-1)\). For every \(r\in F\) define
+\[
+  L_r=\{(Ar(1-t),-Brt,t):t\in F\}.
+\]
+The third direction coordinate is \(1\), so \texttt{Frame.straight}
+makes \(L_r\) an affine line. The pivot is \(L_0\).
+If \(L_r\) and \(L_s\) share a point, injectivity of the frame first
+identifies the two heights \(t\). Cancelling \(A\) and \(-B\) gives
+\(r(1-t)=s(1-t)\) and \(rt=st\), hence \(r=s\) by addition.
+This proves \texttt{distinct\_tests} without dividing by \(t\) or \(1-t\).
+
+Let \(d'=(u',v',z',w')\) have the same projective code as \(d\).
+By \texttt{Targets.C08H3.proportional} there is \(c\ne0\) such that
+\[
+   u'z'=cA,\qquad v'(z'-1)=cB,\qquad w'=0.
+\]
+For each fixed \(r\), take the parameter \(a=z'(1-z')r/c\) on \(d'\).
+Then
+\[
+  (u'a,v'a,z'+w'a)=\bigl(Ar(1-z'),-Brz',z'\bigr)\in L_r.
+\]
+This proves \texttt{hits\_test}. Choose \(L_1\) and \(L_z\) using the
+height of the original representative \(d\). The indices \(0,1,z\)
+are pairwise distinct, and both test lines meet every member of the
+fiber, as required by \texttt{FiberPair}. The construction works
+in characteristic two as well.
+\end{document}

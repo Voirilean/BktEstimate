@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08F2. Incidences away from the stem}
+The declaration \texttt{off\_stem\_bound} in
+\texttt{Impl.Applications.Wolff.Hairbrush.OffStemIncidences}
+is checked by \texttt{Targets.C08F2.off\_stem\_bound}.
+It gives the second-moment estimate used in Lemma 8.3 of Bourgain, Katz
+and Tao, with an arbitrary upper bound \(B\) for the number of lines
+in any affine plane.
+
+Write \(q=|F|\) and \(m=|H|\). Every line \(\ell\in H\) meets the
+stem \(s\) and differs from it. Since two distinct points determine a
+line, \(\ell\cap s\) consists of exactly one point. Thus
+\(U_\ell=\ell\setminus s\) has cardinality \(q-1\)
+(\texttt{off\_card}). For \(x\in P\) put
+\(d(x)=|\{\ell\in H:x\in U_\ell\}|\). All \(U_\ell\) lie in \(P\).
+For any real weight \(f\), exchanging finite sums gives
+\[
+  \sum_{x\in P}d(x)f(x)
+  =\sum_{\ell\in H}\sum_{x\in U_\ell}f(x)
+  \qquad\text{(\texttt{weighted\_count})}.
+\]
+Taking \(f=1\) yields \(\sum_x d(x)=m(q-1)\).
+
+Fix \(\ell\in H\) and a plane \(\pi\) containing \(\ell\) and \(s\).
+Such a plane exists by \texttt{Targets.C08A.spanning\_plane}.
+A different \(k\in H\) contributes at most one point to
+\(U_\ell\cap U_k\). If it contributes a point \(x\), then \(x\in\pi\)
+and \(x\notin s\), whereas \(k\) also contains a point of \(s\).
+These two distinct points of \(\pi\) force \(k\subseteq\pi\)
+by \texttt{Targets.C08A.line\_in\_plane}. Consequently
+\[
+  \sum_{x\in U_\ell} d(x)
+    =(q-1)+\sum_{k\in H\setminus\{\ell\}}|U_\ell\cap U_k|
+    \le q-1+B
+    \qquad\text{(\texttt{row\_bound})}.
+\]
+The weighted identity with \(f=d\) gives
+\(\sum_x d(x)^2\le m(q-1+B)\). By Cauchy--Schwarz,
+\[
+  m^2(q-1)^2 \le |P|\sum_{x\in P}d(x)^2
+       \le |P|m(q-1+B).
+\]
+For \(m>0\) cancellation gives the claimed estimate. For \(m=0\)
+it follows from \(q\ge1\) and \(B\ge0\).
+\end{document}

@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+
+\title{Product-set bounds in the outer size ranges (C06A4M5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+The theorem \texttt{small\_prodset\_outer\_scales} in
+\texttt{Targets.C06A4M5} is implemented in
+\texttt{Impl.Incidence.GridProductOuterScales}. Let $u=|U|$, $v=|V|$,
+$s=|S|$ and $X=s^3/(uv)$. The nonempty sides ensure $u,v>0$.
+The graph density hypothesis is $|G|\ge uv/K$, and every edge product
+belongs to $S$.
+
+\paragraph{Small product image.}
+Suppose $s^3\le K^4u^2v$, so $X/u\le K^4$. The multiplicative
+Balog--Szemer\'edi--Gowers theorem (\texttt{Targets.C02}) gives nonempty
+$U'\subseteq U$ and $V'\subseteq V$ with
+\[
+  |U'|\ge c_0K^{-D}u,\qquad |V'|\ge c_0K^{-D}v,
+  \qquad |U'V'|\le BK^D X
+\]
+for absolute positive constants $c_0,D,B$. The last bound uses that the
+graph product image is contained in $S$. Apply the multiplicative
+Pl\"unnecke--Ruzsa inequality (\texttt{Targets.C01}) with base set
+$U'$, factor set $V'$, and exponents $(2,0)$. The identity
+\texttt{iterProd\_two\_prodset} identifies this iterated product with
+$V'V'$. The resulting bound is
+\[
+  |V'V'| \le \frac{(BK^DX)^2}{|U'|}
+  \le \frac{B^2}{c_0}K^{3D}X\frac{X}{u}
+  \le \frac{B^2}{c_0}K^{3D+4}X.
+\]
+
+\paragraph{Large product image.}
+Suppose $uv^3\le K^4s^3$. Take $V'=V$. The square bound
+\texttt{Targets.C06A4M1.prodset\_card\_le\_sq} gives
+$|VV|\le v^2\le K^4X$.
+
+\paragraph{Common constants.}
+Take $c=\min(c_0,1)$ and $C=3D+4+B^2/c_0+1$. Since $K\ge1$, both
+branches give $|V'|\ge cK^{-C}v$ and $|V'V'|\le CK^C X$.
+
+\paragraph{Reference.}
+Bourgain, Katz and Tao, \emph{A Sum-Product Estimate in Finite Fields,
+and Applications}, Lemma~2.2 and Theorem~2.3, provide the background
+for the multiplicative estimates used in the small-image case.
+
+\end{document}

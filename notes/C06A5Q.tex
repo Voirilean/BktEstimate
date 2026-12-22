@@ -1,0 +1,39 @@
+\section*{C06A5Q. Absorbing constants in the grid estimates}
+
+The target \texttt{Targets.C06A5Q.eventual\_rpow\_bound} is proved by
+\texttt{Impl.Incidence.ContradictionBounds.eventual\_rpow\_bound}.
+
+\paragraph{An explicit threshold.}
+For \(K>0\) and \(a>0\), set \(Q=K^{1/a}\). By
+\texttt{Real.rpow\_pos\_of\_pos}, \(Q>0\). For every \(x\ge Q\),
+\[
+  K=K^{(1/a)a}=(K^{1/a})^a\le x^a .
+\]
+Here \texttt{Real.rpow\_mul} gives the power identity and
+\texttt{Real.rpow\_le\_rpow} gives monotonicity in the base.
+The same choice works when \(0<K<1\).
+
+\paragraph{A threshold independent of the varying exponents.}
+The companion lemma \texttt{eventual\_mul\_rpow\_lt} in the same namespace
+takes \(C,c,\delta>0\). Put \(Q_*=\max\{1,(C/c+1)^{1/\delta}\}\).
+For \(x\ge Q_*\), the first lemma gives \(C/c+1\le x^\delta\).
+Thus whenever \(u+\delta\le v\),
+\[
+  C x^u < c x^\delta x^u = c x^{u+\delta}\le c x^v .
+\]
+The extra \(1\) ensures strictness even at the threshold. The last step
+uses \texttt{Real.rpow\_le\_rpow\_of\_exponent\_le} with \(x\ge1\).
+
+\paragraph{Use in the grid contradiction.}
+In the comparison after (18) in the proof of Theorem~6.2 of Bourgain,
+Katz and Tao, the upper bound has the form \(C N^{1/2+B\varepsilon}\).
+A subset of size at least \(d N^{1/2-D\varepsilon}\) yields, in the range
+of Theorem~1.1, a lower bound with coefficient \(c=c_0d^{1+\sigma}\)
+and exponent \((1/2-D\varepsilon)(1+\sigma)\), where \(\sigma>0\)
+is the sum-product gain. The difference of the exponents is
+\[
+  \frac{\sigma}{2}-(B+D(1+\sigma))\varepsilon .
+\]
+Keeping the second term at most \(\sigma/4\) allows the fixed choice
+\(\delta=\sigma/4\). Hence the strict comparison holds for all such
+\(\varepsilon\) with the same threshold on \(N\).

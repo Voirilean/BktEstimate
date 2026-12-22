@@ -1,0 +1,55 @@
+\section*{C06A5SG. A fixed saving for normalized grid triples}
+
+The theorem \texttt{grid\_power\_saving} in
+\texttt{Impl.Incidence.GridPowerSaving} implements the declaration of the
+same name in \texttt{Targets.C06A5SG}. It combines the refinements in
+(15)--(18) with the final sum-product argument in the proof of
+Bourgain, Katz and Tao, Theorem 6.2 (project PDF, pp.~17--18).
+
+For $A,B\subseteq\mathbb{F}_q$, let $T$ count the triples
+$(t,x_0,x_1)\in B\times A\times A$ for which $t\notin\{0,1\}$ and
+$(1-t)x_0+tx_1\in A$. Fix $0<\beta<1$. We show that for some
+$\eta>0$ and all sufficiently large primes $q$,
+\[
+ |A|,|B|\le q^{\beta+\eta}\quad\Longrightarrow\quad T<q^{3\beta-\eta}.
+\]
+
+\paragraph{Choosing the exponent and threshold.}
+Let $D,L_0$ be the constants of
+\texttt{Targets.C06A5SA.}\allowbreak\texttt{refine\_with\_popular\_fibers} and $E,M_0$
+those of \texttt{Targets.C06A5SM.}\allowbreak\texttt{refine\_with\_small\_sum\_and\_product}.
+Let $\tau>0$ and $Q\ge1$ be supplied by
+\texttt{Targets.C06A5SW.}\allowbreak\texttt{expansion\_in\_power\_window} at $\beta$.
+Since $D,E\ge1$, we may take
+\[
+ \eta=\min\left\{\frac{\beta}{6D},\frac{\tau}{DE}\right\}>0,\qquad
+ H=q^\beta,\qquad L=q^\eta,\qquad M=L^D.
+\]
+By \texttt{Targets.C06A5Q.}\allowbreak\texttt{eventual\_rpow\_bound} there is a threshold
+$U$ above which $L\ge\max\{L_0,M_0\}$. For $q\ge\max\{Q,U\}$ we have
+$M\ge L\ge2$, $M^6=q^{6D\eta}\le H$ and $M^E=q^{DE\eta}\le q^\tau$.
+This choice of threshold is independent of $A$ and $B$.
+
+\paragraph{The two refinements.}
+Suppose $T\ge q^{3\beta-\eta}$. Then $LT\ge H^3$ and
+$|A|,|B|\le LH$. For $x_1\in A$ write $F(x_1)$ for the set of pairs
+$(t,x_0)$ such that $(t,x_0,x_1)$ is counted by $T$.
+The additive refinement gives $X\subseteq A$ with
+\[
+ H\le M|X|,\qquad |X+X|\le MH,\qquad
+ H^2\le M\,|F(x_1)|
+ \quad(x_1\in X).
+\]
+Since $LH\le MH$ and $M^6\le H$, the translated refinement now
+provides a single set $W$ satisfying
+\[
+ H\le M^E|W|,\qquad |W|\le M^E H,\qquad
+ \max\{|W+W|,|WW|\}\le M^E H .
+\]
+
+\paragraph{Contradiction at the endpoints.}
+We have $M^E q^{\beta-\tau}\le H\le M^E|W|$ and $M^E>0$.
+Consequently $q^{\beta-\tau}\le |W|\le M^E H\le q^{\beta+\tau}$.
+On this closed interval the expansion theorem forces
+$\max\{|W+W|,|WW|\}>q^{\beta+\tau}$, contradicting the last bound
+even when $M^E=q^\tau$.

@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Refined brushes and shared endpoints (BKT, Section 8)}
+
+The declarations \texttt{brush\_sizes} and
+\texttt{shared\_endpoint\_bound} in
+\texttt{Impl.Applications.Wolff.Hairbrush.Main} implement the two
+declarations of the same names in \texttt{Targets.C08F}.
+
+\paragraph{Size of a refined brush.}
+Let $s$ join the skew bases $a,b$ and put
+\[
+ H=\{l\in M:l\cap s\ne\varnothing,\ l\cap a=l\cap b=\varnothing\},
+ \qquad h=|H|,\qquad q=n^2.
+\]
+For the lower estimate in (23)--(24),
+\texttt{Targets.C08F1.refined\_lower\_count} gives
+\[
+ (n^2/D^3-2)(n/D^3-1)\le h+2Dn^2 .
+\]
+The subtractions exclude the endpoints and $s$ itself. The two
+exceptional planes account for the term $2Dn^2$.
+Since $n\ge D^{80}\ge D^8$ and $D\ge64$, both factors on the left
+are at least half their leading term. Also
+\[
+ n^3/D^7+2Dn^2 \le 3n^3/D^7 \le n^3/(4D^6).
+\]
+Thus $h\ge n^3/D^7$.
+
+The family $H$ inherits the plane cap $Dn^2$ from $M$.
+Every member meets $s$ and differs from $s$ since $s$ meets $a$.
+For the upper estimate in Lemma 8.3, apply
+\texttt{Targets.C08F2.off\_stem\_bound} to obtain
+\[
+ h(n^2/2)^2 \le h(q-1)^2
+ \le |P|(q-1+Dn^2)\le 2D^2n^7.
+\]
+Division by the positive factor $(n^2/2)^2$ yields
+$h\le8D^2 n^3\le D^3 n^3$. This argument also covers $h=0$.
+
+\paragraph{Intersecting stems.}
+For a fixed $s\in T$, write $U(\pi)=\{l\in M:l\subseteq\pi\}$.
+By \texttt{Targets.C08F3.bad\_pairs\_plane\_cover}, two fixed planes
+$\pi_0,\pi_1$ cover all pairs $(t,l)$ in the off-diagonal count
+where $t$ meets $s$ and $l\in H$ meets $t$.
+Both lines belong to $M$, since $T,H\subseteq M$.
+The bad pairs lie in the union of the two Cartesian squares
+$U(\pi_i)\times U(\pi_i)$. Hence the bound is
+$|U(\pi_0)|^2+|U(\pi_1)|^2\le 2B^2$
+under the supplied plane cap $B$.
+\end{document}

@@ -1,0 +1,42 @@
+\section*{R22B: Four-row sampling and distinct labels}
+
+The theorem \texttt{sample\_four\_rows} in
+\texttt{Impl.Incidence.ResidualProducts.FourRowLabelSampling}
+realizes the statement in \texttt{Targets.R22B}.
+Write $u=|U|$, $y=|Y|$, $B=32K^4$ and let $M$ denote
+\texttt{cappedFourthMoment} from \texttt{Specs.ResidualProductCounting}.
+
+\paragraph{Counting columns.}
+Use the ordered sample space $\Omega=(U\times U)\times(U\times U)$,
+so repetitions are allowed. For $q\in\Omega$ put
+$W_q=\{x\in Y:q\in N(x)^4\}$. Since $N(x)\subseteq U$, the
+column $x$ occurs in exactly $|N(x)|^4$ samples. Thus
+\[
+ B\sum_{q\in\Omega}|W_q|=32K^4\sum_{x\in Y}|N(x)|^4
+ \ \geq\ 2|\Omega|y
+\]
+by $u\leq 2K|N(x)|$. This is \texttt{total\_size}.
+
+\paragraph{Counting labels.}
+Set $L_q=f(W_q\times W_q)\cap D$. For each $z\in D$ the event
+$z\in L_q$ is covered by the sets $(N(x)\cap N(x'))^4$ over all
+ordered pairs $(x,x')\in Y^2$ with $f(x,x')=z$, including diagonal
+pairs. Its size is also at most $|\Omega|$. Taking the smaller bound
+for each label before summing gives \texttt{total\_cost}:
+\[
+ \sum_{q\in\Omega}|L_q|
+ \leq |\Omega|\sum_{z\in D}\min\left\{1,
+ \sum_{\substack{(x,x')\in Y^2\\ f(x,x')=z}}
+ \left(\frac{|N(x)\cap N(x')|}{u}\right)^4\right\}
+ =|\Omega|M.
+\]
+The two counts use \texttt{sum\_counts} to reverse the finite sums.
+Overlaps between the pair events need no independence assumption.
+
+\paragraph{Choosing a sample.}
+Let $G=\{q\in\Omega:y\leq B|W_q|\}$. The bound
+$B|W_q|\leq y+By\,\mathbf{1}_G(q)$ gives
+$2|\Omega|y\leq |\Omega|y+B|G|y$. Hence $B|G|\geq|\Omega|>0$.
+Since costs are nonnegative, $\sum_{q\in G}|L_q|\leq B|G|M$.
+By \texttt{choose\_sample}, some $q\in G$ satisfies $|L_q|\leq BM$.
+Its set $W_q\subseteq Y$ is nonempty because $B|W_q|\geq y>0$.

@@ -1,0 +1,45 @@
+\section*{R21. Two-row sampling for low codegrees}
+
+The public declaration \texttt{Targets.R21.thin\_low\_codegrees} is proved by
+\texttt{thin\_low\_codegrees} in
+\texttt{Impl.Incidence.ResidualProducts.TwoRowSampling}.
+
+Write \(u=|U|\), \(m=|X|\), and \(D=8K^2\). For each ordered pair
+\(r=(a,b)\in R=U\times U\), take
+\[
+  W_r=\{y\in X : a\in N(y),\ b\in N(y)\}.
+\]
+The private lemma \texttt{sum\_two\_rows} counts incidences between such
+row pairs and labels \(y\) with row set \(F(y)\subseteq U\).
+Each label occurs in exactly \(|F(y)|^2\) samples, including the samples
+with equal rows. Applied to the columns and their neighborhoods, this gives
+\[
+  \sum_{r\in R}|W_r|=\sum_{y\in X}|N(y)|^2
+     \ \ge\ \frac{u^2m}{4K^2}=\frac{2|R|m}{D}.
+\]
+
+Let \(L\subseteq X\times X\) be the ordered column pairs \(p=(y,z)\)
+for which \(c(p)^2m^2\le u^2B\), where
+\(c(p)=|N(y)\cap N(z)|\). Write \(e_r=|L\cap(W_r\times W_r)|\).
+Applying the same identity with row set \(N(y)\cap N(z)\) gives
+\[
+  m^2\sum_{r\in R}e_r
+    =\sum_{p\in L}m^2c(p)^2
+    \le |L|u^2B \le m^2|R|B .
+\]
+Here \(m>0\) permits cancellation and \(B\ge0\) justifies the last inequality.
+
+The private lemma \texttt{choose\_sample} applies both bounds to a single
+row pair. Put \(T=\{r\in R:m\le D|W_r|\}\). Since every \(W_r\)
+lies in \(X\), splitting the sum over \(T\) and its complement gives
+\[
+  2|R|m \le D\sum_{r\in R}|W_r|
+     \le |R|m+|T|Dm .
+\]
+Thus \(|R|\le D|T|\) and \(T\) is nonempty. For \(r\) minimizing
+\(e_r\) over \(T\),
+\[
+  |T|e_r\le\sum_{s\in T}e_s\le |R|B\le D|T|B.
+\]
+Consequently \(e_r\le 8K^2B\), and membership in \(T\) gives
+\(|W_r|\ge |X|/(8K^2)>0\). This choice also covers \(B=0\).

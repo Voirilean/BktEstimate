@@ -1,0 +1,29 @@
+\section*{Card C05: Theorem 4.3 (Sum-Product Structure Theorem in General Finite Fields)}
+
+\subsection*{Formalized Declarations}
+The target theorem \texttt{Targets.C05.verify\_c05} (\texttt{Specs.MainStatement.Theorem4\_3\_Prop}) is proved in \texttt{Impl.SumProduct.Theorem4\_3} (\texttt{src/Impl/SumProduct/Theorem4\_3.lean}):
+\begin{itemize}
+  \item \texttt{theorem4\_3}: For every $0 < \delta < 1$, there exists $C = C(\delta) > 0$ such that for every $K \ge 2$, every finite field $F$, and every $A \subseteq F$ with $|A| > |F|^\delta$ and $|A + A|, |A \cdot A| \le K|A|$, there exist a subfield $G \le F$, a nonzero $\xi \in F^\times$, and a set $X \subseteq F$ such that $|G| \le K^C |A|$, $|X| \le K^C$, and $A \subseteq \xi G \cup X$.
+\end{itemize}
+
+\subsection*{Proof Overview}
+\begin{enumerate}
+  \item \textbf{Small-field threshold and Katz--Tao refinement.}
+  Fixing $C_{\mathrm{small}}(\delta)$ large enough so that $|F| > K^{C_{\mathrm{small}}}$ implies $|F|^{\delta/2} > \max(30, c_1^{-1} K^{C_1}, 16)$ (where $c_1, C_1, C_1'$ come from \texttt{Targets.C03.katz\_tao\_lemma\_2\_4}), the small case $|F| \le K^{C_{\mathrm{small}}}$ is discharged immediately with $G = \top$, $\xi = 1$, and $X = \emptyset$. Otherwise, applying \texttt{katz\_tao\_lemma\_2\_4} yields $A_1 \subseteq A$ with $|A_1| > |F|^{\delta/2} \ge 30$ and $|A_1 \cdot A_1 - A_1 \cdot A_1| \le C_1' K^{C_1} |A_1|$. Choosing $\xi \in A_1 \setminus \{0\}$, dilating $A_{\mathrm{dil}} = \xi^{-1} A$, $A_2 = \xi^{-1} A_1$, and setting $A' = A_2 \cup \{0\}$ normalizes $0, 1 \in A'$ while preserving $|A' \cdot A' - A' \cdot A'| \le K' |A'|$ with $K' = 4 \max(1, C_1') K^{C_1}$.
+
+  \item \textbf{Linear surjection in general finite fields (\texttt{dilation\_iter}, \texttt{build\_linear\_surjection}).}
+  Instead of Cauchy--Davenport (which requires prime order), we iterate \texttt{Targets.C01.dilation\_sumset\_lower\_bound} $j_0 = \lceil 4/\delta \rceil$ times from $A'$ (using $0 \in A'$ to maintain monotonicity when $|T| \ge |F|/10$ is reached) to obtain a linear image $T = \sum_{i=1}^{j_0+1} c_i A'$ with $|T| \ge |F|/10$. A single application of \texttt{Targets.C01.l2\_dilation\_sumset\_lower\_bound} gives $T_1 = T + \zeta A'$ with $|T_1| > |F|/2$, whence pigeonhole yields $T_1 + T_1 = F$, giving a linear surjection $(A')^{k_0} \to F$ for $k_0 = 2(j_0 + 2)$.
+
+  \item \textbf{Rank-reduction induction (\texttt{rank\_reduction\_bound}, \texttt{subfieldOfClosed}).}
+  By induction on $k$ over all polynomial expressions $p : \texttt{PolyExpr } n$ (using \texttt{polyAdd}, \texttt{polySub}, \texttt{polyMul}, and \texttt{polyStep} representing $B \cdot (B - B) + B \cdot (B - B)$), any linear surjection $B^{k+1} \to F$ on $B = \texttt{evalPolySet } F\, A'\, p$ with $0, 1 \in B$ produces a subfield $G \le F$ containing $B$ with $|G| \le C K'^C |A'|$, using \texttt{Targets.C03.iterated\_poly\_estimate}:
+  \begin{itemize}
+    \item If $k = 0$, surjectivity gives $|F| \le |B|$ and we take $G = \top$.
+    \item If $B^{k+1} \to F$ is not injective (\texttt{hasLinSurj\_step\_of\_not\_inj}), eliminating the differing coordinate drops the rank to $k$ on $B \cdot (B - B) + B \cdot (B - B) \supseteq B$.
+    \item If $B^{k+1} \to F$ is bijective and $|B + B| > |B|$ or $|B \cdot B| > |B|$, extending to $B + B$ or $B \cdot B$ breaks injectivity (\texttt{not\_inj\_of\_card\_pow\_lt}) and again reduces rank to $k$.
+    \item Otherwise $B + B = B$ and $B \cdot B = B$ with $0, 1 \in B$, so \texttt{subfieldOfClosed} shows $B$ itself is a subfield $G$ of $F$.
+  \end{itemize}
+  Applying this to $p = \texttt{PolyExpr.var } 0$ yields $G \le F$ with $A_2 \subseteq A' \subseteq G$ and $|G| \le K^{C_G} |A|$.
+
+  \item \textbf{Ruzsa covering and coset bound (\texttt{covering\_of\_subfield}).}
+  Applying \texttt{Targets.C01.ruzsa\_covering} to $A_2$ and $A_{\mathrm{dil}}$ produces $Y \subseteq A_{\mathrm{dil}}$ with $|Y| \le c_1^{-1} K^{C_1 + 1}$ such that $A_{\mathrm{dil}} \subseteq Y + G$. Elements in cosets $y + G$ with $y \in G$ lie in $G$. For $y \in Y \setminus G$, distinct $x, x' \in A_{\mathrm{dil}} \cap (y + G)$ have disjoint dilates $x (A_2 \setminus \{0\})$ and $x' (A_2 \setminus \{0\})$ inside $A_{\mathrm{dil}} \cdot A_{\mathrm{dil}}$, bounding $|A_{\mathrm{dil}} \cap (y + G)| \le 2 c_1^{-1} K^{C_1 + 1}$. Taking $X = \xi \cdot \bigcup_{y \in Y \setminus G} (A_{\mathrm{dil}} \cap (y + G))$ yields $|X| \le 2 c_1^{-2} K^{2 C_1 + 2} \le K^C$ and $A \subseteq \xi G \cup X$.
+\end{enumerate}

@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08C5. Counting the two rulings in BKT Lemma 8.2}
+
+Let $F$ have $q$ elements. For a fixed frame $E$ and ruling index
+$i\in\{0,1\}\times(F\cup\{\infty\})$, write $R_i$ for the map
+\texttt{rulingParam} from $F^2$ to the space of two-by-two matrices.
+It places a vector in one row and a fixed multiple of it in the other,
+or puts zero in the first row when the second
+coordinate is $\infty$. The Boolean coordinate allows a transpose. In all cases
+\texttt{ruling\_shift} gives $R_i(u+tv)=R_i(u)+tR_i(v)$.
+
+\paragraph{Size of an affine trace.}
+Suppose every point in a finite set $L$ has a witness $u_x\in F^2$
+with $R_i(u_x)=E(x,1)$. If $L$ is nonempty, fix $a\in L$. Then
+\[
+   L\times F\longrightarrow F^2,\qquad (x,t)\longmapsto u_x+t u_a
+\]
+is injective. Indeed, applying $E^{-1}R_i$ gives $(x+ta,1+t)$.
+The last coordinate recovers $t$, and then the first recovers $x$.
+Thus $q|L|\le q^2$, so $|L|\le q$. The empty case is immediate.
+This proves \texttt{trace\_card} over every finite field.
+
+\paragraph{Uniqueness and counting.}
+Apply this estimate to the union of two lines with the same index.
+Each has $q$ points by \texttt{Targets.C08A.line\_card}, so both equal
+their union. This proves \texttt{ruling\_unique}. Choosing one index
+for each line of $M$ therefore injects $M$ into the index set of size
+$2(q+1)$. The argument does not require every index to occur.
+The declaration \texttt{ruling\_count} in
+\texttt{Impl.Applications.Wolff.Regulus.RulingCount.Main}
+is verified by \texttt{Targets.C08C5.ruling\_count}.
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\title{Notes for L03: Residual cubic bound --- real-arithmetic absorption core}
+\author{Voirilyn}
+
+\begin{document}
+\maketitle
+
+\section{Corresponding declarations}
+
+\begin{itemize}
+  \item Target: \texttt{src/Targets/L03.lean}, theorem \texttt{verify\_l03}.
+  \item Implementation: \texttt{src/Impl/Incidence/ResidualCubic/Assembly.lean},
+    namespace \texttt{Impl.Incidence.ResidualCubic.Assembly}.
+  \item \texttt{Statement : Prop} -- the locked statement of the card.
+  \item \texttt{absorption\_core : Statement} -- the proof delivered here.
+\end{itemize}
+
+\section{Statement}
+
+For all $u,v,w,s,\mathrm{wwr},\mathrm{uu},K,E \in \mathbb{R}$ with
+\[
+  0<u,\quad 0<v,\quad 1\le K,\quad 0<E,\quad 0\le \mathrm{uu},\quad 0\le \mathrm{wwr},
+\]
+\[
+  v \le 4Kw, \qquad
+  \mathrm{wwr}\,u^2 \le 16K^2 s^2\,\mathrm{uu}, \qquad
+  \mathrm{uu} \le K^E s\,u/v,
+\]
+there exist $c,C>0$ such that
+\[
+  w \ge c\,K^{-C}v, \qquad
+  \mathrm{wwr}\,u\,v \le C\,K^{C}s^3 .
+\]
+
+\section{Choice of constants}
+
+We take $c = 1/4$ and $C = \max(E+2,\,16)$. Then $c>0$, $C>0$, $1\le C$,
+$16\le C$ and $E+2\le C$.
+
+\section{Proof outline}
+
+\paragraph{Nonnegativity of $s$.}
+Since $\mathrm{uu}\ge 0$ and $\mathrm{uu}\le K^E s u/v$, we have
+$0 \le K^E s u/v = s\,(K^E u/v)$. The factor $K^E u/v$ is strictly positive
+($K^E>0$ by \texttt{Real.rpow\_pos\_of\_pos}, $u>0$, $v>0$), hence $s\ge 0$
+and therefore $s^3\ge 0$.
+
+\paragraph{First conclusion (low bound on $w$).}
+From $v\le 4Kw$ and $4K>0$ we get $w \ge v/(4K) = \tfrac14 K^{-1}v$.
+Since $C\ge 1$, we have $-C\le -1$, and
+\texttt{Real.rpow\_le\_rpow\_of\_exponent\_le} with $1\le K$ gives
+$K^{-C}\le K^{-1}=K^{-1}$. Multiplying by the nonnegative factor
+$\tfrac14 v$ yields $w\ge \tfrac14 K^{-C}v$.
+
+\paragraph{Second conclusion (absorption).}
+Because $v/u>0$, multiplying $\mathrm{wwr}\,u^2\le 16K^2s^2\,\mathrm{uu}$ by
+$v/u$ gives
+\[
+  \mathrm{wwr}\,u\,v \le 16K^2s^2\,(\mathrm{uu}\,v/u).
+\]
+Multiplying $\mathrm{uu}\le K^E s u/v$ by $v/u$ gives
+$\mathrm{uu}\,v/u \le K^E s$. Substituting,
+\[
+  \mathrm{wwr}\,u\,v \le 16K^2s^2\cdot K^E s
+    = 16\,(K^2K^E)\,s^3 = 16\,K^{E+2}s^3,
+\]
+where $K^2K^E = K^{E+2}$ uses \texttt{Real.rpow\_add} and
+$K^2 = K^{(2:\mathbb{R})}$. Finally $16\le C$, $E+2\le C$ and $1\le K$ give
+$K^{E+2}\le K^C$ (same exponent-monotonicity lemma), and since $s^3\ge 0$,
+\[
+  16\,K^{E+2}s^3 \le C\,K^{C}s^3 .
+\]
+
+\section{Axioms and tactics}
+
+The proof uses only ordered-field arithmetic, \texttt{nlinarith}, \texttt{ring},
+\texttt{field\_simp}, \texttt{positivity}, \texttt{gcongr} and the standard
+\emph{Real.rpow} lemmas from Mathlib. No \texttt{sorry}, \texttt{admit},
+\texttt{axiom}, \texttt{native\_decide}, \texttt{implemented\_by} or
+\texttt{unsafe} is used; no new axioms are introduced.
+
+\end{document}

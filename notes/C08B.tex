@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{C08B. A popular incidence subgraph}
+The declaration \texttt{Impl.Applications.Wolff.PopularCore.Main.popular\_core}
+is checked by \texttt{Targets.C08B.popular\_core}.  This is the popularity
+step following (19) in Section~8 of Bourgain, Katz and Tao, pp.~21--22.
+We write \(n^2\) for the common line size and \(D\geq 64\) for the loss
+parameter.  The proof works for a finite family \(L\) of finite subsets
+of an arbitrary type, all contained in a finite set \(P\).
+
+\paragraph{A positive maximum.}
+Put \(a=n^2/D^3\), \(b=n/D^3\), and maximize
+\[
+  S(M,X)=I(M,X)-a|M|-b|X|,
+  \qquad I(M,X)=\sum_{\ell\in M}|X\cap\ell|
+\]
+over \(M\subseteq L\), \(X\subseteq P\).  A maximum exists since the
+product of the two power sets is finite and contains \((L,P)\).  At this pair,
+\[
+  a|L|+b|P|\leq aDn^4+bDn^5
+  =2n^6/D^2<n^6/D\leq n^2|L|=I(L,P).
+\]
+Here \(n>0\) and \(D>2\) give the strict inequality.  The maximizing pair
+therefore has positive score, forcing \(M\neq\varnothing\).
+
+\paragraph{Simultaneous degree bounds.}
+The lemma \texttt{deletion\_bound} compares a penalized sum to the sum after
+removing one entry.  Removing \(\ell\in M\) changes the score by
+\(a-|X\cap\ell|\), so \(|X\cap\ell|\geq a\).  By \texttt{double\_count},
+summing the incidence indicator in the opposite order gives
+\(I(M,X)=\sum_{p\in X}|\{\ell\in M:p\in\ell\}|\).
+Removing \(p\in X\) now shows that its degree in \(M\) is at least \(b\).
+Every point of \(X\cap\ell\) thus contributes to the filter in
+\texttt{Specs.WolffGeometry.Rich}.  This proves the required lower bound
+on every line of the same nonempty family \(M\).
+
+\end{document}

@@ -1,0 +1,51 @@
+\section*{C08D: Non-concentration of rich lines}
+
+We prove the two bounds in \texttt{Targets.C08D.nonconcentration}, following
+Bourgain--Katz--Tao, Lemma~8.2, pp.~23--24 of the arXiv version. Write
+$|F|=n^2$ and let $M$ be the rich core. We use the same estimate for
+an affine plane and for a surface covering the common transversals.
+
+Let $S$ be a finite set of points such that at most $4Dn^2$ lines of
+$M$ are contained in $S$ and every other line of $M$ meets $S$ in at
+most two points. Counting by lines gives
+\[
+  \sum_{\ell\in M}|\ell\cap S|
+  \le (4Dn^2)n^2+2|M|\le 6Dn^4.
+\]
+For any line family $L$ put $d_L(p)=|\{\ell\in L:p\in\ell\}|$.
+Let $P=\{p\in S:d_M(p)\ge n/D^3\}$ and $X=|P|$.
+Counting the same incidences by points gives $Xn/D^3\le 6Dn^4$,
+hence $X\le 6D^4n^3$.
+
+Put $T=\{\ell\in M:\ell\subseteq S\}$ and $t=|T|$.
+Every line of $T$ lies in $S$ and is rich in the original family $M$.
+Thus
+\[
+  t n^2/D^3\le\sum_{p\in P}d_T(p).
+\]
+To bound the second moment, count the triples $(p,\ell,k)$ with
+$p\in P\cap\ell\cap k$ and $\ell,k\in T$. Each diagonal pair contributes
+at most $n^2$, and each ordered off-diagonal pair contributes at most one
+by \texttt{Targets.C08A.line\_eq}. In particular
+$\sum_{p\in P}d_T(p)^2\le tn^2+t^2$. Cauchy--Schwarz yields
+\[
+  (t n^2/D^3)^2\le X(tn^2+t^2)
+      \le 6D^4n^3\cdot 5Dtn^2,
+\]
+where the last step uses $t\le 4Dn^2$ and $D\ge1$. The case $t=0$ is
+immediate. For $t>0$, cancellation gives
+$t\le 30nD^{11}\le nD^{13}$ since $D\ge64$.
+
+For a plane, the original plane bound supplies the contained-line cap,
+and \texttt{Targets.C08A.line\_in\_plane} shows that a line outside the
+plane meets it in at most one point. For three pairwise disjoint test
+lines, \texttt{Targets.C08C.transversal\_surface} with $K=D$ gives a
+surface satisfying both required caps and containing all common
+transversals. The cardinality of any subfamily of those transversals in
+$M$ is therefore at most $nD^{13}$.
+
+The implementation is
+\texttt{Impl.Applications.Wolff.Nonconcentration.Main.nonconcentration}.
+Its internal lemmas \texttt{sum\_degree}, \texttt{degree\_square\_sum} and
+\texttt{surface\_bound} formalize the two double counts and the common
+surface estimate.

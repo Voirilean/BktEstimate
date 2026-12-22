@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Card C06D1 --- Two-bush grid and incidence lower bound in the normalized chart}
+
+\paragraph{Corresponding declarations.}
+The locked target is \texttt{Targets.C06D1.verify\_grid\_incidence}, whose
+proposition is \texttt{Impl.CollinearTriples.GridIncidence.Statement}.  It is
+implemented by \texttt{Impl.CollinearTriples.GridIncidence.grid\_incidence},
+which composes the two-bushes theorem of card C06C
+(\texttt{Targets.C06C.two\_bushes\_from\_high\_incidences}) with the projective
+grid normalization of card C06B
+(\texttt{Targets.C06B.proj\_grid\_from\_two\_bushes}).
+
+\paragraph{Mathematical background.}
+Let $P,L$ be finite sets of points and lines in $\mathrm{PF}^3$ with
+$|P|,|L|\le N$ and at least $C_0 N^{3/2-\varepsilon}$ incidences.  Card C06C
+regularizes and extracts two points $p_0,p_1$ together with subsets
+$P'\subseteq P$, $L'\subseteq L$, a bush set
+$G=\{p\in P': p \text{ adjacent to both } p_0,p_1\}$ with
+$|G|\ge c_1 N^{1-K_1\varepsilon}$, and a line-degree band
+$m_L\le \deg_{P'}(l)\le M_L$ for every $l\in L'$, where
+$m_L=\Omega(N^{1/2-\varepsilon})$ and
+$M_L\le N^{1/2+\varepsilon}$.  Card C06B applies an incidence preserving pair
+of equivalences $\varphi,\psi$ with $\varphi p_0=[1:0:0]$,
+$\varphi p_1=[0:1:0]$ and produces $A,B\subseteq F$ with
+$|G|\le M_L+|P_0|$, where $P_0=P'\cap(A\times B)$ in the $\varphi$ chart.
+
+\paragraph{Key constants and size estimates.}
+Write $K=K_1+4$, $c_g=c_1/2$ and $c_i=c_1c_P/4$.  Requiring
+$\varepsilon\le 1/(2K)$ gives
+\[
+  N^{1/2+\varepsilon}\le \tfrac{c_1}{2}N^{1-(K_1+1)\varepsilon}
+  \le \tfrac12 |G|
+\]
+once $N\ge (2/c_1)^K$; hence $M_L\le |G|/2$ and therefore
+$|P_0|\ge |G|-M_L\ge \tfrac{c_1}{2}N^{1-(K_1+1)\varepsilon}\ge
+c_g N^{1-K\varepsilon}$ for $N\ge1$.  Taking $N\ge(2/c_P)^{1/(1/2-\varepsilon)}$
+also gives $c_P N^{1/2-\varepsilon}\ge2$.
+
+\paragraph{Incidence counting.}
+Let $\varphi(P_0)$ be the normalized grid slice and let
+$\psi(L)_{\mathrm{nh}}=\psi(L)\setminus H$ be the lines that do not pass
+through $[1:0:0]$.  Double counting over the grid slice gives
+\[
+  I(\varphi(P_0),\psi(L)_{\mathrm{nh}})
+  = \sum_{p\in P_0}\#\{l\in\psi(L)_{\mathrm{nh}}:\varphi p\in l\}.
+\]
+Incidence preservation of $\psi$ transfers the degree bound
+$\deg_L(p)\ge c_P N^{1/2-\varepsilon}$ to the chart.  Any affine grid point
+$\varphi p=\mathrm{aff}(a,b)$ lies on \emph{at most one} horizontal line
+(C06B, \texttt{affinePt\_at\_most\_one\_horiz\_line}), so deleting $H$ costs at
+most one incidence per point.  Consequently
+\[
+  I(\varphi(P_0),\psi(L)_{\mathrm{nh}})
+  \ge |P_0|\bigl(c_P N^{1/2-\varepsilon}-1\bigr)
+  \ge c_i N^{3/2-K\varepsilon}.
+\]
+The last step uses $(1-(K_1+1)\varepsilon)+(1/2-\varepsilon)
+=3/2-(K_1+2)\varepsilon\ge 3/2-K\varepsilon$ and $N\ge1$.
+
+All inequalities are formalised with the real-power lemmas already present in
+the project (\texttt{Real.rpow\_add}, \texttt{Real.rpow\_mul},
+\texttt{Real.rpow\_le\_rpow}, \texttt{Real.rpow\_le\_rpow\_of\_exponent\_le}).
+No new axiom, no weakening of the hypotheses and no forbidden declaration
+(\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide},
+\texttt{implemented\_by}, \texttt{unsafe}, \texttt{sorryAx}) is used.
+
+\end{document}

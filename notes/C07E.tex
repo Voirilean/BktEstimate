@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C07E. A uniform incidence saving on a closed exponent interval}
+
+Suppose \(0<a\le b<2\). The declaration
+\texttt{Impl.Applications.Distance.UniformIncidenceWindow.}\allowbreak
+\texttt{incidences\_in\_closed\_window}, checked by
+\texttt{Targets.C07E.incidences\_in\_closed\_window}, supplies the uniform
+form of the incidence estimate needed for the distance problem in
+Section~7 of Bourgain, Katz and Tao.
+
+\paragraph{Combining local estimates.}
+Call a set \(A\subseteq\mathbb R\) uniform if some \(0<\varepsilon\le 1/2\)
+and \(C>0\) give
+\[
+ I(X,L)\le C N^{3/2-\varepsilon}
+\]
+for all \(\alpha\in A\), primes \(q\), scales \(N=q^\alpha\ge1\),
+and projective point and line sets of cardinalities at most \(N\).
+The empty set is uniform, and subsets of uniform sets are uniform.
+For a union of two uniform sets, choose the lesser saving and the
+larger constant. This is valid because \(N\ge1\), as formalized in
+\texttt{relax}.
+
+Each \(\alpha\in[a,b]\) has a uniform neighborhood \((s,t)\) by
+\texttt{Targets.C07D.incidences\_in\_local\_window}. Indeed, for
+\(s<\beta<t\), monotonicity gives \(q^s\le q^\beta\le q^t\).
+A finite subcover now yields uniformity of \([a,b]\).
+The proof of \texttt{uniformOn\_Icc} uses
+\texttt{IsCompact.induction\_on} for precisely this argument.
+
+\paragraph{Arbitrary scales.}
+The constants have been fixed before the prime is chosen.
+For any \(q^a\le N\le q^b\), we have \(N\ge1\) and the continuous
+function \(\alpha\mapsto \exp(\log(q)\alpha)=q^\alpha\) attains \(N\)
+on \([a,b]\) by the intermediate value theorem. Applying uniformity
+at such an exponent proves the stated bound, including both endpoints
+and the degenerate case \(a=b\).
+\end{document}

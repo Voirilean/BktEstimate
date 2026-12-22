@@ -1,0 +1,33 @@
+\section*{C07A. A pivot with many equal distances}
+
+\noindent\texttt{Targets.C07A.exists\_pivot\_with\_many\_collisions}
+is proved by the theorem of the same name in
+\texttt{Impl.Applications.Distance.PinnedCollisions}.
+This is the counting and pigeonhole step in BKT, Section~7, p.~20.
+
+Let \(P\) be a nonempty finite subset of \(F^2\), let \(N=|P|\),
+and put \(D=\Delta(P)\). For \(x\in P\) let
+\(m_x(r)=|\{a\in P:d(x,a)=r\}|\), where \(d\) is the squared distance.
+Every value \(d(x,a)\) belongs to \(D\). Thus the fibres partition \(P\),
+and Cauchy--Schwarz gives
+\[
+ N^2=\left(\sum_{r\in D}m_x(r)\right)^2
+ \le |D|\sum_{r\in D}m_x(r)^2
+ = |D|\sum_{u\in P}m_x(d(x,u)).
+\]
+The last equality counts the ordered pairs in each fibre by the choice of
+\(u\). In Lean, \texttt{centre\_bound} uses
+\texttt{Finset.sum\_mul\_sq\_le\_sq\_mul\_sq} with the constant function
+\(1\) and the multiplicity function.
+
+Sum over \(x\) and interchange the sums over \(x\) and \(u\). For each
+\(u\in P\), the lemma \texttt{separate\_diagonal} removes exactly the
+endpoint \(a=u\) at every centre \(x\), giving
+\[
+ \sum_{x\in P}m_x(d(x,u))=N+
+ \bigl|\{(x,a)\in P\times(P\setminus\{u\}):d(x,a)=d(x,u)\}\bigr|.
+\]
+If this quantity times \(|D|\) were strictly smaller than \(N^2\)
+for every \(u\in P\), summing the strict inequalities over the nonempty
+set \(P\) would contradict the previous bound. This proves the assertion,
+including the singleton case, in every characteristic.

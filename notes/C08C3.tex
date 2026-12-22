@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08C3. Line sections of the regulus}
+This is the quadratic section argument for Lemma 8.2 of Bourgain, Katz
+and Tao (pp.~23--24). The declarations
+\texttt{regulus\_secants} and \texttt{regulus\_transversals} in
+\texttt{Impl.Applications.Wolff.Regulus.QuadraticSections.Main}
+are checked under the same names in \texttt{Targets.C08C3}.
+
+For a linear frame \(E:F^3\times F\to F^2\times F^2\), write
+\(S=\{x:\det E(x,1)=0\}\), regarding the two vectors in the codomain as
+the rows of a matrix. Along \(p+tv\) the homogeneous point has image
+\[
+ E(p+tv,1)=M+tN,\qquad M=E(p,1),\quad N=E(v,0).
+\]
+Expanding the determinant as in \texttt{det\_on\_line} gives
+\[
+ Q(t)=\det(N)t^2+
+ (M_{11}N_{22}+N_{11}M_{22}-M_{12}N_{21}-N_{12}M_{21})t+\det(M).
+\]
+If \(Q(t)=at^2+bt+c\) vanishes at distinct \(r,s,u\), then
+\(Q(r)-Q(s)=(r-s)(a(r+s)+b)=0\).
+Cancellation and the analogous identity for \(r,u\) give
+\(a(s-u)=0\), hence \(a=b=c=0\). This proves
+\texttt{quadratic\_zero} over every field, including characteristic two.
+
+Distinct intersection points have distinct parameters. Thus
+\texttt{three\_points} places the entire line in \(S\) whenever it has
+three distinct points in \(S\). A line not contained in \(S\) consequently
+meets it at most twice. In an adapted frame the first two generators have
+a zero row and the third has equal rows, so all three lie on \(S\).
+Pairwise disjointness makes the three intersections with a common
+transversal distinct. Applying \texttt{three\_points} once more puts
+that transversal in \(S\).
+\end{document}

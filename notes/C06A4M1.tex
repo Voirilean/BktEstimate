@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\title{Notes for card C06A4M1: Graph degree sums and product-set cardinality}
+\author{Voirilyn}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Corresponding declarations}
+
+Locked target (\texttt{src/Targets/C06A4M1.lean}), namespace
+\texttt{Targets.C06A4M1}:
+
+\begin{itemize}
+  \item \texttt{graph\_degree\_sums}: for $G \subseteq U \times V$ in a commutative
+    group with $G \cdot G \subseteq S$ under $(u,v)\mapsto uv$, one has
+    $|G| \le |U||S|$ and $|G| \le |V||S|$ (real-valued inequalities).
+  \item \texttt{prodset\_card\_le\_sq}: $|A \cdot A| \le |A|^2$.
+\end{itemize}
+
+Implementation (\texttt{src/Impl/Incidence/GridMultiplicativeDegree.lean},
+namespace \texttt{Impl.Incidence.GridMultiplicativeDegree}): the two theorems of
+the same names, with exactly the locked signatures.
+
+\section{Key lemmas and proof outline}
+
+\paragraph{Degree sums.}
+Let $\alpha$ be a commutative group and define
+\[
+  f_U(u,v) = (u, uv), \qquad f_V(u,v) = (v, uv).
+\]
+Both maps are injective on the whole of $\alpha \times \alpha$:
+from $f_U(u,v)=f_U(u',v')$ we get $u=u'$ and $uv=u'v'$, hence $v=v'$
+by left cancellation $v=u^{-1}(uv)$; symmetrically $f_V$ uses right
+cancellation $u=(uv)v^{-1}$.
+
+If $(u,v)\in G$, then $u\in U$, $v\in V$, and $uv\in S$ by hypothesis.
+Therefore
+\[
+  f_U(G)\subseteq U\times S,\qquad f_V(G)\subseteq V\times S.
+\]
+Cardinalities of images under injective maps equal the original cardinality:
+$|f_U(G)|=|G|=|f_V(G)|$. Monotonicity of the product finset then gives
+\[
+  |G| = |f_U(G)| \le |U\times S| = |U||S|,
+  \qquad
+  |G| = |f_V(G)| \le |V\times S| = |V||S|.
+\]
+Finally the natural-number inequalities are cast to $\mathbb{R}$ (the cast is
+monotone and multiplicative), yielding the two conjuncts of the target.
+
+\paragraph{Product set.}
+By definition
+\[
+  A\cdot A = (A\times A).\operatorname{image}(u,v\mapsto uv).
+\]
+The image of a finite set has cardinality at most that of the source, so
+$|A\cdot A|\le |A\times A| = |A|^2$. Casting to $\mathbb{R}$ and rewriting
+$x^2 = x\cdot x$ gives the claimed real inequality.
+
+\section{Axiom audit}
+
+The proof uses only Mathlib lemmas about finite sets, products and group
+cancellation. No \texttt{sorry}, \texttt{admit}, \texttt{axiom},
+\texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe} or
+\texttt{sorryAx} occurs in the implementation.
+
+\end{document}

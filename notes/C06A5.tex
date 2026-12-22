@@ -1,0 +1,68 @@
+\section*{C06A5. Excluding a dense family of grid triples}
+
+The theorem \texttt{grid\_collinearity\_contradiction} in
+\texttt{Targets.C06A5} uses the declaration of the same name in
+\texttt{Impl.Incidence.GridSumProductContradiction}, proved in C06A5S.
+For a prime \(q\) and \(A,B\subseteq\mathbf F_q\), write
+\[
+ T=\bigl|\{(t,x_0,x_1)\in B\times A\times A:
+ t\notin\{0,1\},\ (1-t)x_0+tx_1\in A\}\bigr|.
+\]
+The line through \((x_0,0)\) and \((x_1,1)\) meets the row of height
+\(t\) at abscissa \((1-t)x_0+tx_1\). Thus \(T\) counts precisely the
+triples in (15) of Bourgain, Katz and Tao, Theorem~6.2, pp.~16--18.
+We show that the size bounds from (14), with explicit constants and
+exponent losses, exclude the lower bound in (15).
+
+\paragraph{The set to which sum-product applies.}
+Put \(\beta=\alpha/2\in(0,1)\). The lemma
+\texttt{Targets.C06A5SG.grid\_power\_saving} provides \(\eta>0\)
+and \(Q\ge1\) such that for \(q\ge Q\),
+\[
+ |A|,|B|\le q^{\beta+\eta}\quad\Longrightarrow\quad T<q^{3\beta-\eta}.
+\]
+To see the source of this saving, write \(H=q^\beta\), \(L=q^\eta\).
+Failure of the strict inequality gives \(H^3\le LT\).
+The additive refinement (C06A5SA) gives a set \(X\subseteq A\)
+with \(|X|\ge H/M\) and \(|X+X|\le MH\), where \(M=L^D\) for
+a fixed \(D\ge1\). For every \(x_1\in X\), at least \(H^2/M\)
+pairs \((t,x_0)\) contribute to \(T\). A popular choice of \(x_0\) leaves many
+pairs with \(x_1\ne x_0\). Subtracting \(x_0\) turns the membership
+condition into \(t(x_1-x_0)\in A-x_0\). The multiplicative refinement
+(C06A5SM, using C06A4B and C06A5T) extracts \(W\subseteq X-x_0\).
+Since \(W+W\subseteq (X+X)-2x_0\), we also have \(|W+W|\le MH\). For a fixed \(E\ge1\) one obtains
+\[
+ H/M^E\le |W|\le M^E H,\qquad
+ \max\{|W+W|,|W\cdot W|\}\le M^E H .
+\]
+Let \(\tau>0\) be the window width from C06A5SW, a consequence of
+Theorem~1.1. Taking \(\eta=\min\{\beta/(6D),\tau/(DE)\}\) ensures
+\(M^6\le H\) for the refinement and \(M^E\le q^\tau\) for the window.
+The threshold \(Q\) also ensures that \(L,M\) meet the fixed lower
+bounds in the refinements. Now \(q^{\beta-\tau}\le |W|\le q^{\beta+\tau}\),
+so C06A5SW forces the displayed maximum to exceed \(q^{\beta+\tau}\),
+contradicting \(M^E H\le q^{\beta+\tau}\).
+
+\paragraph{One threshold for all allowed errors.}
+Write \(N=q^\alpha\), \(K=K_{\mathrm{exp}}>0\), and set
+\(\delta=\eta/2\), \(\varepsilon_0=\delta/(\alpha K)>0\).
+For \(0<\varepsilon\le\varepsilon_0\), the two exponent gaps satisfy
+\[
+ (\beta+\eta)-\alpha(1/2+K\varepsilon)
+ =\alpha(3/2-K\varepsilon)-(3\beta-\eta)
+ =\eta-\alpha K\varepsilon\ge\delta .
+\]
+For \(a,b>0\), the lemma
+\texttt{ContradictionBounds.eventual\_mul\_rpow\_lt} chooses a threshold
+such that \(q^\delta\ge a/b+1\) and \(q\ge1\). Hence
+\(a q^u<b q^v\) whenever \(u+\delta\le v\), including \(u+\delta=v\).
+Take \(Q_0\) to be the maximum of \(Q\) and these thresholds for
+\((a,b)=(C_1,1)\) and \((1,c_1)\). For every prime \(q\ge Q_0\),
+\[
+ |A|,|B|\le C_1 N^{1/2+K\varepsilon}<q^{\beta+\eta}
+ \quad\Longrightarrow\quad
+ T<q^{3\beta-\eta}<c_1 N^{3/2-K\varepsilon}.
+\]
+This includes \(\varepsilon=\varepsilon_0\) and imposes no lower
+bound on either input set. The choices of \(\varepsilon_0,Q_0\)
+depend only on \(\alpha,K,c_1,C_1\).

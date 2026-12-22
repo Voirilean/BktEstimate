@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08C. Common transversals in the geometry of Lemma 8.2}
+Let \(F\) have \(q\geq 3\) elements. Suppose each plane contains at most
+\(Kq\) lines of a family \(M\) in \(F^3\), with \(K\geq 1\).
+Given three pairwise disjoint affine lines \(a,b,c\), we construct a set \(S\)
+containing every line meeting all three. Any line outside \(S\) has at
+most two points in \(S\), and at most \(4Kq\) members of \(M\) lie in \(S\).
+The three test lines may be chosen independently of \(M\).
+
+\paragraph{A coplanar pair.}
+Use any plane containing that pair as \(S\). A common transversal meets
+the two disjoint lines at different points, so it lies in the plane by
+\texttt{Targets.C08A.line\_in\_plane}. The same fact bounds the intersection
+of any line not contained in this plane by one point. The assumed bound
+\(Kq\) for planes suffices.
+
+\paragraph{Three pairwise skew lines.}
+Homogenizing the lines gives pairwise complementary two-dimensional
+subspaces by C08C1. The projections of the third subspace identify the
+first two, giving the frame \(E\) of
+\texttt{Targets.C08C2.adapted\_frame}. In two-row matrix coordinates the
+three subspaces have zero second row, zero first row and equal rows,
+respectively. Take the affine section
+\[
+ S=\{x\in F^3\mid \det E(x,1)=0\}.
+\]
+On every affine line this determinant is a polynomial of degree at most
+two in the line parameter. The three intersection points of a common
+transversal are distinct, forcing the polynomial to vanish identically.
+On any line not contained in \(S\) it has at most two roots. These are
+\texttt{regulus\_transversals} and \texttt{regulus\_secants} of C08C3.
+
+Apply \texttt{Targets.C08C4.line\_in\_ruling} to each member of
+\(U=\{\ell\in M\mid\ell\subseteq S\}\).
+Every such line is in one of two rulings, each indexed by the projective
+line over \(F\). Thus \texttt{Targets.C08C5.ruling\_count} gives
+\[
+ |U|\leq 2(q+1)\leq 4q\leq 4Kq.
+\]
+Both cases include characteristic two.
+
+\paragraph{Lean declaration.}
+The theorem \texttt{transversal\_surface} in
+\texttt{Impl.Applications.Wolff.TransversalSurface.Main} is verified by
+\texttt{Targets.C08C.transversal\_surface}.
+\end{document}

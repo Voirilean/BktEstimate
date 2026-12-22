@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08E. Selecting skew bases in Section 8}
+The theorem \texttt{Targets.C08E.skew\_stems} is proved by
+\texttt{Impl.Applications.Wolff.SkewStems.Main.skew\_stems}.
+Let $M$ be a core, $m=|M|>0$, and $q=|F|=n^2$. For each ordered
+pair $(a,b)\in M^2$, let $U_{a,b}$ consist of all $s\in M$ for which
+$a\ne b$ and there exist $x\in s\cap a$ and $y\in s\cap b$ with $x\ne y$.
+Requiring distinct marked points avoids counting three lines concurrent
+at a single point as a pair of separated intersections.
+
+\paragraph{Double counting in (20).}
+By \texttt{Targets.C08E1.many\_separated\_pairs}, each stem $s\in M$
+contributes at least $n^6/(8D^{12})$ ordered pairs. Choose $(a,b)$
+maximizing $|U_{a,b}|$. Summing the indicator of separated intersections
+in the two orders gives
+\[
+ m\,\frac{n^6}{8D^{12}}
+ \le \sum_{(a',b')\in M^2}|U_{a',b'}|
+ \le m^2 |U_{a,b}|.
+\]
+The helper \texttt{scale\_estimate} uses $m\le Dn^4$ and $D\ge64$ to give
+\[
+ m\,\frac{n^2}{D^{14}}\le \frac{n^6}{D^{13}}
+ \le \frac{n^6}{8D^{12}}.
+\]
+Thus $|U_{a,b}|\ge n^2/D^{14}$ after cancelling $m$ twice.
+
+\paragraph{Skewness and trimming.}
+Apply \texttt{Targets.C08E2.skew\_of\_separated\_stems} to $U_{a,b}$.
+If the bases were coplanar, the two marked points would force every
+stem into the same plane, violating the improved plane cap $nD^{13}$.
+The lemma gives skew bases and a subfamily $T\subseteq U_{a,b}\subseteq M$
+of joining stems with $n^2/D^{14}\le |T|\le q$.
+\end{document}

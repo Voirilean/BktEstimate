@@ -1,0 +1,46 @@
+\section*{C07B. Perpendicular bisectors in the dual affine chart}
+The declaration \texttt{Targets.C07B.bisector\_incidence\_embedding}
+is proved under the same theorem name in
+\texttt{Impl.Applications.Distance.PerpendicularBisectors}.
+It formalizes the geometric step in the proof of Theorem~7.1 of
+Bourgain, Katz and Tao, \S 7, pp.~19--20.
+
+\paragraph{Nonzero distances.}
+Put $F=\mathbb{Z}/p\mathbb{Z}$ and $Q(v)=v_1^2+v_2^2$.
+For $p\equiv3\pmod4$, \texttt{ZMod.exists\_sq\_eq\_neg\_one\_iff}
+excludes a square root of $-1$ in $F$. In particular $2\ne0$,
+since otherwise $-1=1^2$.
+If $Q(v)=0$ and $v_2\ne0$, then $(v_1/v_2)^2=-1$.
+If $v_2=0$, the equation forces $v_1=0$.
+Thus $Q(a-u)\ne0$ whenever $a\ne u$
+(\texttt{quad\_sub\_ne\_zero}).
+
+\paragraph{Distinct lines for a fixed pivot.}
+Write $I(v)=v/Q(v)$. For $v\ne0$,
+\[
+ Q(I(v))=\frac{Q(v)}{Q(v)^2}=\frac1{Q(v)},\qquad I(I(v))=v.
+\]
+This is \texttt{invert\_twice}. For $w=x-u$ and $v=a-u$, use the maps
+\[
+ \iota(x)=[w_1:w_2:1],\qquad
+ \ell(a)=[-2 I(v)_1:-2 I(v)_2:1].
+\]
+The second triple represents a linear form. Both representatives have
+last coordinate one, so \texttt{Targets.C06B.affinePt\_injective} recovers
+their first two coordinates. Translation is injective, giving injectivity
+of $\iota$. Equal lines give equal values of $I$ after cancelling $-2$.
+Applying $I$ again gives equality of the displacements and hence of the
+endpoints away from $u$ (\texttt{bisector\_inj}).
+The total division operation gives $\ell(u)=[0:0:1]$.
+The theorem imposes no condition on this line.
+
+\paragraph{Incidence.}
+For $a\ne u$ the dot product of the displayed representatives satisfies
+\[
+ Q(v)\left(1-\frac{2(w_1v_1+w_2v_2)}{Q(v)}\right)
+ =Q(w-v)-Q(w)
+ =d(x,a)-d(x,u),
+\]
+where $d$ denotes \texttt{sqDist}. The multiplier is nonzero, so vanishing
+of the dot product is equivalent to equality of the two distances.
+This proves \texttt{incident\_iff} and completes the embedding.

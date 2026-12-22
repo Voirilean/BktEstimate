@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C07C. From pinned collisions to incidences}
+Let \(P\) be a nonempty set of \(N\) points of \(\mathbb F_p^2\), where
+\(p\) is prime and \(p\equiv 3\pmod 4\).
+Write \(d(x,a)=(x_1-a_1)^2+(x_2-a_2)^2\), and let
+\(\Delta(P)=\{d(x,a)\mid x,a\in P\}\).
+By \texttt{Targets.C07A.exists\_pivot\_with\_many\_collisions}
+there is a point \(u\in P\) such that
+\[
+ N^2\le |\Delta(P)|\,(N+|E_u|),\qquad
+ E_u=\{(x,a)\in P\times(P\setminus\{u\})\mid d(x,a)=d(x,u)\}.
+\]
+The term \(N\) counts all pairs with \(a=u\).
+
+By \texttt{Targets.C07B.bisector\_incidence\_embedding}, choose a
+projective embedding \(\iota\) of points and the perpendicular bisector
+map \(\ell\) based at \(u\). Define
+\[
+ X=\iota(P),\qquad L=\ell(P\setminus\{u\}).
+\]
+Injectivity of \(\iota\) and injectivity of \(\ell\) away from \(u\)
+give \(|X|=N\) and \(|L|=N-1\). The map
+\((x,a)\mapsto(\iota(x),\ell(a))\) sends every element of \(E_u\) to
+an incident pair in \(X\times L\). Equality of images recovers both
+coordinates by the same injectivity statements. Thus \(|E_u|\le I(X,L)\),
+and substitution gives
+\[
+ N^2\le |\Delta(P)|\,(N+I(X,L)).
+\]
+When \(N=1\), both \(E_u\) and \(L\) are empty, and the diagonal term
+alone gives the bound.
+
+\paragraph{Lean declarations.}
+The theorem \texttt{distance\_set\_incidence\_bound} in
+\texttt{Impl.Applications.Distance.DistanceIncidences} is checked under
+the same name in \texttt{Targets.C07C}.
+\end{document}

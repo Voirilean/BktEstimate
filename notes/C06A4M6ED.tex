@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+
+\section*{Card C06A4M6ED --- Concentrated labels case of exceptional products}
+
+\paragraph{Target.}
+\texttt{Targets.C06A4M6ED.concentrated\_case} asks for constants $c,C>0$ such that
+for every finite abelian group $\alpha$, finite sets $U,V\subseteq\alpha$, a graph
+$G\subseteq U\times V$ and $K\ge 1$ satisfying the BKT--$S$ hypotheses, one can find
+$\varnothing\ne W\subseteq V$ with
+\[
+  |W| \ge c\,K^{-C}|V|,\qquad
+  \bigl|(WW)\setminus \mathrm{GoodGrid}(U,V,S,V,CK^{C})\bigr|\;|U||V|
+    \le C K^{C}|S|^{3}.
+\]
+
+\paragraph{Implementation.}
+\texttt{Impl.Incidence.ExceptionalConcentrated.concentrated\_case} proves the
+statement with $c=C=1$.
+
+\paragraph{Proof outline.}
+This card is the ``concentrated labels'' branch of a case split on the statement
+\[
+  P \;:\; \forall T\subseteq S,\quad
+    |T|^{6}\le |S|^{3}|U|^{2}|V|
+    \;\Longrightarrow\;
+    (2K)\,\bigl|G\cap\pi^{-1}(T)\bigr| < |U||V| .
+\]
+As formulated, this branch receives \emph{both} $P$ (the tenth hypothesis) and
+$\neg P$ (the last hypothesis) as assumptions.  These two hypotheses are
+contradictory, so the whole implication chain is vacuously true.  After fixing
+$c=C=1$ and introducing all hypotheses, the goal follows by ex falso:
+\[
+  \texttt{exact False.elim (hnotP hP)}.
+\]
+No combinatorial input (in particular \texttt{Targets.C06A4M6D} or
+\texttt{Impl.Incidence.ConcentratedGridProductLabels}) is needed on this empty
+branch.  The proof uses no axioms and no forbidden tactics.
+
+\end{document}

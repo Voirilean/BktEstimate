@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08G1. Selecting the pivot by a second moment}
+
+This is the count following (24) on p.~25 of Bourgain, Katz and Tao.
+The declaration \texttt{exists\_pivot} in
+\texttt{Impl.Applications.Wolff.BrushPopularity.PivotMoment}
+is checked by \texttt{Targets.C08G1.exists\_pivot}.
+
+Write \(N=|T|\) and let \(H\) consist of the members of \(M\) disjoint
+from both base lines \(a,b\).
+For each stem \(t\in T\), its refined brush is
+\(B_t=\{h\in H:h\cap t\ne\varnothing\}\).
+For \(h\in H\) let \(w(h)\) count the stems of \(T\) meeting \(h\).
+The auxiliary lemma \texttt{weighted\_count} exchanges the two finite sums
+\[
+ \sum_{h\in H}w(h) f(h)=\sum_{t\in T}\sum_{h\in B_t}f(h).
+\]
+With \(f=1\), the right hand side is at least \(N n^3/D^7\).
+With \(f=w\), it counts triples of two stems and one common bristle,
+including equal stems.
+
+The scale assumptions \(D\ge64\) and \(n\ge D^{80}\) give \(n,D>0\).
+Thus \(N\ge n^2/D^{14}>0\), and we can choose \(s\in T\) maximizing
+\(R(t)=\sum_{h\in B_t}w(h)\). By Cauchy--Schwarz and the preceding identities,
+\[
+ (N n^3/D^7)^2
+ \le \left(\sum_{h\in H} w(h)\right)^2
+ \le |H|\sum_{h\in H}w(h)^2
+ \le D n^4 N R(s).
+\]
+Dividing by \(D n^4 N>0\) yields
+\(R(s)\ge N n^2/D^{15}\ge n^4/D^{29}\).
+The diagonal and intersections among distinct stems can be treated
+after this choice of \(s\).
+\end{document}

@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\title{Notes for card C06A4A: Product set algebra and iterated product identities}
+\author{Voirilyn}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Locked target}
+
+The target \texttt{Targets.C06A4A} re-exports three declarations from
+\texttt{Impl.Incidence.ProdSetAlgebra}:
+
+\begin{enumerate}
+  \item \texttt{mem\_prodset}:
+    $z \in A\cdot B \iff \exists a\in A,\ \exists b\in B,\ z = a\cdot b$;
+  \item \texttt{prodset\_image\_mul}:
+    $(cA)\cdot(cB) = c^2\,(A\cdot B)$ for a commutative semiring $F$;
+  \item \texttt{iterProd\_two\_prodset}:
+    $\operatorname{prodset}(\operatorname{iterProd}(B,2),\, \operatorname{iterProd}(B,0)^{-1})
+    = B\cdot B$ for a commutative group.
+\end{enumerate}
+
+Here
+$\operatorname{prodset}(A,B) = (A\times B).\mathrm{image}\,(p\mapsto p_1 p_2)$ and
+$\operatorname{iterProd}(B,0)=\{1\}$,
+$\operatorname{iterProd}(B,n+1)=\operatorname{prodset}(\operatorname{iterProd}(B,n),B)$.
+
+\section*{Proof outlines}
+
+\paragraph{\texttt{mem\_prodset}.}
+Unfold \texttt{prodset}; membership in a finset image is witnessed by a pair
+$p\in A\times B$.  Splitting finset product membership gives $p_1\in A$,
+$p_2\in B$, and the image equality $p_1p_2=z$; the reverse direction supplies
+the witness pair $(a,b)$.
+
+\paragraph{\texttt{prodset\_image\_mul}.}
+Extensionality on $z$.  Forward: a witness pair of the left product set has
+coordinates $c a$ and $c b$ with $a\in A$, $b\in B$; taking $ab\in A\cdot B$
+as witness for the right image, the pointwise identity
+$(ca)(cb)=c^2(ab)$ (commutativity, discharged by \texttt{ring}) closes.
+Backward: a witness $w\in A\cdot B$ and $z=c^2w$ yield the pair $(c p_1,c p_2)$
+as witness for the left product set, again using $p_1p_2=w$.  No injectivity
+of $x\mapsto cx$ is used.
+
+\paragraph{\texttt{iterProd\_two\_prodset}.}
+Two auxiliary identities in a monoid:
+$\operatorname{prodset}(B,\{1\}) = B$ and
+$\operatorname{prodset}(\{1\},B) = B$.  From these,
+$\operatorname{iterProd}(B,1)=B$ and hence
+$\operatorname{iterProd}(B,2)=B\cdot B$; moreover
+$\operatorname{iterProd}(B,0)^{-1}=\{1\}^{-1}=\{1\}$.  The goal then reduces to
+$\operatorname{prodset}(B\cdot B,\{1\})=B\cdot B$.
+
+All proofs are elementary finset algebra; no external axioms or unverified
+results are used.
+
+\end{document}

@@ -1,0 +1,48 @@
+\section*{C06A5S. The grid contradiction at scale \(N=q^\alpha\)}
+
+The declaration \texttt{grid\_collinearity\_contradiction} in
+\texttt{Impl.Incidence.GridSumProductContradiction} implements the theorem
+of the same name in \texttt{Targets.C06A5S}.
+In the proof of Bourgain, Katz and Tao, Theorem~6.2, equation~(15)
+gives a lower bound for
+\[
+ T=\bigl|\{(t,x_0,x_1)\in B\times A\times A :
+ t\notin\{0,1\},\ (1-t)x_0+t x_1\in A\}\bigr|.
+\]
+This is precisely the cardinality of
+\texttt{GridPopularSlice.collinearTriples} applied to \(A,B\).
+We show that the size bounds on the two sets force a strict upper bound
+incompatible with that lower bound.
+
+\paragraph{A uniform choice of parameters.}
+Write \(K=K_{\mathrm{exp}}\) and take \(\beta=\alpha/2\in(0,1)\).
+By \texttt{Targets.C06A5SG.grid\_power\_saving} there are
+\(\eta>0\) and \(Q\ge 1\) such that for primes \(q\ge Q\),
+\[
+ |A|,|B|\le q^{\beta+\eta}
+ \quad\Longrightarrow\quad T<q^{3\beta-\eta}.
+\]
+Set \(\delta=\eta/2\) and \(\varepsilon_0=\delta/(\alpha K)>0\).
+For \(0<\varepsilon\le\varepsilon_0\), the loss
+\(\alpha K\varepsilon\) is at most \(\delta\), so
+\[
+ \alpha(1/2+K\varepsilon)+\delta\le\beta+\eta,\qquad
+ 3\beta-\eta+\delta\le\alpha(3/2-K\varepsilon).
+\]
+
+\paragraph{Absorbing the constants.}
+For fixed \(a,b,\delta>0\),
+\texttt{ContradictionBounds.eventual\_mul\_rpow\_lt} gives a threshold
+above which \(a q^u<b q^v\) for every \(u+\delta\le v\).
+Let \(U,V\) be the thresholds for \((a,b)=(C_1,1)\) and
+\((a,b)=(1,c_1)\), respectively. Choose \(Q_0=\max\{Q,U,V\}\).
+Whenever \(q\ge Q_0\), the two exponent comparisons give
+\[
+ |A|,|B|\le C_1 N^{1/2+K\varepsilon}<q^{\beta+\eta},
+ \qquad
+ T<q^{3\beta-\eta}<c_1 N^{3/2-K\varepsilon},
+\]
+where the bound on \(T\) uses the normalized estimate after the first
+comparison. Both comparisons are strict even at
+\(\varepsilon=\varepsilon_0\), and \(Q_0\) is independent of
+\(\varepsilon,A,B\).

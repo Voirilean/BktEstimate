@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Card C06C --- Popularity Regularization and Two-Bushes Extraction in $\mathrm{PF}^3$}
+
+\paragraph{Corresponding declarations.}
+The locked target is \texttt{Targets.C06C.two\_bushes\_from\_high\_incidences},
+implemented by
+\texttt{Impl.Incidence.PopularityTwoBushes.two\_bushes\_from\_high\_incidences}.
+Its proof re-exports
+\texttt{Impl.Incidence.TwoBushesAssembly.main}, whose proposition
+\texttt{MainStatement} is definitionally the statement required by the target.
+
+\paragraph{Mathematical background.}
+This is the two-bushes (popularity) step of Bourgain--Katz--Tao.  Let $P$ be a
+set of points and $L$ a set of lines in the projective plane/space $\mathrm{PF}^3$
+with $|P|,|L|\le N$ and at least $C_0 N^{3/2-\varepsilon}$ incidences.  One first
+regularizes: there are subsets $P_1\subseteq P$, $L_1\subseteq L$ retaining a
+positive proportion of the incidences in which every point has degree
+$\ge c_P N^{1/2-\varepsilon}$ and every line has degree between $c_L N^{1/2-\varepsilon}$
+and $N^{1/2+\varepsilon}$ (card C06C1, \texttt{IncidenceRegularization}).
+
+\paragraph{Key lemmas used.}
+\begin{itemize}
+  \item \texttt{bush\_card\_lower}: a point $p$ with point-degree $d$ sees at least
+        $d(m-1)$ distinct common neighbours on the lines through $p$, provided
+        every such line contains at least $m$ points (card C06C2,
+        \texttt{TwoBushExtraction}).
+  \item \texttt{exists\_common\_neighbor\_pair}: a symmetric neighbour graph with
+        minimum degree $K\ge 2$ contains two adjacent vertices whose common
+        neighbourhood has size at least $K^2/(2|P_1|)$ (card C06C2).
+\end{itemize}
+
+\paragraph{Proof main line.}
+With $a=1/2-\varepsilon$ set $m=\lfloor c_L N^{a}\rfloor$, so $2\le m$ and
+$m\ge c_L N^a/2$.  Put $K=(c_P c_L/4)N^{1-2\varepsilon}\ge 2$.  The bush lemma
+gives every $p\in P_1$ at least $K$ neighbours in the graph of shared lines, and
+the pair lemma yields $p_0\neq p_1$ with common-neighbour count at least
+$K^2/(2N)=((c_Pc_L/4)^2/2)N^{1-4\varepsilon}$.  Since $\varepsilon\le 1/24$ we
+have $N^{1-6\varepsilon}\le N^{1-4\varepsilon}$, so the common-neighbour set
+has size at least $c_1 N^{1-6\varepsilon}$ with
+$c_1=(c_P c_L/4)^2/2$ and $K_1=6$.  Taking
+$P'=P_1$, $L'=L_1$, $p_0,p_1$, $m_L=m$, $M_L$ from regularization completes the
+assembled statement.
+
+The target is therefore proved without introducing any new axiom or weakening
+any hypothesis.
+
+\end{document}

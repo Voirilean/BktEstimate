@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+
+\section*{C06A4M6EA --- Non-expansive $U$ case of exceptional products}
+
+\paragraph{Declarations.}
+Target: \texttt{Targets.C06A4M6EA.nonexpansive\_case}.
+Implementation: \texttt{Impl.Incidence.ExceptionalNonExpansive.nonexpansive\_case}.
+Auxiliary results used:
+\texttt{Targets.C06A4M6A.popular\_columns\_product\_bound},
+\texttt{Targets.C06A4M6C.goodGridProducts} and
+\texttt{Impl.Incidence.TypedGridProductPaths.card\_good\_grid\_products\_mul\_le}.
+
+\paragraph{Setup.}
+Let $S = \{p.1\cdot p.2 : p\in G\}$, $u=|U|$, $v=|V|$, $s=|S|$.
+Assume $G\subseteq U\times V$, $1\le K$, the column-degree bound
+$v \le |\{p\in G: p.1=u\}| \cdot 2K$ for all $u\in U$, and that there exists a
+nonempty $A\subseteq U$ violating $s|A|^2 < |AA|\,uv$, i.e.
+\begin{equation}\label{eq:viol}
+  |AA|\,uv \le s\,|A|^2 .
+\end{equation}
+
+\paragraph{Step 1: column popularity.}
+For $x\in A$, the map $p\mapsto p.2$ injects the fiber
+$\{p\in G: p.1=x\}$ into $\{w\in V: xw\in S\}$: indeed $p\in U\times V$ and
+$p.1p.2\in S$. Hence the degree hypothesis implies
+$v \le |\{w\in V: xw\in S\}|\cdot 2K$ for every $x\in A$.
+
+\paragraph{Step 2: popular columns.}
+Applying \texttt{C06A4M6A.popular\_columns\_product\_bound} to $A,V,S,K$ yields
+$W\subseteq V$, $W\neq\emptyset$, with
+$v \le 4K\,|W|$ and
+\begin{equation}\label{eq:ww}
+  |WW|\,|A|^2 \le 16K^2 s^2 |AA| .
+\end{equation}
+
+\paragraph{Step 3: cubic bound.}
+Multiply \eqref{eq:ww} by $uv>0$ and use \eqref{eq:viol}:
+$(|WW|\,|A|^2)\,uv \le 16K^2s^3|A|^2$. Since $|A|>0$, cancel $|A|^2$ to get
+$|WW|\,uv \le 16K^2s^3$. Because $K\ge 1$, $K^2\le K^{16}$; with $C=16$ this is
+$|WW|\,uv \le C K^C s^3$. Removing the good grid products only decreases the
+cardinality, so the same bound holds for
+$|WW\setminus \mathrm{GoodGridProducts}(U,V,S,V,CK^C)|\,uv$.
+
+\paragraph{Step 4: size of $W$.}
+From $v\le 4K|W|$ we get $|W|\ge v/(4K)=|W|_{\min}$. Since $K\ge1$,
+$K^{-16}\le K^{-1}$, hence with $c=1/4$,
+$cK^{-C}v = \tfrac14 K^{-16}v \le \tfrac14 K^{-1}v = v/(4K)\le |W|$.
+
+\paragraph{Constants and audit.}
+Take $c=\tfrac14$, $C=16$ (both positive). The proof uses no axioms, no
+\texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and does not modify the
+locked target signature. The contradictory hypotheses $P$ and $\neg P$ present
+in the target are not used: the argument only needs the violation $\neg P$ to
+extract the witnessing set $A$.
+
+\end{document}

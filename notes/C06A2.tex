@@ -1,0 +1,39 @@
+\section*{Card C06A2: Popular Slope among Collinear Triples}
+
+\subsection*{Formalized Declaration}
+\texttt{Targets.C06A2.exists\_popular\_slope} is proved as
+\texttt{Impl.Incidence.GridPopularSlope.exists\_popular\_slope}.
+
+\subsection*{Setup}
+Let $T = \texttt{collinearTriples}\, A\, B$ be the set of triples
+$(t, x_0, x_1) \in B \times A \times A$ with $t \neq 0$, $t \neq 1$, and
+$(1-t)x_0 + t x_1 \in A$, as defined in \texttt{Impl.Incidence.GridPopularSlice}.
+Write
+\[
+S = \{ p \in T : p_3 \in A' \}
+\]
+and assume $|S| > 0$. For each slope $t$ let
+\[
+G(t) = \{ (x_0, x_1) \in A \times A' : (1-t)x_0 + t x_1 \in A \}.
+\]
+
+\subsection*{Proof Overview}
+The slices $\{ p \in S : p_1 = t \}$ for $t \in B$ are pairwise disjoint and cover $S$,
+because every triple in $T$ has first coordinate in $B$. Hence
+\[
+|S| = \sum_{t \in B} |\{ p \in S : p_1 = t \}|.
+\]
+In particular $B$ is nonempty. Choosing $t_0 \in B$ that maximises the slice gives
+$|S| \le |\{ p \in S : p_1 = t_0 \}| \cdot |B|$.
+
+The map $(t, x_0, x_1) \mapsto (x_0, x_1)$ is injective on the slice at $t_0$ and lands in $G(t_0)$:
+membership in $T$ supplies $x_0 \in A$, $t_0 \neq 0$, $t_0 \neq 1$, and the linear combination in $A$,
+while membership in $S$ supplies $x_1 \in A'$. Therefore
+$|\{ p \in S : p_1 = t_0 \}| \le |G(t_0)|$, and
+\[
+|S| \le |G(t_0)| \cdot |B|.
+\]
+The slice at $t_0$ is nonempty, so $t_0 \neq 0$ and $t_0 \neq 1$ are inherited from $T$.
+The natural-number inequality is cast to $\mathbb{R}$, where the product of casts agrees with the cast of the product.
+
+No new axioms are introduced. The argument is a disjoint-union decomposition followed by a maximiser pigeonhole and an injection into the slope graph.

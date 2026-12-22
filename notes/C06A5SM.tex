@@ -1,0 +1,45 @@
+\section*{C06A5SM: simultaneous sum and product bounds}
+
+The theorem \texttt{refine\_with\_small\_sum\_and\_product} in
+\texttt{Impl.Incidence.GridTranslatedRefinement} implements the declaration
+of the same name in \texttt{Targets.C06A5SM}. It formalizes the passage
+after (18) in the proof of Theorem 6.2 of Bourgain, Katz and Tao
+(project PDF, p.~18).
+
+\paragraph{Choosing the horizontal origin.}
+Write \(a=|A|\), \(b=|B|\), \(x=|X|\) and \(\theta=H^2/M\).
+Since \(0<H\le Mx\) and \(X\subseteq A\), we have \(a\ge x>0\).
+Every fiber over \(X\) contains at least \(\theta\) pairs.
+The helper \texttt{slice\_estimates} uses \(H^3\le M^2 x\theta\)
+twice. First, \(M\ge2\) gives \(4M^4\le M^6\le H\), hence
+\[
+  M^2(4ba)\le 4M^4 H^2\le H^3\le M^2 x\theta .
+\]
+Thus \texttt{Targets.C06A4B.popular\_abscissa} gives \(x_0\in A\)
+such that the number \(g\) of pairs \((t,y)\in B\times X\) with
+\(t\notin\{0,1\}\), \(y\ne x_0\), and \((1-t)x_0+ty\in A\)
+satisfies \(3x\theta/4\le ga\). Second, \(3M/4\ge1\) gives
+\[
+  H^3\le M^2 x\theta\le M^3(3x\theta/4)
+     \le M^3 ga\le M^4 gH .
+\]
+Dividing by \(H\) proves \(H^2\le M^4g\) without a separate
+lower bound on \(b\).
+
+\paragraph{One subset for both bounds.}
+Let \(c,C>0\) be the absolute constants of
+\texttt{Targets.C06A5T.extract\_translated}. Set
+\[
+  M_0=\max\{2,C,1/c\},\qquad E=4C+1,\qquad K=M^4 .
+\]
+For \(M\ge M_0\) we have \(a,b\le KH\) and \(H^2\le Kg\).
+The extraction theorem gives a single \(W\subseteq X-x_0\) with
+\[
+  |W|\ge c K^{-C}H,\qquad |WW|\le C K^C H,\qquad
+  |W+W|\le |X+X|.
+\]
+Indeed the last inequality uses the injection \(z\mapsto z+2x_0\).
+Now \(M^E=MK^C\), \(Mc\ge1\) and \(C\le M\), so
+\(H\le M^E|W|\) and \(|WW|\le M^E H\).
+Finally \(|W|\le |X|\le a\) and \(|X+X|\le MH\) give the two
+remaining upper bounds since \(MH\le M^E H\).

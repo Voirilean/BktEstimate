@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08E1. Counting separated intersections on a fixed stem}
+
+This is the count for one stem preceding (20) of Bourgain, Katz and Tao,
+Section~8, p.~22. The theorem
+\texttt{Targets.C08E1.many\_separated\_pairs} checks
+\texttt{Impl.Applications.Wolff.SeparatedIntersections.}\\
+\texttt{many\_separated\_pairs}.
+
+Fix \(s\in M\). Write \(r=n^2/D^3\), \(d=n/D^3\), and define
+\[
+ R=\{x\in s:\#\{a\in M:x\in a\}\ge d\},
+ \qquad A_x=\{a\in M:x\in a\}\setminus\{s\}.
+\]
+The richness condition gives \(|R|\ge r\), and every \(x\in R\)
+satisfies \(|A_x|\ge d-1\). The scale assumptions give
+\(2D^3\le D^4\le D^{80}\le n\le n^2\), so \(r,d\ge 2\).
+
+For \(x,y\in R\), if \(a\in A_x\cap A_y\) and \(x\ne y\),
+then \(a=s\) by \texttt{Targets.C08A.line\_eq}, contradicting the
+deletion of \(s\). Thus each \(a\) determines its mark \(x\) uniquely.
+Consequently the ordered products \(A_x\times A_y\) for \(x\ne y\)
+are pairwise disjoint, and each pair \((a,b)\) in their union has
+\(a\ne b\) and distinct intersections with \(s\).
+
+The number of admissible ordered pairs is therefore at least
+\[
+ \sum_{\substack{x,y\in R\\x\ne y}} |A_x||A_y|
+ \ \ge\ |R|(|R|-1)(d/2)^2
+ \ \ge\ r(r/2)(d/2)^2
+ \ =\ \frac{n^6}{8D^{12}}.
+\]
+This estimate is uniform over \(s\in M\) and can be summed over the
+stems before averaging over ordered base pairs.
+\end{document}

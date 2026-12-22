@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{C08H4. Two test lines for a nonhorizontal fiber}
+
+The declaration \texttt{sloped\_fiber} in
+\texttt{Impl.Applications.Wolff.ProjectiveEncoding.SlopedFiber}
+is checked by \texttt{Targets.C08H4.sloped\_fiber}. This is the
+nonhorizontal part of the multiplicity argument of Bourgain, Katz and Tao,
+Lemma~8.4, p.~27.
+
+In the coordinates of the given frame, a bristle with data \(d=(u,v,z,w)\)
+has parametrization \((ur,vr,z+wr)\) and projective code
+\([uz:v(z-1):w]\). Suppose \(w\ne 0\). Put
+\[
+ \alpha=\frac{uz}{w}, \qquad \beta=\frac{v(z-1)}{w}.
+\]
+Both are nonzero since \(u,v\ne0\) and \(z\notin\{0,1\}\).
+Take the two test lines
+\[
+ b=\{(-\alpha,y,0):y\in F\}, \qquad
+ c=\{(x,-\beta,1):x\in F\}.
+\]
+The frame sends both to affine lines by \texttt{Frame.straight}.
+Their heights separate the two lines, and the nonzero fixed coordinates
+separate each from the pivot \(\{(0,0,t):t\in F\}\).
+Injectivity of the frame preserves these separations.
+
+Now take any \(d'\) with the same code. By
+\texttt{Targets.C08H3.proportional} there is a nonzero scalar \(\lambda\)
+with
+\[
+ (u'z',v'(z'-1),w')=\lambda(uz,v(z-1),w).
+\]
+Thus \(w'\ne0\), and division by \(w'\) recovers the same two ratios.
+At \(r=-z'/w'\) the new bristle has height zero and first coordinate
+\(-\alpha\). At \(r=(1-z')/w'\) it has height one and second coordinate
+\(-\beta\). Hence every bristle in the fiber meets both test lines.
+Together with the pivot these give the three disjoint lines needed for
+the subsequent application of \texttt{TripleBound}.
+
+\end{document}

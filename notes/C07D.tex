@@ -1,0 +1,45 @@
+\section*{C07D. A uniform neighborhood for the incidence estimate}
+
+The target \texttt{Targets.C07D.incidences\_in\_local\_window} is proved by
+\texttt{Impl.Applications.Distance.LocalIncidenceWindow.incidences\_in\_local\_window}.
+We track the losses in (14) and (15) of the proof of BKT Theorem~6.2
+so that the incidence estimate used in Theorem~7.1 holds at every real
+scale $q^s\leq N\leq q^t$ around a fixed $q^\alpha$.
+
+\paragraph{Choice of exponents.}
+Take $C_0,K,c_1,C_1,\varepsilon_D$ from
+\texttt{Targets.C06D.collinear\_triples\_from\_high\_incidences}.
+At the fixed exponent $0<\alpha<2$, take $\varepsilon_A,Q_0$ from
+\texttt{Targets.C06A.grid\_collinearity\_contradiction} with this $K,c_1,C_1$.
+Set
+\[
+ \eta=\min\{\varepsilon_A,1/(2K)\},\qquad
+ \varepsilon=\min\{\varepsilon_D,\eta/2,1/2\},\qquad
+ \tau=\min\{\alpha K\eta/4,(2-\alpha)/2\}.
+\]
+The lemma \texttt{choose\_window} uses $s=\alpha-\tau$ and $t=\alpha+\tau$.
+They satisfy $0<s<\alpha<t<2$ since $0<\tau\leq\alpha/8$ and
+$\tau\leq(2-\alpha)/2$. Both $1/2+K\varepsilon$ and
+$3/2-K\varepsilon$ lie between $0$ and $2$. Thus
+$2\tau\leq\alpha K(\eta-\varepsilon)$ gives
+\[
+ t(1/2+K\varepsilon)\leq\alpha(1/2+K\eta),\qquad
+ s(3/2-K\varepsilon)\geq\alpha(3/2-K\eta).
+\]
+
+\paragraph{Transferring the grid estimates.}
+Let $N_0$ be the extraction threshold for $\varepsilon$ and set
+$C=\max\{C_0,N_0,Q_0^t\}$. For $N\leq C$ the incidence count is at most
+$N^2\leq C N^{3/2-\varepsilon}$ since $N\geq1$.
+Otherwise $N>N_0$ and $q^t\geq N>Q_0^t$, so $q>Q_0$.
+If the bound fails, C06D gives a grid whose two side lengths are at most
+\[
+ C_1 N^{1/2+K\varepsilon}\leq C_1(q^\alpha)^{1/2+K\eta}.
+\]
+The number of triples $(b,x_0,x_1)\in B\times A\times A$ with
+$b\notin\{0,1\}$ and $(1-b)x_0+bx_1\in A$ is at least
+\[
+ c_1 N^{3/2-K\varepsilon}\geq c_1(q^\alpha)^{3/2-K\eta}.
+\]
+This contradicts the strict upper bound in C06A at $\eta$.
+All four parameters $s,t,\varepsilon,C$ were chosen independently of $q,N$.

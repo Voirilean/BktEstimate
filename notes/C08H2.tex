@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08H2. Parameters from a genuine incidence}
+
+In the notation of BKT, Lemma~8.4, the two bases are the lines
+$(x,0,0)$ and $(0,y,1)$ and the pivot is the line $(0,0,z)$.
+We work inside the frame supplied by the hypothesis, writing a coordinate
+triple for its image under the frame. We use \texttt{Frame.inj} for
+distinctness and \texttt{Frame.straight} for the line property.
+The verification theorem \texttt{Targets.C08H2.chart\_parameters} checks
+\texttt{Impl.Applications.Wolff.ProjectiveEncoding.Parameters.chart\_parameters}.
+
+\paragraph{Stems.}
+In \texttt{stem\_parameters}, choose both base intersections of a stem.
+Their coordinates are $(x,0,0)$ and $(0,y,1)$. A zero value of either
+$x$ or $y$ would put that endpoint on the pivot, contrary to disjointness.
+Thus $xy\ne0$. The parametrization
+\[
+    t\longmapsto ((1-t)x,ty,t)
+\]
+gives an affine line, since the last direction coordinate is $1$.
+At $0$ and $1$ it passes through the chosen distinct points.
+The uniqueness theorem \texttt{Targets.C08A.line\_eq} identifies it
+with the given stem.
+
+\paragraph{Bristles.}
+The condition \texttt{Chart.witnesses} gives at least two stems hit by a
+bristle. We only need one. In \texttt{bristle\_parameters} choose the
+bristle's pivot point $(0,0,z)$ and a hit $((1-t)x,ty,t)$ on that stem.
+Disjointness from both bases excludes $0$ and $1$ for each of $z$ and $t$.
+Consequently $u=(1-t)x$ and $v=ty$ are nonzero. Put $w=t-z$. The line
+\[
+    r\longmapsto (ur,vr,z+wr)
+\]
+contains the pivot point at $r=0$ and the hit at $r=1$. Its direction
+is nonzero and the two points are distinct by $u\ne0$. A second use of
+\texttt{Targets.C08A.line\_eq} gives the asserted equality.
+This form retains the case $t=z$, which gives a horizontal bristle and
+requires no division by the height difference.
+\end{document}

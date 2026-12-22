@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08H. Projective encoding with bounded multiplicity}
+The theorem \texttt{projective\_encoding} in
+\texttt{Impl.Applications.Wolff.ProjectiveEncoding.Main} establishes
+\texttt{Targets.C08H.projective\_encoding}. It assembles the geometric
+and algebraic steps of BKT, Lemma~8.4, pp.~26--27.
+
+\paragraph{Codes.}
+By \texttt{Targets.C08H1.normalize\_frame} use coordinates in which
+the bases are $(x,0,0)$ and $(0,y,1)$ and the pivot is the vertical
+axis. By \texttt{Targets.C08H2.chart\_parameters}, each stem in $S$
+and each bristle in $H$ has a parametrization
+\[
+  (x(1-t),yt,t),\qquad (ur,vr,z+wr),
+\]
+respectively, with $xyuvz(z-1)\ne0$ for any such pair.
+The auxiliary lemma \texttt{choose\_codes} chooses one presentation
+per member and extends each code off its finite family using $[0:0:1]$.
+This works even when a family is empty. The maps on the families are
+\[
+  f(t_{x,y})=[x^{-1}:y^{-1}:1],\qquad
+  g(h_{u,v,z,w})=[uz:v(z-1):w].
+\]
+By \texttt{Targets.C08H3.pointCode\_injective}, equal point codes
+imply equal stem parameters and hence equal stems. By
+\texttt{Targets.C08H3.hit\_incident}, a meeting implies the incidence
+equation $uz/x+v(z-1)/y+w=0$.
+
+\paragraph{Multiplicity.}
+For a fixed projective line let $U$ be its preimage in $H$.
+If $U$ is empty, $|U|\le B$ follows from $B\ge0$.
+Otherwise fix the chosen data $(u,v,z,w)$ of one representative.
+Write $A=uz$ and $C=v(z-1)$. If $w\ne0$,
+\texttt{Targets.C08H4.sloped\_fiber} supplies the lines
+$(-A/w,y,0)$ and $(x,-C/w,1)$.
+If $w=0$, \texttt{Targets.C08H5.horizontal\_fiber} instead supplies
+\[
+   L_i=\{(Ai(1-t),-Cit,t):t\in F\},\qquad i\in\{1,z\}.
+\]
+In either case these two lines and the pivot are pairwise disjoint.
+Every member of $U$ meets both lines by equality of projective codes
+and meets the pivot by the bristle condition of the chart. The frame
+realizes all three as lines in the original space, so the assumed
+\texttt{TripleBound} for $H$ applies to $U\subseteq H$ and gives
+$|U|\le B$. This proves all three clauses of \texttt{Encoded}.
+\end{document}

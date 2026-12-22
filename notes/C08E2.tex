@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08E2. Skew bases after (20)}
+The declaration
+\texttt{Impl.Applications.Wolff.PlaneExclusion.skew\_of\_separated\_stems}
+implements \texttt{Targets.C08E2.skew\_of\_separated\_stems}.
+It gives the geometric step after (20) of Bourgain, Katz and Tao,
+Section~8, using the plane bound as a hypothesis.
+
+Let $q=|F|=n^2$ and $64\leq D$ with $D^{80}\leq n$.
+Consider lines $a,b$ of $M$ and a family $U\subseteq M$ of stems.
+Each $s\in U$ certifies $a\ne b$ and contains distinct points
+$x\in a$ and $y\in b$. Since $1<D$ and $D^{27}<n$, we have
+\[
+   |U|\ \geq\ n^2/D^{14}\ >\ nD^{13}\ >\ 0.
+\]
+In particular, there is at least one witness that $a\ne b$.
+If a plane contained both $a$ and $b$, it would contain the two
+distinct points of each $s$ and thus the whole of $s$ by
+\texttt{Targets.C08A.line\_in\_plane}. This would put more than
+$nD^{13}$ members of $M$ in one plane, violating the hypothesis.
+If the bases intersected, \texttt{Targets.C08A.spanning\_plane}
+would supply just such a plane. This proves that $a,b$ are skew.
+
+Choose $T\subseteq U$ of size $\min(|U|,q)$. Both entries of this
+minimum are at least $n^2/D^{14}$, since $D^{14}\geq 1$.
+Every retained stem still meets both bases. This keeps the lower
+bound in (20) and provides $|T|\leq q$ for the later incidence estimate.
+\end{document}

@@ -1,0 +1,46 @@
+\section*{C06A5SW. A uniform sum-product window}
+
+The declaration \texttt{Targets.C06A5SW.expansion\_in\_power\_window}
+uses \texttt{Impl.Incidence.GridSumProductWindow.expansion\_in\_power\_window}.
+This is the application of Theorem~1.1 at the end of the proof of
+Theorem~6.2 in Bourgain, Katz and Tao (arXiv version, p.~18).
+After (18) the same set \(A''\) has bounds on both its sumset and its
+product set. We quantify the expansion that rules out such bounds once
+the size of the set and both upper bounds fit the indicated powers of \(q\).
+
+\paragraph{Choosing the window.}
+Fix \(0<\beta<1\). Put \(\delta=\min\{\beta,1-\beta\}/2>0\).
+Theorem~1.1, in the form \texttt{verify\_c04}, supplies
+\(\sigma,c>0\) depending only on \(\delta\). Set
+\[
+  \tau=\min\left\{\frac{\delta}{2},
+                 \frac{\beta\sigma}{2(2+\sigma)}\right\}>0 .
+\]
+Since \(2\delta\le\beta\) and \(2\delta\le1-\beta\), we have
+\[
+  \delta<\tfrac32\delta\le\beta-\tau
+  \le\beta+\tau\le1-\tfrac32\delta<1-\delta .
+\]
+For any prime \(q\), the map \(s\mapsto q^s\) is strictly increasing
+by \texttt{Real.rpow\_lt\_rpow\_of\_exponent\_lt}.
+Thus \(q^{\beta-\tau}\le |W|\le q^{\beta+\tau}\) implies both strict
+size hypotheses of Theorem~1.1, including at either endpoint.
+
+\paragraph{Uniform strict expansion.}
+The second bound on \(\tau\) gives
+\[
+   (\beta-\tau)(1+\sigma)-(\beta+\tau)
+   =\beta\sigma-(2+\sigma)\tau\ge\frac{\beta\sigma}{2}>0.
+\]
+Apply \texttt{Impl.Incidence.ContradictionBounds.eventual\_mul\_rpow\_lt}
+with coefficients \(1,c\) and gap \(\beta\sigma/2\).
+It gives \(Q\ge1\) independent of \(q\) and \(W\). For all primes \(q\ge Q\),
+\[
+  q^{\beta+\tau}
+    < c q^{(\beta-\tau)(1+\sigma)}
+    = c (q^{\beta-\tau})^{1+\sigma}
+    \le c |W|^{1+\sigma}
+    \le \max\{|W+W|,|W\cdot W|\}.
+\]
+The equality uses \texttt{Real.rpow\_mul}, the following inequality uses
+\texttt{Real.rpow\_le\_rpow}, and the last inequality is Theorem~1.1.

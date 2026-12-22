@@ -1,0 +1,70 @@
+\section*{C06A. The grid obstruction in Theorem 6.2}
+
+Fix \(0<\alpha<2\) and \(K,c_1,C_1>0\). For a prime \(q\) put
+\(N=q^\alpha\). If \(A,B\subseteq\mathbf F_q\), let
+\[
+ T=\bigl|\{(t,x_0,x_1)\in B\times A\times A :
+  t\notin\{0,1\},\ (1-t)x_0+tx_1\in A\}\bigr|.
+\]
+The line through \((x_0,0)\) and \((x_1,1)\) meets height \(t\) at
+\(x_0+t(x_1-x_0)\). This accounts for the ordered triples in (15)
+of Bourgain, Katz and Tao, pp.~16--18, including vertical lines
+\(x_0=x_1\). We prove that, uniformly for \(0<\varepsilon\le\varepsilon_0\)
+and \(q\ge Q_0\), the size bounds corresponding to (14) imply
+\[
+  |A|,|B|\le C_1 N^{1/2+K\varepsilon}
+  \quad\Longrightarrow\quad T<c_1 N^{3/2-K\varepsilon}.
+\]
+
+\paragraph{Why one set has both growth bounds.}
+Let \(\beta=\alpha/2\), \(H=q^\beta\), and \(L=q^\eta\), with \(\eta>0\)
+to be chosen. Suppose \(|A|,|B|\le LH\) and \(T\ge H^3/L\).
+In C06A5SA, retaining popular endpoints \(x_1\) keeps at least half
+the triples. Some \(t_0\ne 0,1\) therefore supports at least
+\(H^2/(2L^2)\) pairs. The two dilations by \(1-t_0\) and \(t_0\)
+are invertible, and all sums along these pairs lie in \(A\).
+Additive Balog--Szemer\'edi--Gowers (C02) and Pl\"unnecke--Ruzsa (C01)
+give a subset \(X\) of the retained endpoints. For a fixed \(D\ge1\)
+and \(M=L^D\),
+\[
+ |X|\ge H/M,\qquad |X+X|\le MH,\qquad
+ \#\{(t,x_0)\text{ counted at }x_1\}\ge H^2/M
+ \quad(x_1\in X).
+\]
+If \(M\ge2\) and \(M^6\le H\), then
+\(4|B||A|\le4M^2H^2\le H^3/M^2\le |X|H^2/M\).
+Thus discarding the diagonal costs at most a quarter of the guaranteed
+count. Averaging over \(x_0\) gives a slice with at least
+\(3|X|H^2/(4M|A|)\) remaining pairs (C06A4B).
+On this slice \(t\) and \(y=x_1-x_0\) are units, and \(ty\in A-x_0\).
+Applying the multiplicative forms of C02 and C01 in the unit group
+gives \(W\subseteq X-x_0\) (C06A5T). Since \(W+W+2x_0\subseteq X+X\),
+C06A5SM obtains, for a fixed \(E\ge1\),
+\[
+ H/M^E\le |W|\le M^E H,\qquad
+ \max\{|W+W|,|W\cdot W|\}\le M^E H .
+\]
+
+\paragraph{The exponent and the uniform threshold.}
+For \(0<\beta<1\), Theorem~1.1 (C04) gives a width \(\tau>0\)
+such that for large \(q\), every set of size between
+\(q^{\beta-\tau}\) and \(q^{\beta+\tau}\) has the above maximum
+strictly greater than \(q^{\beta+\tau}\) (C06A5SW). Taking
+\(\eta=\min\{\beta/(6D),\tau/(DE)\}\) ensures \(M^6\le H\)
+and \(M^E\le q^\tau\). Once \(q\) is large enough for both refinements,
+\(W\) contradicts this expansion. Hence
+\texttt{Targets.C06A5SG.grid\_power\_saving} gives \(T<q^{3\beta-\eta}\).
+
+Set \(\varepsilon_0=\eta/(2\alpha K)\) and enlarge \(Q_0\) so that
+\(q^{\eta/2}>\max\{C_1,1/c_1\}\) for every \(q\ge Q_0\).
+Since \(\alpha K\varepsilon\le\eta/2\), we have
+\[
+ C_1N^{1/2+K\varepsilon}<LH,\qquad
+ q^{3\beta-\eta}<c_1N^{3/2-K\varepsilon}.
+\]
+This choice works even at \(\varepsilon=\varepsilon_0\).
+The declaration \texttt{grid\_collinearity\_contradiction} in
+\texttt{Impl.Incidence.GridSumProduct} uses its namesake in
+\texttt{Targets.C06A5} directly. The locked theorem in
+\texttt{Targets.C06A} thus inherits both thresholds before
+\(\varepsilon,q,A,B\) are quantified.

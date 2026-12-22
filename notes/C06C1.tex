@@ -1,0 +1,55 @@
+\section*{Card C06C1: Incidence Regularization}
+
+\subsection*{Declarations}
+\texttt{Impl.Incidence.IncidenceRegularization.regularization} proves
+\texttt{RegularizationStatement}. The locked target
+\texttt{Targets.C06C1.verify\_incidence\_regularization} is this statement.
+
+The statement supplies positive constants $C_0,c,c_L,c_P$ such that for every
+$\varepsilon\in(0,1/24]$ there is a threshold $N_0>1$ with the following property.
+If $|P|,|L|\le N$ with $N\ge N_0$ and
+\[
+C_0\,N^{3/2-\varepsilon}\le I(P,L),
+\]
+then there exist $P_1\subseteq P$, $L_1\subseteq L$ and an integer $M_L$ such that
+\begin{align*}
+\deg_{L_1}(p)&\ge c_P\,N^{1/2-\varepsilon}
+  &&\text{for every }p\in P_1,\\
+c_L\,N^{1/2-\varepsilon}\le \deg_{P_1}(\ell)&\le M_L
+  &&\text{for every }\ell\in L_1,\\
+M_L&\le N^{1/2+\varepsilon},\\
+I(P_1,L_1)&\ge c\,N^{3/2-\varepsilon}.
+\end{align*}
+The concrete constants are $C_0=16$, $c=c_L=c_P=1$ and $N_0=64$.
+Degrees are cardinalities of incident filters, and $I(P,L)$ is
+\texttt{projIncidences}.
+
+\subsection*{Proof}
+Write $r_-=N^{1/2-\varepsilon}$, $r_+=N^{1/2+\varepsilon}$ and
+$t=\lceil r_-\rceil$. For $N\ge 64$ one has $r_+\ge 8$ and $t\ge 1$, and the
+integer $t-1$ is at most $r_-$.
+
+Double counting gives
+$I(P,L)=\sum_{p\in P}\deg_L(p)=\sum_{\ell\in L}\deg_P(\ell)$.
+Let $M=\lfloor r_+\rfloor$ and let $H$ be the set of lines with more than $M$
+points of $P$. The Cauchy--Schwarz bound of Corollary~5.2
+(\texttt{Targets.C01.projIncidences\_cauchy\_schwarz\_right}) yields
+\[
+I(P,H)\le |H|^{1/2}|P|+|H|.
+\]
+Combined with $I(P,H)\ge (M+1)|H|$ and $M\ge (7/8)r_+$, this implies
+$I(P,H)\le 4\,N^{3/2-\varepsilon}$. The complementary lines $L_{\mathrm{cap}}$
+therefore keep at least $12\,N^{3/2-\varepsilon}$ incidences, and every line of
+$L_{\mathrm{cap}}$ has degree at most $M$ on $P$.
+
+Low-degree points and lines are then deleted alternately. A point is deleted
+when its current degree is less than $t$, and a line is deleted when its current
+degree is less than $t$. Each deleted element carries at most $t-1$ incidences,
+and every element is deleted at most once, so the total loss is at most
+\[
+(t-1)\bigl(|P|+|L_{\mathrm{cap}}|\bigr)\le 2\,N^{3/2-\varepsilon}.
+\]
+Line degrees only fall during the deletion, so the upper bound $M$ survives.
+The process stops with $P_1$ and $L_1$ on which every degree is at least $t$,
+hence at least $r_-$, while every surviving line still has degree at most $M$.
+At least $N^{3/2-\varepsilon}$ incidences remain.

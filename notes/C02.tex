@@ -1,0 +1,43 @@
+\section*{Card C02: Balog--Szemer\'edi--Gowers Theorem (Additive and Multiplicative)}
+
+\subsection*{Formalized Declarations}
+All three target theorems in \texttt{Targets.C02} are proved in \texttt{Impl.Combinatorics.BalogSzemerediGowers} (\texttt{src/Impl/Combinatorics/BalogSzemerediGowers.lean}):
+\begin{enumerate}
+  \item \texttt{bipartite\_path3\_lemma}: Gowers' bipartite path-of-length-3 lemma, extracting dense subsets $A' \subseteq A$, $B' \subseteq B$ such that every pair $(a', b') \in A' \times B'$ is connected by $\ge c K^{-C} |A||B|$ paths of length $3$ in $G$.
+  \item \texttt{balog\_szemeredi\_gowers\_add}: Additive Balog--Szemer\'edi--Gowers theorem (Theorem~2.3) in finite subsets of an abelian group, bounding $|A' + B'| \le C' K^C |A +_G B|^3 / (|A||B|)$.
+  \item \texttt{balog\_szemeredi\_gowers\_mul}: Multiplicative Balog--Szemer\'edi--Gowers theorem (Theorem~2.3) in commutative groups, obtained from \texttt{balog\_szemeredi\_gowers\_add} via the \texttt{Additive} equivalence.
+\end{enumerate}
+
+\subsection*{Proof Overview}
+
+\paragraph{1. Bipartite Path-of-Length-3 Lemma.}
+Given $G \subseteq A \times B$ with $|G| \ge |A||B|/K$ ($K \ge 1$) and $A, B \ne \emptyset$, we take $c = 1/4096$ and $C = 5$:
+\begin{itemize}
+  \item \textbf{Degree pruning in $A$.} Let $d_A(a) = |\{b \in B : (a,b) \in G\}|$ and $A_{\mathrm{good}} = \{a \in A : d_A(a) \ge |B|/(2K)\}$. Removing vertices in $A \setminus A_{\mathrm{good}}$ deletes at most $|A||B|/(2K)$ edges, so the induced subgraph $G_1 = G \cap (A_{\mathrm{good}} \times B)$ satisfies $|G_1| \ge |A||B|/(2K)$.
+  \item \textbf{Bad-pair expectation and Cauchy--Schwarz.} Let $\eta = 1/(16K)$ and $\varepsilon_1 = \eta/(8K^2) = 1/(128K^3)$. Define the set of low-codegree pairs
+  \[
+    S = \{(a_1, a_2) \in A \times A : \mathrm{codeg}_G(a_1, a_2) < \varepsilon_1 |B|\}.
+  \]
+  With $N_1(b) = \{a \in A_{\mathrm{good}} : (a,b) \in G\}$ and $d_1(b) = |N_1(b)|$, Cauchy--Schwarz (\texttt{Finset.sum\_mul\_sq\_le\_sq\_mul\_sq}) gives
+  \[
+    \sum_{b \in B} d_1(b)^2 \ge \frac{|G_1|^2}{|B|} \ge \frac{|A|^2 |B|}{4K^2},
+  \]
+  while double counting gives
+  \[
+    \sum_{b \in B} |(N_1(b) \times N_1(b)) \cap S| \le \sum_{(a_1, a_2) \in S} \mathrm{codeg}_G(a_1, a_2) \le \varepsilon_1 |A|^2 |B|.
+  \]
+  Hence $\sum_{b \in B} \bigl(d_1(b)^2 - \frac{1}{\eta}|(N_1(b)\times N_1(b)) \cap S|\bigr) \ge |B| \cdot |A|^2/(8K^2)$, yielding a vertex $b_0 \in B$ whose neighborhood $A_1 = N_1(b_0) \subseteq A_{\mathrm{good}}$ satisfies $|A_1| \ge |A|/(3K)$ and $|(A_1 \times A_1) \cap S| \le \eta |A_1|^2$.
+  \item \textbf{Extracting $A'$ and $B'$.} Setting $A' = \{a' \in A_1 : |\{a \in A_1 : (a', a) \in S\}| \le 2\eta |A_1|\}$, Markov's inequality yields $|A'| \ge |A_1|/2 \ge |A|/(6K)$. Since every $a \in A_1 \subseteq A_{\mathrm{good}}$ has $d_A(a) \ge |B|/(2K)$, double counting edges between $A_1$ and $B$ shows that $B' = \{b' \in B : |N_G(b') \cap A_1| \ge |A_1|/(4K)\}$ has size $|B'| \ge |B|/(4K)$.
+  \item \textbf{Counting paths of length $3$.} For any $a' \in A'$ and $b' \in B'$, there are at least $|A_1|/(4K) - 2\eta|A_1| = |A_1|/(8K) \ge |A|/(24K^2)$ elements $a \in N_G(b') \cap A_1$ with $(a', a) \notin S$, each contributing $\mathrm{codeg}_G(a', a) \ge \varepsilon_1 |B| = |B|/(128K^3)$ paths $(a', b, a, b')$, for at least $|A||B|/(3072 K^5) \ge \frac{1}{4096} K^{-5} |A||B|$ paths in total.
+\end{itemize}
+
+\paragraph{2. Additive and Multiplicative BSG (Theorem 2.3).}
+For each $x \in A' + B'$, fix a representation $x = a_0(x) + b_0(x)$ with $a_0(x) \in A'$, $b_0(x) \in B'$. Mapping each pair $(x, (b, a))$ with $(a_0(x), b), (a, b), (a, b_0(x)) \in G$ to
+\[
+  (a_0(x) + b,\; a + b,\; a + b_0(x)) \in (A +_G B)^3
+\]
+is injective because $x = (a_0(x) + b) - (a + b) + (a + b_0(x))$ recovers $x$ (and hence $a_0(x), b_0(x)$, and then $b$ and $a$). By \texttt{bipartite\_path3\_lemma},
+\[
+  |A' + B'| \cdot \bigl(c K^{-C} |A||B|\bigr) \le |A +_G B|^3,
+\]
+giving the additive bound with $C' = c^{-1} = 4096$. Transporting along \texttt{Additive.ofMul} / \texttt{Additive.toMul} yields \texttt{balog\_szemeredi\_gowers\_mul} as an immediate corollary.

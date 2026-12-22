@@ -1,0 +1,23 @@
+\section*{R22A: Counting unrestricted triple fibers}
+The declarations in \texttt{Impl.Incidence.ResidualProducts.AmbientTripleFibers}
+prove the two corresponding statements of \texttt{Targets.R22A}.
+
+\paragraph{Large fibers (\texttt{card\_large\_triple\_fibers}).}
+Write $u=|U|$, $v=|V|$, $s=|S|$.  Let $F(z)$ be the number of triples
+$(a,b,t)\in U\times V\times S$ with $bt/a=z$, and put
+$Q=\{z\in D:(uv)^2\le Ls^2 F(z)\}$.
+Each triple determines a unique label, so the fibers over $Q$ are disjoint.
+Summing the inclusive threshold and using $L\ge0$ gives
+\[
+ |Q|(uv)^2\le Ls^2\sum_{z\in Q}F(z)\le Ls^2(uvs).
+\]
+Since $U,V$ are nonempty, we can cancel $uv$ to get $|Q|uv\le Ls^3$.
+This does not require $s$ or $L$ to be positive.
+
+\paragraph{Typed paths (\texttt{grid\_paths\_le\_tripleMultiplicity}).}
+Fix $x,y$. A path $(p,a)$ maps to $(p/x,p/a,ay)$.
+The path conditions put these entries in $U,V,S$ respectively.
+Their label is $(p/a)(ay)/(p/x)=xy$ in the commutative group.
+Multiplication of the first entry by $x$ recovers $p$, and division
+of the third by $y$ recovers $a$. Thus this map injects the path
+set into the fiber counted by $F(xy)$.

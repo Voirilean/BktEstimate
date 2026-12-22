@@ -1,0 +1,36 @@
+\section*{Products of popular columns}
+\noindent\texttt{Targets.C06A4M6A.popular\_columns\_product\_bound}\\
+\texttt{Impl.Incidence.HorizontalProductWitnesses.popular\_columns\_product\_bound}
+
+For \(w\in V\), put \(N(w)=\{a\in A:aw\in S\}\), \(d(w)=|N(w)|\),
+and \(W=\{w\in V:4K d(w)\ge |A|\}\).  Counting the incident pairs
+first by rows and then by columns gives
+\[
+  |A||V|\le 2K\sum_{w\in V}d(w).
+\]
+For \(w\notin W\) we have \(4K d(w)<|A|\), and for \(w\in W\) we
+have \(d(w)\le |A|\).  Thus
+\[
+  2|A||V|\le 4K\sum_{w\in V}d(w)
+       \le |V||A|+4K|W||A|.
+\]
+Canceling the positive factor \(|A|\) gives \(|V|\le 4K|W|\).
+Since \(V\) is nonempty, \(W\) is nonempty as well.
+
+Write \(A A=\{ab:a,b\in A\}\), and define \(W W\) in the same way.
+Partition \(T=S\times S\times A A\) by the value of \(L(x,y,t)=xy/t\).
+For a fixed \(z\in W W\), take \(u,v\in W\) with \(z=uv\).
+The map
+\[
+ N(u)\times N(v)\longrightarrow L^{-1}(z),\qquad
+ (a,b)\longmapsto(au,bv,ab)
+\]
+lands in the indicated fiber because \((au)(bv)/(ab)=uv\) in an
+abelian group.  Right cancellation by the fixed \(u\) and \(v\)
+recovers the two rows, so this map is injective.  The defining degree
+bounds for \(u,v\) give
+\[
+  |A|^2\le 16K^2d(u)d(v)\le 16K^2|L^{-1}(z)|.
+\]
+Summing over \(z\in W W\) counts each triple of \(T\) at most once,
+hence \(|W W|\,|A|^2\le 16K^2|S|^2|A A|\).

@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08F1. Counting the refined hairbrush}
+
+The declaration \texttt{Targets.C08F1.refined\_lower\_count} checks
+\texttt{refined\_lower\_count} in the module
+\texttt{Impl.Applications.Wolff.Hairbrush.RefinedLowerCount}.
+This is the counting step of Bourgain, Katz and Tao, pp.~24--25,
+equations (23) and (24).
+
+Let $s$ be a stem meeting skew base lines $a,b$ at $p,q$ respectively.
+The bases are disjoint, so $s$ differs from each one.
+The rich condition on the core $M$ gives at least $n^2/D^3$ points
+of $s$ with degree at least $n/D^3$ in $M$. Remove $p$ and $q$ from
+these points to obtain $X$. For $x\in X$, let
+\[
+ C_x=\{h\in M:x\in h,\ h\ne s\}.
+\]
+The lemma \texttt{erase\_loss} bounds the cost of each removal by one,
+even if the point was absent. Thus $|X|\ge n^2/D^3-2$ and
+$|C_x|\ge n/D^3-1$. By \texttt{Targets.C08A.line\_eq}, a line in both
+$C_x$ and $C_y$ for different $x,y$ would equal $s$, a contradiction.
+Since $n\ge D^{80}$ and $D\ge64$, the latter lower bound is nonnegative.
+Consequently
+\[
+ (n^2/D^3-2)(n/D^3-1) \le \sum_{x\in X}|C_x|
+ = \left|\bigcup_{x\in X} C_x\right|.
+\]
+
+Choose a plane $\pi_a$ containing $s$ and $a$ by
+\texttt{Targets.C08A.spanning\_plane}, and likewise $\pi_b$.
+For $h\in C_x$ meeting $a$ at $y$, one has $x\ne y$,
+since otherwise $x,p$ would be distinct points common to $s$ and $a$.
+Then $h\subseteq\pi_a$ by \texttt{Targets.C08A.line\_in\_plane}.
+The lemma \texttt{plane\_exception} also applies to $b$.
+The union of the $C_x$ is therefore covered by the refined brush and
+the two subfamilies of $M$ lying in $\pi_a,\pi_b$.
+The core plane bound gives at most $Dn^2$ lines in each, proving
+\[
+ (n^2/D^3-2)(n/D^3-1) \le
+ |\operatorname{brush}(M,a,b,s)| + 2Dn^2.
+\]
+\end{document}

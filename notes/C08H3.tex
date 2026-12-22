@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08H3. The projective coordinates in BKT Lemma 8.4}
+The three declarations in \texttt{Targets.C08H3} use the same names in
+\texttt{Impl.Applications.Wolff.ProjectiveEncoding.ProjectiveAlgebra}.
+Write \(p=(x,y)\) for a stem with \(xy\ne0\) and \(d=(u,v,z,w)\)
+for a bristle in the coordinates of \texttt{Specs.WolffEncoding}. Their
+point and dual line are
+\[
+  P(p)=[x^{-1}:y^{-1}:1],\qquad
+  L(d)=[uz:v(z-1):w].
+\]
+
+\paragraph{Recovering the parameters.}
+In \texttt{pointCode\_injective}, equality of points gives a common
+nonzero multiplier by \texttt{Quotient.exact}. Its value is \(1\)
+by the last coordinate, so the two reciprocals, and hence the two
+stem parameters, agree. In \texttt{proportional}, equality of the
+dual lines yields a single \(c\in F^\times\) with
+\[
+   (u'z',v'(z'-1),w')=c(uz,v(z-1),w).
+\]
+This formula also applies when \(w=0\).
+
+\paragraph{An affine intersection gives an incidence.}
+For \texttt{hit\_incident}, choose the bristle parameter \(r\)
+and the stem parameter \(t\) of a point in their intersection.
+Injectivity of the frame gives
+\[
+   ur=x(1-t),\qquad vr=yt,\qquad z+wr=t.
+\]
+If \(r=0\), the second equation forces \(t=0\) and the first forces
+\(x=0\), a contradiction. Multiplying the projective dot product
+by \(r\) now gives
+\[
+ r\bigl(x^{-1}uz+y^{-1}v(z-1)+w\bigr)
+    =(1-t)z+t(z-1)+wr=z+wr-t=0.
+\]
+Cancellation of \(r\) proves the incidence in every characteristic
+and includes horizontal bristles.
+\end{document}

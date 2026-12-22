@@ -1,0 +1,33 @@
+\section*{Card C04: Theorem 1.1 (Sum--Product Estimate in Prime Finite Fields)}
+
+\subsection*{Formalized Declarations}
+The target theorem \texttt{Targets.C04.verify\_c04 : Specs.MainStatement.Theorem1\_1\_Prop} is proved by \texttt{Impl.SumProduct.Theorem1\_1.theorem1\_1} in \texttt{src/Impl/SumProduct/Theorem1\_1.lean}:
+\begin{itemize}
+  \item For every $\delta > 0$, there exist $\varepsilon > 0$ and $c > 0$ such that for any prime $q$ and subset $A \subseteq \mathbb{Z}/q\mathbb{Z}$ with $q^\delta < |A| < q^{1-\delta}$,
+  \[
+    c\,|A|^{1+\varepsilon} \le \max(|A + A|, |A \cdot A|).
+  \]
+\end{itemize}
+
+\subsection*{Proof Overview}
+
+\paragraph{1. Linear Surjection via Dilation and Cauchy--Davenport (Lemma 4.1).}
+We define \texttt{linSpanFinset B k $\xi$} as the image of $B^k$ under the linear map $(a_1,\dots,a_k) \mapsto \sum_{i=1}^k a_i \xi_i$, and say \texttt{HasLinearSurjection B k} holds if there exists $\xi \in F^k$ such that this map is surjective onto $F$.
+\begin{itemize}
+  \item Starting from $S_1 = B$ ($\xi_1 = 1$), iterating \texttt{Targets.C01.dilation\_sumset\_lower\_bound} (Lemma 2.1) $m_1 = \lceil 3/\delta \rceil$ times yields $k_1 = m_1 + 1$ and $\xi \in (\mathbb{Z}/q\mathbb{Z})^{k_1}$ such that either $|S_{k_1}| \ge q/10$ or $|S_{k_1}| \ge |B|(|B|/2)^{m_1}$. When $|B| \ge q^{\delta/2}$ and $|B|/2 \ge q^{\delta/3}$, the second branch exceeds $q$, forcing $|S_{k_1}| \ge q/10$.
+  \item Applying Mathlib's \texttt{ZMod.cauchy\_davenport} repeatedly $11$ times to the self-sumsets \texttt{iterSelfSum} of $S_{k_1}$ gives $|\mathrm{iterSelfSum}(S_{k_1}, 11)| \ge \min(q, 12|S_{k_1}| - 11) = q$ whenever $q \ge 55$. This produces \texttt{HasLinearSurjection B k} with $k = 12(\lceil 3/\delta \rceil + 1)$ depending only on $\delta$.
+\end{itemize}
+
+\paragraph{2. Rank Reduction (Lemma 4.2) and Polynomial Iteration.}
+Suppose \texttt{HasLinearSurjection B (k + 1)} holds with $k \ge 1$. Since $q$ is prime, $|B|^{k+1} \ne q$ (whether $|B| = 1$ or $|B| = q$), so the linear surjection $B^{k+1} \to \mathbb{Z}/q\mathbb{Z}$ cannot be injective. Picking distinct $b, b' \in B^{k+1}$ with the same image and an index $j_0$ where $d = b_{j_0} - b'_{j_0} \ne 0$, solving for $d \xi_{j_0}$ from $\sum_i (b_i - b'_i)\xi_i = 0$ shows that for any $y \in \mathbb{Z}/q\mathbb{Z}$, writing $d^{-1} y = \sum_i a_i \xi_i$ yields
+\[
+  y = \sum_{j \ne j_0} \bigl(a_j (b_{j_0} - b'_{j_0}) - a_{j_0}(b_j - b'_j)\bigr)\,\xi_j.
+\]
+Each coefficient lies in \texttt{evalPolySet ($\mathbb{Z}/q\mathbb{Z}$) B stepPoly}, where $\texttt{stepPoly}(x_0,\dots,x_5) = x_0(x_1 - x_2) - x_3(x_4 - x_5)$. Using \texttt{substPoly} and \texttt{stepCompose} to compose \texttt{stepPoly} $k - 1$ times yields a fixed integer polynomial tree $P_k = (\texttt{iterPoly } (k - 1)\ 1\ (\texttt{var } 0)).2$ (depending only on $\delta$) such that \texttt{HasLinearSurjection (evalPolySet ($\mathbb{Z}/q\mathbb{Z}$) B $P_k$) 1} holds, forcing $|\texttt{evalPolySet } (\mathbb{Z}/q\mathbb{Z})\ B\ P_k| \ge q$.
+
+\paragraph{3. Conclusion of Theorem 1.1.}
+For $\delta \ge 1/2$, $q^\delta < |A| < q^{1-\delta}$ is vacuous since $q \ge 2$. For $0 < \delta < 1/2$, we fix $k = 12(\lceil 3/\delta \rceil + 1)$, obtain $C_p > 0$ for $P_k$ from \texttt{Targets.C03.iterated\_poly\_estimate} and universal constants $(c_0, C_0, C'_0)$ from \texttt{Targets.C03.katz\_tao\_lemma\_2\_4}, and choose $\varepsilon = \min(1/(4 C_0), \delta/(2 C_0 C_p))$ and $Q_0(\delta) \ge 55$ large enough, with $c = \min(1, Q_0^{-\varepsilon})$.
+\begin{itemize}
+  \item For $q \le Q_0$, $c\,|A|^{1+\varepsilon} \le Q_0^{-\varepsilon} Q_0^{\varepsilon} |A| = |A| \le |A + A|$.
+  \item For $q > Q_0$, assuming $\max(|A+A|, |A \cdot A|) < c\,|A|^{1+\varepsilon} = K|A|$ with $1 \le K \le |A|^\varepsilon$, Katz--Tao Lemma~2.4 yields $A' \subseteq A$ with $|A'| \ge c_0 q^{3\delta/4} \ge \max(q^{\delta/2}, 2 q^{\delta/3}) > 1$ and $|A' \cdot A' - A' \cdot A'| \le C'_0 K^{C_0}|A'|$. Choosing a nonzero $a_0 \in A'$ and setting $A_0 = a_0^{-1} A'$ gives $1 \in A_0$ with $|A_0 \cdot A_0 - A_0 \cdot A_0| \le (\max(1, C'_0) K^{C_0})|A_0|$. Lemma~4.1 and iterated Lemma~4.2 yield $|\texttt{evalPolySet } (\mathbb{Z}/q\mathbb{Z})\ A_0\ P_k| \ge q$, while \texttt{iterated\_poly\_estimate} gives an upper bound $\le M |A|^{1 + C_0 C_p \varepsilon} \le M q^{(1-\delta)(1 + C_0 C_p \varepsilon)} \le M q^{1 - \delta/2}$, contradicting $q^{\delta/2} > M$.
+\end{itemize}

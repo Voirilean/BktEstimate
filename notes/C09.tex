@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C09. Three-dimensional Besicovitch sets}
+
+This is the consequence of Theorem~8.1 in Section~8 of
+Bourgain--Katz--Tao, \emph{A Sum-Product Estimate in Finite Fields,
+and Applications}. The locked declaration \texttt{verify\_c09}
+checks \texttt{Impl.Applications.Kakeya3D.kakeya3d} against
+\texttt{Specs.MainStatement.Kakeya3D\_Prop}.
+
+Let $F=\mathbb{Z}/q\mathbb{Z}$ and let $P\subseteq F^3$ contain a line
+in every nonzero direction. Use the projective chart with first
+coordinate one. For each $(u,v)\in F^2$, choose $p_{u,v}$ so that
+\[
+  \ell_{u,v}=\{p_{u,v}+t(1,u,v):t\in F\}\subseteq P.
+\]
+Two such lines can coincide only if their directions agree. Indeed,
+the points with parameters $0$ and $1$ on the first line occur at
+parameters $r$ and $s$ on the second. Their difference has first
+coordinate $1$, so $s-r=1$ and their difference is the normalized
+direction of both lines. Thus the chosen family has exactly $q^2$ lines.
+
+If $\ell_{u,v}$ lies in a plane with nonzero normal $(a,b,c)$, subtract
+the two plane equations at parameters $0$ and $1$ to get
+$a+bu+cv=0$. For $c\ne0$, each $u$ determines at most one $v$.
+For $c=0$ and $b\ne0$, each $v$ determines at most one $u$.
+When $b=c=0$, the normal has $a\ne0$ and admits no direction in the
+chart. Each plane therefore contains at most $q$ of the chosen lines.
+
+Apply \texttt{verify\_c08} with both size constants and the Wolff
+constant equal to $1$. It gives absolute $\varepsilon,k>0$ with
+$kq^{5/2+\varepsilon}\le |P|$.
+\end{document}

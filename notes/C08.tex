@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C08. The Wolff-axiom line bound}
+
+The locked declaration \texttt{verify\_c08} checks
+\texttt{Impl.Applications.WolffAxiom3D.theorem8\_1} against
+\texttt{Specs.MainStatement.Theorem8\_1\_Prop}.
+We follow the closing step of Bourgain--Katz--Tao, Section~8,
+after Lemma~8.4 in the arXiv version (math/0301343v3, pp.~26--27).
+
+\paragraph{The chart and its images.}
+Set $n=q^{1/2}$, and write $D\ge 64$ for the loss parameter.
+Assuming $|P|\le Dn^5$, the size bounds on $L$ and the affine-plane
+line cap allow C08B to select a nonempty rich family inside $L$.
+C08D bounds concentration in planes and among common transversals.
+C08G then gives a chart with stems $S$ and bristles $H$ satisfying
+\[
+  |S|\le q,\qquad |H|\ge n^3/D^{44},\qquad
+  |\operatorname{hits}(S,h)|\ge n/D^{34}\quad(h\in H).
+\]
+The encoding from C08H maps stems injectively to projective points
+and sends bristles to projective lines with fibers of size at most
+$nD^{13}$. Each hit gives an incidence of the two images.
+
+\paragraph{Counting distinct incidences.}
+Sum the fiber sizes over the bristle image to obtain at least
+$n^2/D^{57}$ distinct projective lines. Since $n^2/D^{57}\le q$,
+we can keep enough distinct image lines while imposing an upper bound
+of $q$ lines. Keep all stem images. On any retained line, choose a
+bristle mapping to it. Its hits yield at least $n/D^{34}$ distinct
+incident points by injectivity. Summing over the retained lines proves
+the lower bound $n^3/D^{91}$ on projective incidences.
+
+\paragraph{An absolute saving.}
+Take $\eta>0$ and $C>0$ from C06 at $\alpha=1$, and let
+$\delta=\min(\eta/184,1/160)$ and $D=q^\delta$.
+Then $D^{80}\le n$. Put $A=\max(64,1/c_1,c_2,K_W,C)$.
+When $D\ge A$, all input constants are absorbed. Combining the
+incidence lower bound with C06 gives
+\[
+  q^\eta\le CD^{91}\le D^{92}=q^{92\delta},
+\]
+contrary to $q>1$ and $92\delta<\eta$. Hence $|P|\ge q^{5/2+\delta}$
+in this range. When $D<A$, the lower line-count bound ensures that
+$P$ contains a nonempty line, and
+$q^{5/2+\delta}=D^{(5/2+\delta)/\delta}\le A^{(5/2+\delta)/\delta}$.
+Thus $c=A^{-(5/2+\delta)/\delta}$ works in both ranges. The exponent
+$\delta$ depends only on C06, with $c$ allowed to depend on the
+three constants of the locked statement.
+\end{document}

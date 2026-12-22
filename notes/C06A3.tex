@@ -1,0 +1,63 @@
+\section*{Card C06A3: Small Sumset from a Popular Slope}
+
+\subsection*{Formalized Declaration}
+\texttt{Targets.C06A3.small\_sumset\_from\_slope} is proved as
+\texttt{Impl.Incidence.GridAdditiveSumset.small\_sumset\_from\_slope}.
+The argument uses \texttt{Targets.C02.balog\_szemeredi\_gowers\_add} and
+\texttt{Targets.C01.plunnecke\_ruzsa\_add}.
+
+\subsection*{Statement}
+There are absolute constants $c,C>0$ such that the following holds.
+Let $q$ be prime, let $A'\subseteq A\subseteq \mathbb{Z}/q\mathbb{Z}$ be nonempty, and let $t_0\notin\{0,1\}$.
+Write
+\[
+G=\bigl\{(x_0,x_1)\in A\times A' : (1-t_0)x_0+t_0 x_1\in A\bigr\}
+\]
+and assume $|G|\,K\ge |A|\,|A'|$ for some real $K\ge 1$.
+Then there is a nonempty $A_{\mathrm{add}}\subseteq A'$ with
+\[
+|A_{\mathrm{add}}|\ge c\,K^{-C}\,|A'|
+\qquad\text{and}\qquad
+|A_{\mathrm{add}}+A_{\mathrm{add}}|\le C\,K^{C}\,\frac{|A|^3}{|A'|^2}.
+\]
+
+\subsection*{Proof Overview}
+\paragraph{Transport.}
+Since $t_0\neq 1$ and $t_0\neq 0$, the maps $x\mapsto (1-t_0)x$ and $y\mapsto t_0 y$ are bijective.
+Push $G$ forward along
+\[
+(x_0,x_1)\mapsto \bigl((1-t_0)x_0,\, t_0 x_1\bigr).
+\]
+The image graph $G'$ sits in $X\times Y$, where $X=(1-t_0)\cdot A$ and $Y=t_0\cdot A'$, and it has the same cardinality as $G$.
+Every sum of a $G'$-edge lands in $A$, so the sum image has size at most $|A|$.
+The popularity hypothesis becomes $|G'|\ge |X|\,|Y|/K$.
+
+\paragraph{Balog--Szemer\'edi--Gowers.}
+Additive BSG supplies nonempty $X'\subseteq X$ and $Y'\subseteq Y$ with
+\[
+|X'|\ge c_0 K^{-C_0}|A|,\qquad |Y'|\ge c_0 K^{-C_0}|A'|,
+\]
+and
+\[
+|X'+Y'|\le C_0' K^{C_0}\frac{|A|^2}{|A'|}.
+\]
+(The cubic sum-image bound is at most $|A|^3$, and one factor of $|A|$ cancels against $|X|=|A|$.)
+
+\paragraph{Pl\"unnecke--Ruzsa.}
+Let $S=|X'+Y'|$ and $n_X=|X'|>0$, and feed the ratio $S/n_X$ into additive Pl\"unnecke--Ruzsa with exponents $(m,n)=(2,0)$.
+The $0$-fold sumset is $\{0\}$, so the conclusion is an ordinary doubling bound
+\[
+|Y'+Y'|\le \frac{S^2}{n_X}.
+\]
+Inserting the BSG upper bound on $S$ and the BSG lower bound on $n_X$ yields
+\[
+|Y'+Y'|\le \frac{(C_0')^2}{c_0}\,K^{3C_0}\,\frac{|A|^3}{|A'|^2}.
+\]
+
+\paragraph{Pullback.}
+Set $A_{\mathrm{add}}=t_0^{-1}\cdot Y'$. Then $A_{\mathrm{add}}\subseteq A'$, the two sets have equal cardinality, and multiplication by $t_0$ identifies $A_{\mathrm{add}}+A_{\mathrm{add}}$ with $Y'+Y'$.
+The constants $c=c_0$ and
+\[
+C=\max\bigl(3C_0,\,(C_0')^2/c_0,\,C_0,\,1\bigr)
+\]
+absorb the BSG factors for every $K\ge 1$, because enlarging the exponent only weakens $K^{-C}$ and $K^C$ dominates any fixed multiplicative constant.

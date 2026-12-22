@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{C07. The Erd\H{o}s distance bound over a prime field}
+
+The declaration \texttt{Impl.Applications.DistanceSet.theorem7\_1}
+proves \texttt{Specs.MainStatement.Theorem7\_1\_Prop}.
+The module \texttt{Targets.C07} checks it as \texttt{verify\_c07}.
+
+Fix \(0<\alpha_1\leq\alpha_2<2\). Choose
+\(0<\varepsilon\leq 1/2\) and \(C>0\) from
+\texttt{Targets.C07E.incidences\_in\_closed\_window}.
+These constants depend only on the exponent interval.
+Take \(c=1/(1+C)>0\).
+
+Let \(p\equiv3\pmod4\) be prime, and let
+\(P\subseteq\mathbb F_p^2\) have size
+\(p^{\alpha_1}\leq N\leq p^{\alpha_2}\).
+Then \(N\geq 1\), so \(P\) is nonempty. Write
+\[
+ \Delta(P)=\{(x_1-y_1)^2+(x_2-y_2)^2 : x,y\in P\}.
+\]
+By \texttt{Targets.C07C.distance\_set\_incidence\_bound},
+the pivot and its perpendicular bisectors give projective point and line sets
+\(X,L\) with \(|X|=N\), \(|L|=N-1\), and
+\[
+ N^2\leq |\Delta(P)|\bigl(N+I(X,L)\bigr).
+\]
+The term \(N\) accounts for the diagonal pairs through the pivot.
+The incidence estimate applies at the actual scale \(N\), giving
+\(I(X,L)\leq C N^{3/2-\varepsilon}\).
+Since \(3/2-\varepsilon\geq 1\) and \(N\geq 1\), we get
+\[
+ N^{1/2+\varepsilon} N^{3/2-\varepsilon}
+ =N^2\leq |\Delta(P)|(1+C)N^{3/2-\varepsilon}.
+\]
+Cancelling the positive common power and dividing by \(1+C\) proves
+\(cN^{1/2+\varepsilon}\leq |\Delta(P)|\), as required in
+Theorem~7.1 of Bourgain, Katz and Tao.
+\end{document}
